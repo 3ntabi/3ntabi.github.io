@@ -361,6 +361,47 @@
         .persona .p-online::before{animation:none}
         .svc:hover,.step:hover,.plan:hover,.craft-item:hover,.fab:hover{transform:none}
       }
+      /* ---------- live chat panel ---------- */
+      .persona{cursor:pointer}
+      .chat-open-btn{margin-top:12px;min-height:44px;padding:10px 22px;font-size:.95rem}
+      .chat{position:fixed;bottom:86px;inset-inline-end:18px;z-index:80;width:min(384px,calc(100vw - 24px));background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 50px -18px rgba(16,24,40,.4);display:flex;flex-direction:column;overflow:hidden}
+      .chat[hidden]{display:none}
+      @media (max-width:560px){.chat{inset-inline:12px;width:auto;bottom:82px}}
+      .chat-head{display:flex;align-items:center;gap:10px;background:var(--teal);color:#fff;padding:12px 14px}
+      @media (prefers-color-scheme: dark){.chat-head{color:#06231f}}
+      .chat-head .avatar{width:42px;height:42px;border-radius:50%;background:#fff;color:var(--teal-deep);font-family:"Noto Kufi Arabic",sans-serif;font-weight:800;font-size:1.15rem;display:flex;align-items:center;justify-content:center;flex:none}
+      .chat-head .c-name{font-weight:800;line-height:1.35;font-size:1rem}
+      .chat-head .c-role{font-weight:500;font-size:.82rem;opacity:.92}
+      .chat-head .c-online{display:inline-flex;align-items:center;gap:6px;font-size:.76rem;font-weight:700}
+      .chat-head .c-online::before{content:"";width:8px;height:8px;border-radius:50%;background:#22c55e;flex:none}
+      .chat-close{margin-inline-start:auto;background:transparent;border:0;color:inherit;cursor:pointer;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+      .chat-close:hover{background:rgba(255,255,255,.18)}
+      .chat-msgs{display:flex;flex-direction:column;gap:8px;padding:14px;overflow-y:auto;max-height:min(46vh,360px);min-height:180px;background:var(--bg)}
+      .msg{max-width:86%;padding:9px 13px;border-radius:14px;font-size:.93rem;line-height:1.65;white-space:pre-wrap;overflow-wrap:break-word}
+      .msg.her{align-self:flex-start;background:var(--surface);border:1px solid var(--line);border-start-start-radius:4px}
+      .msg.me{align-self:flex-end;background:var(--teal);color:#fff;border-end-end-radius:4px}
+      @media (prefers-color-scheme: dark){.msg.me{color:#06231f}}
+      .msg.typing{display:inline-flex;gap:5px;align-items:center;padding:13px 15px}
+      .msg.typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:tdots 1s ease-in-out infinite}
+      .msg.typing i:nth-child(2){animation-delay:.15s}
+      .msg.typing i:nth-child(3){animation-delay:.3s}
+      @keyframes tdots{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-2px)}}
+      .chat-chips{display:flex;gap:8px;flex-wrap:wrap;padding:10px 12px 2px;background:var(--surface)}
+      .chip{border:1.5px solid var(--teal);color:var(--teal-deep);background:transparent;border-radius:999px;padding:6px 13px;font-size:.83rem;font-weight:600;cursor:pointer;min-height:36px}
+      .chip:hover{background:var(--teal-soft)}
+      .chat-form{display:flex;gap:8px;padding:10px 12px;background:var(--surface)}
+      .chat-form input{flex:1;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);padding:9px 15px;min-height:44px;min-width:0}
+      .chat-form input:focus{border-color:var(--teal);outline:none;box-shadow:0 0 0 3px var(--teal-soft)}
+      .chat-send{background:var(--teal);color:#fff;border:0;border-radius:999px;padding:9px 20px;font-weight:700;cursor:pointer;min-height:44px}
+      @media (prefers-color-scheme: dark){.chat-send{color:#06231f}}
+      .chat-send:hover{background:var(--teal-deep)}
+      .chat-order-link{background:none;border:0;color:var(--teal);font-weight:600;font-size:.83rem;cursor:pointer;padding:2px 12px 12px;text-align:center;text-decoration:underline}
+      .msg.chat-summary{white-space:normal;background:var(--teal-soft);border-color:var(--teal)}
+      .chat-summary pre{white-space:pre-wrap;font-family:inherit;margin:0 0 10px;font-size:.92rem;color:var(--ink)}
+      .chat-copy{min-height:40px;padding:8px 18px;font-size:.9rem}
+      .chat-copied{display:block;margin-top:6px;font-weight:600;color:var(--teal-deep);font-size:.83rem}
+      @media (prefers-reduced-motion: reduce){.msg.typing i{animation:none}}
+
       /* ---------- merged official-site sections ---------- */
       .brand-logo{width:44px;height:44px;border-radius:10px;object-fit:cover;flex:none;box-shadow:0 0 0 1px rgba(45,212,191,.35),0 4px 14px -4px rgba(20,184,166,.45)}
       footer .brand-logo{width:38px;height:38px}
@@ -1012,6 +1053,7 @@
             <p class="p-msg" data-i18n="sup_persona_msg">أهلاً بك في A.A! اسألني عن أي باقة أو طريقة دفع، وسأرافقك خطوة بخطوة حتى تأكيد اشتراكك وبدء العمل على مشروعك.</p>
             <span class="p-online" data-i18n="sup_persona_online">متصلة الآن — تردّ عادة خلال دقائق</span>
             <p class="p-traits" data-i18n="sup_persona_traits">تخاطبك بعربية واضحة قريبة منك، وتعرف عادات عملاء سوريا والعالم العربي: صبورة ودقيقة، ولا تترك سؤالاً بلا جواب واضح.</p>
+            <button type="button" class="btn btn-teal chat-open-btn" id="personaChatBtn" data-i18n="chat_open_btn">ابدأ المحادثة الآن</button>
           </div>
         </div>
         <div class="steps about-steps" style="margin-bottom:34px">
@@ -1158,10 +1200,29 @@
     </footer>
 
     <!-- ======================= floating support ======================= -->
-    <a class="fab" href="#support" aria-label="Customer service">
+    <button type="button" class="fab" id="fabChat" aria-haspopup="dialog" aria-label="Customer service chat">
       <span class="fab-av" data-i18n="sup_persona_initial">س</span>
       <span><span data-i18n="sup_persona_name">سلمى</span><small data-i18n="fab_sub">خدمة العملاء · متصلة الآن ٢٤/٧</small></span>
-    </a>
+    </button>
+
+    <!-- ======================= live chat ======================= -->
+    <div class="chat" id="chatPanel" hidden role="dialog" aria-label="Customer service chat">
+      <div class="chat-head">
+        <span class="avatar" data-i18n="sup_persona_initial">س</span>
+        <div>
+          <p class="c-name"><span data-i18n="sup_persona_name">سلمى</span> · <span class="c-role" data-i18n="sup_persona_role">مسؤولة خدمة العملاء</span></p>
+          <span class="c-online" data-i18n="sup_persona_online">متصلة الآن — تردّ عادة خلال دقائق</span>
+        </div>
+        <button type="button" class="chat-close" id="chatClose" aria-label="إغلاق المحادثة / Close chat"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </div>
+      <div class="chat-msgs" id="chatMsgs" aria-live="polite"></div>
+      <div class="chat-chips" id="chatChips"></div>
+      <form class="chat-form" id="chatForm">
+        <input id="chatInput" type="text" autocomplete="off" data-i18n-ph="chat_ph" placeholder="اكتب رسالتك هنا…" aria-label="Message" />
+        <button type="submit" class="chat-send" data-i18n="chat_send">إرسال</button>
+      </form>
+      <button type="button" class="chat-order-link" id="chatOrderLink" data-i18n="chat_order_link">ابدأ طلب مشروعك معي هنا — خطوة بخطوة</button>
+    </div>
 
     <script>
       (function () {
@@ -1776,6 +1837,28 @@
         I18N.es.sup_persona_traits = "Lucía te atiende con la cercanía y la calidez propias del trato en español: explica sin prisas, confirma cada paso y te acompaña hasta el final.";
         I18N.zh.sup_persona_traits = "小梅以礼貌、细致、条理清晰的中文与您沟通：先确认需求，再逐项核对价格与步骤，让您每一步都心里有数。";
 
+        /* ---------- chat UI strings ---------- */
+        I18N.ar.chat_open_btn = "ابدأ المحادثة الآن";
+        I18N.ar.chat_send = "إرسال";
+        I18N.ar.chat_ph = "اكتب رسالتك هنا…";
+        I18N.ar.chat_order_link = "ابدأ طلب مشروعك معي هنا — خطوة بخطوة";
+        I18N.en.chat_open_btn = "Start the chat now";
+        I18N.en.chat_send = "Send";
+        I18N.en.chat_ph = "Type your message here…";
+        I18N.en.chat_order_link = "Start your project request with me here — step by step";
+        I18N.fr.chat_open_btn = "Commencer la discussion";
+        I18N.fr.chat_send = "Envoyer";
+        I18N.fr.chat_ph = "Écrivez votre message ici…";
+        I18N.fr.chat_order_link = "Commencez votre demande de projet avec moi ici — pas à pas";
+        I18N.es.chat_open_btn = "Iniciar el chat ahora";
+        I18N.es.chat_send = "Enviar";
+        I18N.es.chat_ph = "Escribe tu mensaje aquí…";
+        I18N.es.chat_order_link = "Empieza tu solicitud de proyecto conmigo aquí — paso a paso";
+        I18N.zh.chat_open_btn = "立即开始聊天";
+        I18N.zh.chat_send = "发送";
+        I18N.zh.chat_ph = "在此输入您的消息…";
+        I18N.zh.chat_order_link = "在这里与我一步步开始您的项目申请";
+
         /* ---------- stats strip ---------- */
         I18N.ar.stat1_l = "خدمة عملاء لا تنام — ليلاً ونهاراً";
         I18N.ar.stat2_l = "لغات — لكل لغة مسؤولة دعم من ثقافتها";
@@ -2046,6 +2129,7 @@
         langSelect.addEventListener("change", function () {
           lang = langSelect.value;
           applyLang();
+          refreshChat();
         });
 
         /* ---------- billing toggle ---------- */
@@ -2173,6 +2257,392 @@
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(lastSummary).then(done, function () { fallback(); });
           } else { fallback(); }
+        });
+
+        /* ---------- live chat with the support persona ---------- */
+        var CHAT = {
+          ar: {
+            chips: ["ما هي الباقات والأسعار؟", "كيف أدفع؟", "كم تستغرق مدة التنفيذ؟", "أريد أن أبدأ مشروعي"],
+            rules: [
+              { k: ["مرحبا", "مرحباً", "سلام", "هلا", "صباح الخير", "مساء الخير", "أهلا", "اهلا"], r: "أهلاً وسهلاً بك في A.A! أنا سلمى، مسؤولة خدمة العملاء. اسألني عن الباقات والأسعار أو طرق الدفع أو مدة التنفيذ، وسأجيبك فوراً." },
+              { k: ["شكرا", "شكراً", "ممنون"], r: "على الرحب والسعة! سعيدة بخدمتك. إذا احتجت أي شيء آخر عن الباقات أو مشروعك، أنا هنا على مدار الساعة." },
+              { k: ["دفع", "ادفع", "فيزا", "visa", "paypal", "باي بال", "شام كاش", "تحويل"], r: "يمكنك الدفع بـ Visa من أي بلد في العالم، أو عبر PayPal، أو داخل سوريا عبر شام كاش بتحويل إلكتروني بسيط من أي محافظة. وبعد تأكيد الدفع يبدأ العمل على مشروعك مباشرة." },
+              { k: ["تستغرق", "يستغرق", "مدة التنفيذ", "متى يجهز", "كم يوم", "كم أسبوع"], r: "مدة التنفيذ تعتمد على المشروع: الموقع التعريفي عادة من أسبوع إلى أسبوعين، والمتجر الإلكتروني من أسبوعين إلى أربعة أسابيع، أما البرمجيات والألعاب فتُحدَّد مدتها بدقة في عرض السعر المكتوب قبل البدء." },
+              { k: ["إلغاء", "الغاء", "ألغي", "الغي"], r: "نعم، يمكنك إلغاء الاشتراك الشهري في أي وقت بلا التزام طويل الأمد، وتستمر الخدمة حتى نهاية الفترة المدفوعة، وموقعك وبياناتك ملكك دائماً وتنتقل إليك بالكامل." },
+              { k: ["إعلان", "اعلان", "ميزانية الإعلان"], r: "الباقة تشمل إدارة الحملات الإعلانية وإعدادها وتحسينها، أما مبلغ الإعلان نفسه الذي يُدفع للمنصات (فيسبوك، جوجل…) فيُحدَّد من قبلك حسب ميزانيتك، وننصحك بالحد المناسب لهدفك." },
+              { k: ["تقرير", "تقارير", "نتائج التسويق"], r: "نعم، تصلك تقارير أداء دورية حسب باقتك (شهرياً أو كل أسبوعين أو أسبوعياً): أرقام الوصول والتفاعل والمبيعات بلغة بسيطة، مع توصيات واضحة للخطوة التالية." },
+              { k: ["سعر", "أسعار", "باقة", "باقات", "اشتراك", "تكلفة", "ثمن"], r: "لدينا ثلاث باقات باشتراك شهري وبخصم ٧٠٪: «الانطلاقة» $15 شهرياً للأعمال الناشئة، «النمو» $45 شهرياً وهي الأكثر طلباً، و«الأعمال» $120 شهرياً للشركات والمشاريع الكبيرة. ومع الدفع السنوي تحصل على خصم إضافي ٢٠٪. هل تريد أن أساعدك باختيار الباقة المناسبة لحجم عملك؟" },
+              { k: ["خدمات", "موقع", "متجر", "تطبيق", "برنامج", "لعبة", "ألعاب", "العاب", "تسويق", "محتوى", "تصميم"], r: "نقدّم ست خدمات متكاملة: تطوير المواقع الإلكترونية، تطوير البرمجيات والتطبيقات، التسويق الرقمي والإعلانات، المحتوى وإدارة التواصل الاجتماعي، تطوير الألعاب، وتصميم تجربة وواجهة الاستخدام. أخبرني بما تحتاجه وسأقترح عليك الأنسب." },
+              { k: ["تواصل", "اتصال", "هاتف", "اتصل", "رقمك"], r: "يمكنك التواصل معنا بالطريقتين معاً: هنا في هذه المحادثة، وعبر نموذج «ابدأ مشروعك» أسفل الصفحة — وسنرد عليك أيضاً باتصال أو رسالة على رقم هاتفك وبريدك. فقط تأكد من كتابة الرقم مع رمز بلدك، مثل ‎+963 لسوريا." },
+              { k: ["أبدأ", "ابدأ", "أبدا", "بدء", "أطلب", "اطلب", "مشروعي", "اشترك"], r: "رائع! لبدء مشروعك املأ نموذج «ابدأ مشروعك» أسفل الصفحة — ولا تنسَ كتابة رقم هاتفك مع رمز بلدك (مثل ‎+963) كي نستطيع الاتصال بك — وسيصلك ردّنا بعرض مكتوب خلال ٢٤ ساعة كحد أقصى. الاستشارة الأولى مجانية وبدون أي التزام." }
+            ],
+            fallback: "شكراً لرسالتك! أستطيع مساعدتك فوراً بمعلومات عن الباقات والأسعار، وطرق الدفع (Visa وPayPal وشام كاش)، ومدة التنفيذ، وخدماتنا الست. ولطلب عرض سعر مخصص لمشروعك، املأ نموذج «ابدأ مشروعك» أسفل الصفحة وسنرد عليك خلال ٢٤ ساعة."
+          },
+          en: {
+            chips: ["What are the plans and prices?", "How can I pay?", "How long does delivery take?", "I want to start my project"],
+            rules: [
+              { k: ["hello", "hi", "hey", "good morning", "good evening"], r: "Hello and welcome to A.A! I'm Kate, the Customer Service Lead. Ask me about plans, prices, payment, or timelines, and I'll answer right away." },
+              { k: ["thank"], r: "You're very welcome! Happy to help. If you need anything else about the plans or your project, I'm here around the clock." },
+              { k: ["pay", "visa", "paypal", "sham"], r: "You can pay by Visa from any country in the world, through PayPal, or inside Syria via Sham Cash — a simple electronic transfer from any governorate. As soon as your payment is confirmed, work on your project starts right away." },
+              { k: ["how long", "duration", "deadline", "timeline", "delivery take"], r: "Timelines depend on the project: a business website usually takes one to two weeks, an online store two to four weeks, and software and games get an exact timeline in the written quote before we start." },
+              { k: ["cancel", "unsubscribe"], r: "Yes — you can cancel the monthly subscription at any time, with no long-term commitment. The service keeps running until the end of the paid period, and your website and data are always fully yours." },
+              { k: ["ad budget", "advertis", " ads", " ad "], r: "The plan includes campaign management, setup, and optimization. The ad spend itself, paid to the platforms (Facebook, Google…), is set by you according to your budget, and we advise you on the right amount for your goal." },
+              { k: ["report"], r: "Yes, you receive regular performance reports according to your plan (monthly, every two weeks, or weekly): reach, engagement, and sales figures in plain language, with clear recommendations for the next step." },
+              { k: ["price", "cost", "plan", "subscription", "package", "how much"], r: "We offer three monthly plans, all at 70% off: Starter at $15/month for new businesses, Growth at $45/month — our most popular — and Business at $120/month for larger companies and software and game projects. Pay yearly and you save an extra 20%. Want me to help you pick the right one for your business size?" },
+              { k: ["service", "website", "store", "app", "software", "game", "marketing", "content", "design"], r: "We offer six integrated services: website development, software & app development, digital marketing & ads, content & social media management, game development, and UX/UI design. Tell me what you need and I'll suggest the best fit." },
+              { k: ["contact", "phone", "call you", "email"], r: "You can reach us both ways at once: right here in this chat, and through the “Start your project” form at the bottom of the page — and we'll also reply with a call or a message to your phone number and email. Just make sure to write the number with its country code, e.g. +963 for Syria." },
+              { k: ["start", "begin", "order", "quote", "subscribe"], r: "Wonderful! To start your project, fill in the “Start your project” form at the bottom of the page — don't forget your phone number with your country code (for example +963) so we can call you back — and you'll receive our reply with a written quote within 24 hours at most. The first consultation is free and carries no obligation." }
+            ],
+            fallback: "Thanks for your message! I can help you right away with plan and price details, payment methods (Visa, PayPal, and Sham Cash), timelines, and our six services. For a tailored quote for your project, fill in the “Start your project” form at the bottom of the page and we'll reply within 24 hours."
+          },
+          fr: {
+            chips: ["Quels sont les formules et les prix ?", "Comment puis-je payer ?", "Quels sont les délais ?", "Je veux lancer mon projet"],
+            rules: [
+              { k: ["bonjour", "salut", "bonsoir"], r: "Bonjour et bienvenue chez A.A ! Je suis Andela, responsable du service client. Posez-moi vos questions sur les formules, les prix, le paiement ou les délais, et je vous répondrai tout de suite." },
+              { k: ["merci"], r: "Avec grand plaisir ! Je suis ravie de vous aider. Si vous avez d'autres questions sur les formules ou votre projet, je suis là 24 h/24." },
+              { k: ["payer", "paiement", "visa", "paypal", "sham"], r: "Vous pouvez payer par Visa depuis n'importe quel pays, via PayPal, ou en Syrie via Sham Cash, par un simple transfert électronique depuis n'importe quelle province. Dès la confirmation du paiement, le travail sur votre projet commence aussitôt." },
+              { k: ["délai", "delai", "combien de temps", "durée", "duree"], r: "Les délais dépendent du projet : un site vitrine prend généralement une à deux semaines, une boutique en ligne deux à quatre semaines ; pour les logiciels et les jeux, le délai exact figure dans le devis écrit avant le démarrage." },
+              { k: ["résilier", "resilier", "annuler"], r: "Oui, vous pouvez résilier l'abonnement mensuel à tout moment, sans engagement de long terme ; le service continue jusqu'à la fin de la période payée, et votre site et vos données restent toujours les vôtres." },
+              { k: ["publicité", "publicite", "annonces"], r: "La formule comprend la gestion, la configuration et l'optimisation des campagnes. Le budget publicitaire lui-même, versé aux plateformes (Facebook, Google…), est fixé par vous selon votre budget, et nous vous conseillons le montant adapté à votre objectif." },
+              { k: ["rapport"], r: "Oui, vous recevez des rapports de performance réguliers selon votre formule (chaque mois, toutes les deux semaines ou chaque semaine) : portée, engagement et ventes en langage simple, avec des recommandations claires pour la suite." },
+              { k: ["prix", "formule", "tarif", "coût", "cout", "abonnement"], r: "Nous proposons trois formules mensuelles avec 70 % de remise : « Démarrage » à 15 $/mois pour les petites activités, « Croissance » à 45 $/mois — la plus demandée — et « Entreprise » à 120 $/mois pour les grandes structures et les projets logiciels et de jeux. Avec le paiement annuel, vous bénéficiez de 20 % de remise supplémentaire. Souhaitez-vous que je vous aide à choisir ?" },
+              { k: ["service", "site web", "boutique", "application", "logiciel", "jeu", "marketing", "contenu", "design"], r: "Nous offrons six services intégrés : développement de sites web, développement de logiciels et d'applications, marketing digital et publicité, contenu et gestion des réseaux sociaux, développement de jeux, et design UX/UI. Dites-moi ce qu'il vous faut et je vous proposerai la solution adaptée." },
+              { k: ["contact", "téléphone", "telephone", "appeler", "e-mail", "email"], r: "Vous pouvez nous joindre des deux façons à la fois : ici, dans cette discussion, et via le formulaire « Démarrer votre projet » en bas de la page ; nous vous répondrons aussi par un appel ou un message sur votre numéro de téléphone. Pensez simplement à écrire le numéro avec l'indicatif de votre pays, par exemple +963 pour la Syrie." },
+              { k: ["commencer", "démarrer", "demarrer", "devis", "lancer", "commander"], r: "Avec plaisir ! Pour lancer votre projet, remplissez le formulaire « Démarrer votre projet » en bas de la page — n'oubliez pas votre numéro de téléphone avec l'indicatif de votre pays (par exemple +963) pour que nous puissions vous appeler — et vous recevrez notre réponse avec un devis écrit sous 24 heures au maximum. La première consultation est gratuite et sans engagement." }
+            ],
+            fallback: "Merci pour votre message ! Je peux vous renseigner tout de suite sur les formules et les prix, les moyens de paiement (Visa, PayPal et Sham Cash), les délais et nos six services. Pour un devis sur mesure, remplissez le formulaire « Démarrer votre projet » en bas de la page et nous vous répondrons sous 24 heures."
+          },
+          es: {
+            chips: ["¿Cuáles son los planes y precios?", "¿Cómo puedo pagar?", "¿Cuánto tarda la entrega?", "Quiero empezar mi proyecto"],
+            rules: [
+              { k: ["hola", "buenas", "buenos días", "buenas tardes"], r: "¡Hola y bienvenido a A.A! Soy Lucía, responsable de atención al cliente. Pregúntame por los planes, los precios, el pago o los plazos, y te responderé al instante." },
+              { k: ["gracias"], r: "¡Ha sido un placer! Me alegra ayudarte. Si necesitas algo más sobre los planes o tu proyecto, estoy aquí las 24 horas." },
+              { k: ["pagar", "pago", "visa", "paypal", "sham"], r: "Puedes pagar con Visa desde cualquier país del mundo, mediante PayPal, o dentro de Siria con Sham Cash, con una sencilla transferencia electrónica desde cualquier provincia. En cuanto se confirma el pago, el trabajo en tu proyecto comienza de inmediato." },
+              { k: ["cuánto tarda", "cuanto tarda", "plazo", "duración", "duracion"], r: "Los plazos dependen del proyecto: un sitio web informativo suele tardar de una a dos semanas, y una tienda en línea de dos a cuatro semanas; para software y juegos, el plazo exacto se fija en el presupuesto escrito antes de empezar." },
+              { k: ["cancelar", "anular"], r: "Sí, puedes cancelar la suscripción mensual en cualquier momento, sin compromiso a largo plazo; el servicio continúa hasta el final del periodo pagado, y tu sitio y tus datos son siempre tuyos." },
+              { k: ["anuncio", "publicidad"], r: "El plan incluye la gestión, configuración y optimización de las campañas. El gasto publicitario en sí, que se paga a las plataformas (Facebook, Google…), lo fijas tú según tu presupuesto, y te asesoramos sobre la cantidad adecuada para tu objetivo." },
+              { k: ["informe"], r: "Sí, recibes informes de rendimiento periódicos según tu plan (mensuales, cada dos semanas o semanales): cifras de alcance, interacción y ventas en lenguaje sencillo, con recomendaciones claras para el siguiente paso." },
+              { k: ["precio", "cuesta", "plan", "suscripción", "suscripcion"], r: "Tenemos tres planes mensuales con un 70 % de descuento: «Inicial» por 15 $/mes para negocios que empiezan, «Crecimiento» por 45 $/mes —el más solicitado— y «Empresas» por 120 $/mes para compañías grandes y proyectos de software y juegos. Con el pago anual obtienes un 20 % de descuento adicional. ¿Quieres que te ayude a elegir el adecuado para tu negocio?" },
+              { k: ["servicio", "sitio web", "tienda", "aplicación", "aplicacion", "software", "juego", "marketing", "contenido", "diseño", "diseno"], r: "Ofrecemos seis servicios integrados: desarrollo de sitios web, desarrollo de software y aplicaciones, marketing digital y publicidad, contenido y gestión de redes sociales, desarrollo de videojuegos y diseño UX/UI. Cuéntame qué necesitas y te propondré lo más adecuado." },
+              { k: ["contacto", "teléfono", "telefono", "llamar", "correo"], r: "Puedes contactarnos de las dos formas a la vez: aquí, en este chat, y mediante el formulario «Empieza tu proyecto» al final de la página; además te responderemos con una llamada o un mensaje a tu número de teléfono. Solo asegúrate de escribir el número con el código de país, por ejemplo +963 para Siria." },
+              { k: ["empezar", "comenzar", "presupuesto", "iniciar", "quiero"], r: "¡Perfecto! Para empezar tu proyecto, completa el formulario «Empieza tu proyecto» al final de la página —no olvides tu número de teléfono con el código de tu país (por ejemplo +963) para que podamos llamarte— y recibirás nuestra respuesta con un presupuesto escrito en un máximo de 24 horas. La primera consulta es gratuita y sin compromiso." }
+            ],
+            fallback: "¡Gracias por tu mensaje! Puedo ayudarte al instante con información sobre planes y precios, métodos de pago (Visa, PayPal y Sham Cash), plazos y nuestros seis servicios. Para un presupuesto a medida de tu proyecto, completa el formulario «Empieza tu proyecto» al final de la página y te responderemos en 24 horas."
+          },
+          zh: {
+            chips: ["有哪些套餐和价格？", "我该如何付款？", "交付需要多长时间？", "我想启动我的项目"],
+            rules: [
+              { k: ["你好", "您好", "早上好", "晚上好"], r: "您好，欢迎来到 A.A！我是小梅，客户服务负责人。关于套餐、价格、付款或交付时间，您都可以问我，我会立即回复。" },
+              { k: ["谢谢", "感谢"], r: "非常乐意为您服务！如果您对套餐或项目还有任何问题，我 24 小时都在这里。" },
+              { k: ["付款", "支付", "visa", "paypal", "sham"], r: "您可以从世界任何国家使用 Visa 付款，也可以通过 PayPal 付款，或在叙利亚境内使用 Sham Cash，从任何省份简单地电子转账即可。付款一经确认，您的项目就会立即开始推进。" },
+              { k: ["多久", "多长时间", "交付时间", "什么时候"], r: "交付时间取决于项目类型：企业展示网站通常需要一到两周，在线商店需要两到四周；软件和游戏项目会在开始前的书面报价中明确确切的工期。" },
+              { k: ["取消", "退订"], r: "可以的。月度订阅没有长期绑定，您可以随时取消，服务会持续到已付周期结束，您的网站和数据始终完全属于您。" },
+              { k: ["广告"], r: "套餐包含广告活动的设置、管理和优化；支付给平台（如 Facebook、Google）的广告费用本身由您根据预算决定，我们会为您建议适合目标的金额。" },
+              { k: ["报告"], r: "是的，您会按套餐定期收到绩效报告（每月、每两周或每周）：用通俗的语言呈现覆盖面、互动量和销售额，并为下一步给出明确建议。" },
+              { k: ["价格", "套餐", "多少钱", "费用", "订阅"], r: "我们有三个按月订阅的套餐，均享 70% 折扣：“入门版”每月 15 美元，适合刚起步的业务；“成长版”每月 45 美元，是最受欢迎的选择；“企业版”每月 120 美元，适合大型公司以及软件和游戏项目。选择年付还可再享 20% 折扣。需要我帮您根据业务规模选择合适的套餐吗？" },
+              { k: ["服务", "网站", "商店", "应用", "软件", "游戏", "营销", "内容", "设计"], r: "我们提供六项一体化服务：网站开发、软件与应用开发、数字营销与广告、内容与社交媒体管理、游戏开发，以及用户体验与界面设计。告诉我您的需求，我会为您推荐最合适的方案。" },
+              { k: ["联系", "电话", "邮箱"], r: "您可以通过两种方式同时联系我们：就在这里的聊天中，以及通过页面底部的“启动您的项目”表单；我们还会通过电话或短信回复到您的手机号码。请务必在号码前加上国家区号，例如叙利亚是 +963。" },
+              { k: ["开始", "启动", "报价", "下单"], r: "太好了！要启动您的项目，请填写页面底部的“启动您的项目”表单——别忘了填写带国家区号的电话号码（例如 +963），这样我们才能给您回电——我们会在 24 小时内以书面报价回复您。首次咨询免费，且无任何义务。" }
+            ],
+            fallback: "感谢您的留言！我可以立即为您介绍套餐与价格、付款方式（Visa、PayPal 和 Sham Cash）、交付时间以及我们的六项服务。如需针对您项目的专属报价，请填写页面底部的“启动您的项目”表单，我们会在 24 小时内回复。"
+          }
+        };
+        /* ---------- guided «start your project» intake inside the chat ---------- */
+        var INTAKE = {
+          ar: {
+            intro: "أهلاً بك! سأرافقك خطوة بخطوة لتجهيز طلب مشروعك هنا في المحادثة نفسها.",
+            ask_name: "أولاً: ما اسمك الكامل؟",
+            ask_email: "ما بريدك الإلكتروني؟ (اختياري — اكتب «تخطي» للمتابعة بدونه، لكن البريد يساعدنا على إرسال العرض المكتوب إليك)",
+            ask_phone: "والآن رقم هاتفك مع رمز البلد — وهو إلزامي، مثل ‎+963 9XX XXX XXX لسوريا — لأننا سنتصل بك ونراسلك على هذا الرقم.",
+            err_name: "يرجى كتابة اسمك الكامل أولاً لنكمل.",
+            err_email: "هذا البريد لا يبدو صحيحاً — تأكد منه وحاول مجدداً، أو اكتب «تخطي» للمتابعة بدون بريد.",
+            err_phone_code: "رقم الهاتف يجب أن يبدأ برمز البلد مثل ‎+963 — بدون رمز البلد لا نستطيع الاتصال بك. أعد كتابة الرقم كاملاً مع الرمز من فضلك.",
+            err_phone: "يبدو أن الرقم غير مكتمل — تأكد من رمز البلد في البداية متبوعاً برقم هاتفك كاملاً.",
+            ask_plan: "ممتاز! أخيراً: ما الباقة أو الخدمة التي تريدها؟ اختر من الخيارات التالية أو اكتب ما يناسبك.",
+            done: "تم تجهيز طلبك بنجاح ✓ هذا ملخص طلبك هنا في المحادثة — انسخه واحتفظ به. وسنتواصل معك بالطريقتين معاً: هنا في المحادثة، واتصال أو رسالة على رقم هاتفك وبريدك — ردّنا يصلك بعرض مكتوب خلال ٢٤ ساعة كحد أقصى.",
+            skip: "تخطي", cancel: "إلغاء",
+            cancelled: "لا مشكلة، ألغيتُ تجهيز الطلب. أنا هنا إن أردت البدء من جديد أو سؤالي عن أي باقة أو خدمة.",
+            startKeys: ["أبدأ مشروعي", "ابدأ مشروعي", "أبدا مشروعي", "أريد أن أبدأ", "ابدأ مشروعك", "أبدأ مشروعك", "اشترك", "عرض سعر"]
+          },
+          en: {
+            intro: "Welcome! I'll walk you through preparing your project request right here in this chat, step by step.",
+            ask_name: "First: what is your full name?",
+            ask_email: "What is your email address? (Optional — type “skip” to continue without it, but email helps us send you the written quote.)",
+            ask_phone: "Now your phone number with its country code — this is required, e.g. +963 9XX XXX XXX for Syria — because we will call and message you on this number.",
+            err_name: "Please write your full name first so we can continue.",
+            err_email: "That email doesn't look right — please check it and try again, or type “skip” to continue without email.",
+            err_phone_code: "Your phone number must start with the country code, e.g. +963 — without it we cannot call you back. Please write the full number with its code.",
+            err_phone: "This number looks incomplete — make sure the country code comes first, followed by your full number.",
+            ask_plan: "Great! Finally: which plan or service would you like? Choose from the options below or type what suits you.",
+            done: "Your request is ready ✓ Here is your request summary, right here in this chat — copy it and keep it. We will reach out both ways: here in this chat, and with a call or message to your phone and email — our reply with a written quote arrives within 24 hours at most.",
+            skip: "skip", cancel: "Cancel",
+            cancelled: "No problem — I've cancelled preparing the request. I'm here if you'd like to start again or ask me about any plan or service.",
+            startKeys: ["start my project", "start your project", "start a project", "begin my project", "quote"]
+          },
+          fr: {
+            intro: "Bienvenue ! Je vais vous accompagner pas à pas pour préparer votre demande de projet, ici même dans cette discussion.",
+            ask_name: "D'abord : quel est votre nom complet ?",
+            ask_email: "Quelle est votre adresse e-mail ? (Facultatif — écrivez « passer » pour continuer sans e-mail, mais il nous aide à vous envoyer le devis écrit.)",
+            ask_phone: "Et maintenant votre numéro de téléphone avec l'indicatif de votre pays — c'est obligatoire, par exemple +963 9XX XXX XXX pour la Syrie — car nous vous appellerons et vous écrirons sur ce numéro.",
+            err_name: "Veuillez d'abord écrire votre nom complet pour que nous puissions continuer.",
+            err_email: "Cet e-mail ne semble pas valide — vérifiez-le et réessayez, ou écrivez « passer » pour continuer sans e-mail.",
+            err_phone_code: "Votre numéro doit commencer par l'indicatif du pays, par exemple +963 — sans lui, nous ne pouvons pas vous rappeler. Réécrivez le numéro complet avec son indicatif, s'il vous plaît.",
+            err_phone: "Ce numéro semble incomplet — assurez-vous que l'indicatif du pays vient en premier, suivi de votre numéro complet.",
+            ask_plan: "Parfait ! Pour finir : quelle formule ou quel service souhaitez-vous ? Choisissez parmi les options ci-dessous ou écrivez ce qui vous convient.",
+            done: "Votre demande est prête ✓ Voici le résumé de votre demande, ici même dans la discussion — copiez-le et conservez-le. Nous vous contacterons des deux façons : ici, et par un appel ou un message sur votre téléphone et votre e-mail — notre réponse, avec un devis écrit, vous parviendra sous 24 heures au maximum.",
+            skip: "passer", cancel: "Annuler",
+            cancelled: "Aucun problème, j'ai annulé la préparation de la demande. Je suis là si vous voulez recommencer ou me poser une question sur une formule ou un service.",
+            startKeys: ["lancer mon projet", "commencer mon projet", "démarrer mon projet", "demarrer mon projet", "je veux lancer", "devis"]
+          },
+          es: {
+            intro: "¡Bienvenido! Te acompañaré paso a paso para preparar la solicitud de tu proyecto aquí mismo, en este chat.",
+            ask_name: "Primero: ¿cuál es tu nombre completo?",
+            ask_email: "¿Cuál es tu correo electrónico? (Opcional: escribe «omitir» para continuar sin él, pero el correo nos ayuda a enviarte el presupuesto escrito.)",
+            ask_phone: "Ahora tu número de teléfono con el código de tu país: es obligatorio, por ejemplo +963 9XX XXX XXX para Siria, porque te llamaremos y te escribiremos a ese número.",
+            err_name: "Por favor, escribe primero tu nombre completo para que podamos continuar.",
+            err_email: "Ese correo no parece válido: revísalo e inténtalo de nuevo, o escribe «omitir» para continuar sin correo.",
+            err_phone_code: "Tu número debe empezar con el código de país, por ejemplo +963; sin él no podemos llamarte. Escribe de nuevo el número completo con su código, por favor.",
+            err_phone: "Este número parece incompleto: asegúrate de que el código de país va primero, seguido de tu número completo.",
+            ask_plan: "¡Perfecto! Por último: ¿qué plan o servicio quieres? Elige entre las opciones siguientes o escribe lo que más te convenga.",
+            done: "Tu solicitud está lista ✓ Aquí tienes el resumen de tu solicitud, en este mismo chat: cópialo y consérvalo. Te contactaremos de las dos formas, aquí en el chat y con una llamada o mensaje a tu teléfono y tu correo; nuestra respuesta, con un presupuesto escrito, te llegará en un máximo de 24 horas.",
+            skip: "omitir", cancel: "Cancelar",
+            cancelled: "Sin problema, he cancelado la preparación de la solicitud. Estoy aquí si quieres empezar de nuevo o preguntarme por cualquier plan o servicio.",
+            startKeys: ["empezar mi proyecto", "comenzar mi proyecto", "iniciar mi proyecto", "quiero empezar", "presupuesto"]
+          },
+          zh: {
+            intro: "欢迎您！我会在这段聊天中一步步陪您准备项目申请。",
+            ask_name: "首先，请问您的全名是什么？",
+            ask_email: "您的电子邮箱是什么？（可选——您可以输入“跳过”继续，但邮箱有助于我们把书面报价发送给您。）",
+            ask_phone: "接下来请提供带国家区号的电话号码——这是必填项，例如叙利亚是 +963 9XX XXX XXX，因为我们会通过这个号码给您打电话和发消息。",
+            err_name: "请先填写您的全名，我们才能继续。",
+            err_email: "这个邮箱似乎不正确——请检查后重试，或输入“跳过”在不填写邮箱的情况下继续。",
+            err_phone_code: "电话号码必须以国家区号开头，例如 +963——没有区号我们无法给您回电。请重新输入带区号的完整号码。",
+            err_phone: "这个号码似乎不完整——请确保国家区号在前，后面是您的完整号码。",
+            ask_plan: "太好了！最后一步：您想要哪个套餐或服务？请从下方选项中选择，或输入适合您的内容。",
+            done: "您的申请已准备就绪 ✓ 这是您的申请摘要，就在这段聊天中——请复制并保存好。我们会通过两种方式联系您：就在这里的聊天中，以及通过电话或短信联系您的手机和邮箱；我们的书面报价回复最迟会在 24 小时内送达。",
+            skip: "跳过", cancel: "取消",
+            cancelled: "没问题，我已取消这次申请准备。如果您想重新开始，或咨询任何套餐或服务，我随时都在。",
+            startKeys: ["启动我的项目", "开始我的项目", "我想启动", "报价"]
+          }
+        };
+        var chatPanel = document.getElementById("chatPanel");
+        var chatMsgs = document.getElementById("chatMsgs");
+        var chatChips = document.getElementById("chatChips");
+        var chatForm = document.getElementById("chatForm");
+        var chatInput = document.getElementById("chatInput");
+        var chatStarted = false;
+        var chatTimer = null;
+
+        function chatDict() { return CHAT[lang] || CHAT.ar; }
+        function scrollChat() { chatMsgs.scrollTop = chatMsgs.scrollHeight; }
+        function addMsg(text, who) {
+          var div = document.createElement("div");
+          div.className = "msg " + who;
+          div.textContent = text;
+          chatMsgs.appendChild(div);
+          scrollChat();
+          return div;
+        }
+        function addChip(label, fn) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "chip";
+          b.textContent = label;
+          b.addEventListener("click", fn);
+          chatChips.appendChild(b);
+        }
+        function renderChips() {
+          chatChips.innerHTML = "";
+          if (intake) {
+            var c = intakeDict();
+            if (intake.step === "email") {
+              addChip(c.skip, function () { sendChat(c.skip); });
+            }
+            if (intake.step === "plan") {
+              var opts = planSelect.options;
+              for (var i = 0; i < opts.length; i++) {
+                (function (txt) { addChip(txt, function () { sendChat(txt); }); })(opts[i].textContent);
+              }
+            }
+            addChip(c.cancel, function () { sendChat(c.cancel); });
+            return;
+          }
+          chatDict().chips.forEach(function (label) {
+            addChip(label, function () { sendChat(label); });
+          });
+        }
+        function refreshChat() { renderChips(); }
+        function replyFor(text) {
+          var c = chatDict();
+          var s = " " + String(text).toLowerCase() + " ";
+          for (var i = 0; i < c.rules.length; i++) {
+            var r = c.rules[i];
+            for (var j = 0; j < r.k.length; j++) {
+              if (s.indexOf(String(r.k[j]).toLowerCase()) !== -1) return r.r;
+            }
+          }
+          return c.fallback;
+        }
+        var intake = null;
+        function intakeDict() { return INTAKE[lang] || INTAKE.ar; }
+        function copyTextToClipboard(text, done) {
+          function fallback() {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed"; ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            var ok = false;
+            try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+            document.body.removeChild(ta);
+            done(ok);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+          } else { fallback(); }
+        }
+        function startIntake() {
+          intake = { step: "name", data: {} };
+          addMsg(intakeDict().intro, "her");
+          addMsg(intakeDict().ask_name, "her");
+          renderChips();
+        }
+        function finishIntake() {
+          var d = intake.data;
+          var lines = [
+            t("sum_title"),
+            t("sum_name") + ": " + d.name,
+            t("sum_phone") + ": " + d.phone
+          ];
+          if (d.email) lines.push(t("sum_email") + ": " + d.email);
+          lines.push(t("sum_plan") + ": " + d.plan);
+          var text = lines.join("\n");
+          var box = document.createElement("div");
+          box.className = "msg her chat-summary";
+          var pre = document.createElement("pre");
+          pre.textContent = text;
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "btn btn-gold chat-copy";
+          btn.textContent = t("copy_btn");
+          var doneSpan = document.createElement("span");
+          doneSpan.className = "chat-copied";
+          btn.addEventListener("click", function () {
+            copyTextToClipboard(text, function (ok) {
+              doneSpan.textContent = ok ? t("copied") : t("copy_manual");
+            });
+          });
+          box.appendChild(pre);
+          box.appendChild(btn);
+          box.appendChild(doneSpan);
+          chatMsgs.appendChild(box);
+          scrollChat();
+          addMsg(intakeDict().done, "her");
+          intake = null;
+          renderChips();
+        }
+        function handleIntakeAnswer(msg) {
+          var c = intakeDict();
+          var low = msg.toLowerCase();
+          if (low.indexOf(c.cancel.toLowerCase()) !== -1) {
+            intake = null;
+            addMsg(c.cancelled, "her");
+            renderChips();
+            return;
+          }
+          if (intake.step === "name") {
+            if (msg.length < 2) { addMsg(c.err_name, "her"); return; }
+            intake.data.name = msg;
+            intake.step = "email";
+            addMsg(c.ask_email, "her");
+            renderChips();
+            return;
+          }
+          if (intake.step === "email") {
+            if (low.indexOf(c.skip.toLowerCase()) !== -1) {
+              intake.data.email = "";
+            } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(msg)) {
+              addMsg(c.err_email, "her");
+              return;
+            } else {
+              intake.data.email = msg;
+            }
+            intake.step = "phone";
+            addMsg(c.ask_phone, "her");
+            renderChips();
+            return;
+          }
+          if (intake.step === "phone") {
+            var clean = msg.replace(/[\s\-()]/g, "");
+            if (clean.indexOf("00") === 0) clean = "+" + clean.slice(2);
+            if (clean.charAt(0) !== "+") { addMsg(c.err_phone_code, "her"); return; }
+            if (!/^\+[1-9]\d{7,14}$/.test(clean)) { addMsg(c.err_phone, "her"); return; }
+            intake.data.phone = msg;
+            intake.step = "plan";
+            addMsg(c.ask_plan, "her");
+            renderChips();
+            return;
+          }
+          if (intake.step === "plan") {
+            intake.data.plan = msg;
+            finishIntake();
+          }
+        }
+        function sendChat(text) {
+          var msg = String(text || "").trim();
+          if (!msg) return;
+          addMsg(msg, "me");
+          chatInput.value = "";
+          if (intake) { handleIntakeAnswer(msg); return; }
+          var lowMsg = " " + msg.toLowerCase() + " ";
+          var sKeys = intakeDict().startKeys;
+          for (var si = 0; si < sKeys.length; si++) {
+            if (lowMsg.indexOf(String(sKeys[si]).toLowerCase()) !== -1) { startIntake(); return; }
+          }
+          var typing = document.createElement("div");
+          typing.className = "msg her typing";
+          typing.innerHTML = "<i></i><i></i><i></i>";
+          typing.setAttribute("aria-hidden", "true");
+          chatMsgs.appendChild(typing);
+          scrollChat();
+          if (chatTimer) clearTimeout(chatTimer);
+          chatTimer = setTimeout(function () {
+            if (typing.parentNode) typing.parentNode.removeChild(typing);
+            addMsg(replyFor(msg), "her");
+          }, 750);
+        }
+        function openChat() {
+          chatPanel.hidden = false;
+          renderChips();
+          if (!chatStarted) {
+            chatStarted = true;
+            addMsg(t("sup_persona_msg"), "her");
+          }
+          chatInput.focus();
+        }
+        function closeChat() {
+          chatPanel.hidden = true;
+          document.getElementById("fabChat").focus();
+        }
+        document.getElementById("fabChat").addEventListener("click", function () {
+          if (chatPanel.hidden) openChat(); else closeChat();
+        });
+        document.getElementById("personaChatBtn").addEventListener("click", function (e) {
+          e.stopPropagation();
+          openChat();
+        });
+        document.querySelector(".persona").addEventListener("click", function () { openChat(); });
+        document.getElementById("chatClose").addEventListener("click", closeChat);
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && !chatPanel.hidden) closeChat();
+        });
+        chatForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          sendChat(chatInput.value);
+        });
+        document.getElementById("chatOrderLink").addEventListener("click", function () {
+          if (!intake) startIntake();
+          chatInput.focus();
         });
 
         applyBilling();
