@@ -273,6 +273,11 @@
       .field .err{display:none;color:var(--danger);font-size:.83rem;margin-top:4px}
       .field.invalid input,.field.invalid select{border-color:var(--danger)}
       .field.invalid .err{display:block}
+      .field .hint{color:var(--muted);font-size:.83rem;margin-top:4px}
+      .field .ok{display:none;color:var(--teal-deep);font-size:.83rem;margin-top:4px;font-weight:600}
+      .field.valid input{border-color:var(--teal)}
+      .field.valid .ok{display:block}
+      .field input.tel{direction:ltr;text-align:left}
       .summary-box{display:none;background:var(--teal-soft);border:1px solid var(--teal);border-radius:12px;padding:16px 18px;margin-top:16px}
       .summary-box.show{display:block}
       .summary-box h3{font-size:1rem;margin-bottom:6px;color:var(--teal-deep)}
@@ -1069,11 +1074,18 @@
               <input id="inName" name="name" type="text" autocomplete="name" data-i18n-ph="ph_name" placeholder="اكتب اسمك الكامل" />
               <span class="err" data-i18n="err_name">يرجى إدخال الاسم</span>
             </div>
-            <div class="field" id="f-contact">
-              <label for="inContact" data-i18n="lbl_contact">البريد الإلكتروني أو رقم الهاتف *</label>
-              <input id="inContact" name="contact" type="text" autocomplete="email" data-i18n-ph="ph_contact" placeholder="name@mail.com أو ‎+963…" />
-              <span class="err" data-i18n="err_contact">يرجى إدخال وسيلة تواصل صحيحة</span>
+            <div class="field" id="f-email">
+              <label for="inEmail" data-i18n="lbl_email">البريد الإلكتروني</label>
+              <input id="inEmail" name="email" type="email" autocomplete="email" data-i18n-ph="ph_email" placeholder="name@mail.com" />
+              <span class="err" data-i18n="err_email">يرجى إدخال بريد إلكتروني صحيح</span>
             </div>
+          </div>
+          <div class="field" id="f-phone">
+            <label for="inPhone" data-i18n="lbl_phone">رقم الهاتف مع رمز البلد *</label>
+            <input id="inPhone" name="phone" type="tel" class="tel" autocomplete="tel" inputmode="tel" data-i18n-ph="ph_phone" placeholder="+963 9XX XXX XXX" />
+            <p class="hint" data-i18n="hint_phone">اكتب الرقم كاملاً مسبوقاً برمز بلدك — ‎+963 لسوريا مثلاً — فعلى هذا الرقم سنتصل بك ونراسلك.</p>
+            <span class="err" id="errPhone" data-i18n="err_phone_code">رقم الهاتف يجب أن يبدأ برمز البلد مثل ‎+963 — بدون رمز البلد لا نستطيع الاتصال بك</span>
+            <span class="ok" data-i18n="ok_phone">✓ الرقم مكتوب بالصيغة الدولية مع رمز البلد — سنتواصل معك عليه</span>
           </div>
           <div class="frow">
             <div class="field">
@@ -1106,7 +1118,7 @@
             <textarea id="inMsg" name="msg" data-i18n-ph="ph_msg" placeholder="ما الذي تريد بناءه أو تطويره؟ أي تفاصيل تساعدنا على تجهيز عرض دقيق لك…"></textarea>
           </div>
           <button class="btn btn-teal" type="submit" style="width:100%" data-i18n="submit_btn">أرسل الطلب واحصل على عرضك المجاني</button>
-          <p class="form-note" data-i18n="form_note">بالضغط على «أرسل الطلب» يُجهَّز ملخص طلبك هنا في الصفحة لنسخه وإرساله إلينا بأي وسيلة تناسبك.</p>
+          <p class="form-note" data-i18n="form_note">بالضغط على «أرسل الطلب» يُجهَّز ملخص طلبك هنا في الصفحة لنسخه وإرساله إلينا بأي وسيلة تناسبك — وسنتواصل معك بالطريقتين معاً: محادثة هنا مع سلمى، واتصال أو رسالة على رقم هاتفك وبريدك.</p>
           <div class="summary-box" id="summaryBox" role="status">
             <h3 data-i18n="sum_h">تم تجهيز طلبك بنجاح</h3>
             <pre id="summaryText"></pre>
@@ -1236,16 +1248,16 @@
           ord_lead: "املأ النموذج وسيصلك ردّنا خلال ٢٤ ساعة بعرض واضح ومكتوب — الاستشارة الأولى مجانية وبدون أي التزام.",
           ord_p1: "ردّ خلال ٢٤ ساعة كحد أقصى", ord_p2: "عرض سعر مكتوب وسعر نهائي قبل البدء", ord_p3: "دفع بـ Visa أو PayPal من أي مكان، أو شام كاش داخل سوريا", ord_p4: "معلوماتك تبقى سرية ولا تُستخدم إلا للرد على طلبك",
           lbl_name: "الاسم الكامل *", ph_name: "اكتب اسمك الكامل", err_name: "يرجى إدخال الاسم",
-          lbl_contact: "البريد الإلكتروني أو رقم الهاتف *", ph_contact: "name@mail.com أو ‎+963…", err_contact: "يرجى إدخال وسيلة تواصل صحيحة",
+          lbl_email: "البريد الإلكتروني", ph_email: "name@mail.com", err_email: "يرجى إدخال بريد إلكتروني صحيح", lbl_phone: "رقم الهاتف مع رمز البلد *", ph_phone: "+963 9XX XXX XXX", hint_phone: "اكتب الرقم كاملاً مسبوقاً برمز بلدك — ‎+963 لسوريا مثلاً — فعلى هذا الرقم سنتصل بك ونراسلك.", err_phone_code: "رقم الهاتف يجب أن يبدأ برمز البلد مثل ‎+963 — بدون رمز البلد لا نستطيع الاتصال بك", err_phone: "يبدو أن الرقم غير مكتمل — تأكد من رمز البلد في البداية متبوعاً برقم هاتفك كاملاً", ok_phone: "✓ الرقم مكتوب بالصيغة الدولية مع رمز البلد — سنتواصل معك عليه",
           lbl_plan: "الباقة أو الخدمة المطلوبة",
           opt_general: "استشارة عامة — لست متأكداً بعد", opt_p1: "باقة الانطلاقة — $15 شهرياً", opt_p2: "باقة النمو — $45 شهرياً", opt_p3: "باقة الأعمال — $120 شهرياً",
           opt_web: "مشروع: موقع إلكتروني", opt_store: "مشروع: متجر إلكتروني", opt_app: "مشروع: برنامج / تطبيق", opt_game: "مشروع: لعبة", opt_mkt: "خدمة: تسويق رقمي", opt_social: "خدمة: محتوى وتواصل اجتماعي",
           lbl_pay: "طريقة الدفع المفضلة", opt_sham: "شام كاش", opt_undecided: "لم أقرر بعد",
           lbl_msg: "حدثنا عن مشروعك", ph_msg: "ما الذي تريد بناءه أو تطويره؟ أي تفاصيل تساعدنا على تجهيز عرض دقيق لك…",
           submit_btn: "أرسل الطلب واحصل على عرضك المجاني",
-          form_note: "بالضغط على «أرسل الطلب» يُجهَّز ملخص طلبك هنا في الصفحة لنسخه وإرساله إلينا بأي وسيلة تناسبك.",
+          form_note: "بالضغط على «أرسل الطلب» يُجهَّز ملخص طلبك هنا في الصفحة لنسخه وإرساله إلينا بأي وسيلة تناسبك — وسنتواصل معك بالطريقتين معاً: محادثة هنا مع سلمى، واتصال أو رسالة على رقم هاتفك وبريدك.",
           sum_h: "تم تجهيز طلبك بنجاح", copy_btn: "نسخ ملخص الطلب",
-          sum_title: "طلب جديد — موقع A.A", sum_name: "الاسم", sum_contact: "وسيلة التواصل", sum_plan: "الباقة / الخدمة", sum_cycle: "دورة الدفع", sum_pay: "طريقة الدفع المفضلة", sum_msg: "تفاصيل المشروع",
+          sum_title: "طلب جديد — موقع A.A", sum_name: "الاسم", sum_phone: "رقم الهاتف", sum_email: "البريد الإلكتروني", sum_plan: "الباقة / الخدمة", sum_cycle: "دورة الدفع", sum_pay: "طريقة الدفع المفضلة", sum_msg: "تفاصيل المشروع",
           cyc_m: "شهري", cyc_y: "سنوي (خصم ٢٠٪ إضافي)",
           copied: "تم النسخ ✓ أرسله إلينا وسنرد خلال ٢٤ ساعة", copy_manual: "انسخ النص أعلاه يدوياً من فضلك",
           foot_p: "شركة تقنية متكاملة: مواقع وبرمجيات وألعاب وتسويق رقمي — بباقات واضحة وأسعار معلنة، لعملاء في سوريا وحول العالم.",
@@ -1334,16 +1346,16 @@
           ord_lead: "Fill in the form and you will receive our reply within 24 hours with a clear written offer — the first consultation is free and carries no obligation.",
           ord_p1: "Reply within 24 hours at most", ord_p2: "A written quote and a final price before we start", ord_p3: "Pay by Visa or PayPal from anywhere, or Sham Cash inside Syria", ord_p4: "Your information stays confidential and is used only to reply to your request",
           lbl_name: "Full name *", ph_name: "Your full name", err_name: "Please enter your name",
-          lbl_contact: "Email or phone number *", ph_contact: "name@mail.com or +963…", err_contact: "Please enter a valid contact method",
+          lbl_email: "Email address", ph_email: "name@mail.com", err_email: "Please enter a valid email address", lbl_phone: "Phone number with country code *", ph_phone: "+963 9XX XXX XXX", hint_phone: "Write your full number starting with your country code — +963 for Syria, for example — this is the number we will call and message you on.", err_phone_code: "Your phone number must start with the country code, e.g. +963 — without it we cannot call you back", err_phone: "This number looks incomplete — make sure the country code comes first, followed by your full number", ok_phone: "✓ Great — the number is in international format with its country code; we will reach you on it",
           lbl_plan: "Required plan or service",
           opt_general: "General consultation — not sure yet", opt_p1: "Starter plan — $15 / month", opt_p2: "Growth plan — $45 / month", opt_p3: "Business plan — $120 / month",
           opt_web: "Project: website", opt_store: "Project: online store", opt_app: "Project: software / app", opt_game: "Project: game", opt_mkt: "Service: digital marketing", opt_social: "Service: content & social media",
           lbl_pay: "Preferred payment method", opt_sham: "Sham Cash", opt_undecided: "Not decided yet",
           lbl_msg: "Tell us about your project", ph_msg: "What do you want to build or develop? Any details that help us prepare an accurate quote…",
           submit_btn: "Send the request and get your free quote",
-          form_note: "When you press “Send the request”, a summary of your request is prepared here on the page for you to copy and send to us by any means you like.",
+          form_note: "When you press “Send the request”, a summary of your request is prepared here on the page for you to copy and send to us by any means you like — and we will reach out both ways: a chat here with Kate, and a call or message to your phone number and email.",
           sum_h: "Your request is ready", copy_btn: "Copy request summary",
-          sum_title: "New request — A.A website", sum_name: "Name", sum_contact: "Contact", sum_plan: "Plan / service", sum_cycle: "Billing cycle", sum_pay: "Preferred payment method", sum_msg: "Project details",
+          sum_title: "New request — A.A website", sum_name: "Name", sum_phone: "Phone", sum_email: "Email", sum_plan: "Plan / service", sum_cycle: "Billing cycle", sum_pay: "Preferred payment method", sum_msg: "Project details",
           cyc_m: "Monthly", cyc_y: "Yearly (extra 20% off)",
           copied: "Copied ✓ Send it to us and we will reply within 24 hours", copy_manual: "Please copy the text above manually",
           foot_p: "A full-service tech company: websites, software, games, and digital marketing — with clear plans and published prices, for clients in Syria and around the world.",
@@ -1432,16 +1444,16 @@
           ord_lead: "Remplissez le formulaire et vous recevrez notre réponse sous 24 heures avec une offre écrite et claire — la première consultation est gratuite et sans engagement.",
           ord_p1: "Réponse sous 24 heures au maximum", ord_p2: "Un devis écrit et un prix final avant de commencer", ord_p3: "Paiement par Visa ou PayPal depuis partout, ou Sham Cash en Syrie", ord_p4: "Vos informations restent confidentielles et ne servent qu'à répondre à votre demande",
           lbl_name: "Nom complet *", ph_name: "Votre nom complet", err_name: "Veuillez saisir votre nom",
-          lbl_contact: "E-mail ou numéro de téléphone *", ph_contact: "name@mail.com ou +963…", err_contact: "Veuillez saisir un moyen de contact valide",
+          lbl_email: "Adresse e-mail", ph_email: "nom@mail.com", err_email: "Veuillez saisir une adresse e-mail valide", lbl_phone: "Numéro de téléphone avec indicatif du pays *", ph_phone: "+963 9XX XXX XXX", hint_phone: "Écrivez le numéro complet en commençant par l'indicatif de votre pays — +963 pour la Syrie, par exemple — c'est sur ce numéro que nous vous appellerons et écrirons.", err_phone_code: "Le numéro doit commencer par l'indicatif du pays, par ex. +963 — sans lui, nous ne pouvons pas vous rappeler", err_phone: "Ce numéro semble incomplet — vérifiez que l'indicatif vient en premier, suivi de votre numéro complet", ok_phone: "✓ Parfait — le numéro est au format international avec son indicatif ; nous vous joindrons dessus",
           lbl_plan: "Formule ou service souhaité",
           opt_general: "Consultation générale — je ne suis pas encore sûr", opt_p1: "Formule Lancement — $15 / mois", opt_p2: "Formule Croissance — $45 / mois", opt_p3: "Formule Entreprise — $120 / mois",
           opt_web: "Projet : site web", opt_store: "Projet : boutique en ligne", opt_app: "Projet : logiciel / application", opt_game: "Projet : jeu", opt_mkt: "Service : marketing digital", opt_social: "Service : contenu et réseaux sociaux",
           lbl_pay: "Moyen de paiement préféré", opt_sham: "Sham Cash", opt_undecided: "Pas encore décidé",
           lbl_msg: "Parlez-nous de votre projet", ph_msg: "Que voulez-vous créer ou développer ? Tous les détails qui nous aideront à préparer un devis précis…",
           submit_btn: "Envoyer la demande et recevoir mon devis gratuit",
-          form_note: "En appuyant sur « Envoyer la demande », un résumé de votre demande est préparé ici même, sur la page, pour que vous le copiiez et nous l'envoyiez par le moyen de votre choix.",
+          form_note: "En appuyant sur « Envoyer la demande », un résumé de votre demande est préparé ici même, sur la page, pour que vous le copiiez et nous l'envoyiez par le moyen de votre choix — et nous vous contacterons des deux façons : dans la conversation ici avec Andela, et par appel ou message sur votre numéro de téléphone et votre e-mail.",
           sum_h: "Votre demande est prête", copy_btn: "Copier le résumé de la demande",
-          sum_title: "Nouvelle demande — site A.A", sum_name: "Nom", sum_contact: "Contact", sum_plan: "Formule / service", sum_cycle: "Cycle de facturation", sum_pay: "Moyen de paiement préféré", sum_msg: "Détails du projet",
+          sum_title: "Nouvelle demande — site A.A", sum_name: "Nom", sum_phone: "Téléphone", sum_email: "E-mail", sum_plan: "Formule / service", sum_cycle: "Cycle de facturation", sum_pay: "Moyen de paiement préféré", sum_msg: "Détails du projet",
           cyc_m: "Mensuel", cyc_y: "Annuel (20 % de remise supplémentaire)",
           copied: "Copié ✓ Envoyez-le-nous et nous répondrons sous 24 heures", copy_manual: "Veuillez copier le texte ci-dessus manuellement",
           foot_p: "Une entreprise technologique complète : sites web, logiciels, jeux et marketing digital — avec des formules claires et des prix affichés, pour des clients en Syrie et dans le monde entier.",
@@ -1530,16 +1542,16 @@
           ord_lead: "Completa el formulario y recibirás nuestra respuesta en 24 horas con una oferta clara y por escrito: la primera consulta es gratuita y sin ningún compromiso.",
           ord_p1: "Respuesta en un máximo de 24 horas", ord_p2: "Presupuesto por escrito y precio final antes de empezar", ord_p3: "Pago con Visa o PayPal desde cualquier lugar, o Sham Cash dentro de Siria", ord_p4: "Tu información se mantiene confidencial y solo se usa para responder a tu solicitud",
           lbl_name: "Nombre completo *", ph_name: "Tu nombre completo", err_name: "Por favor, introduce tu nombre",
-          lbl_contact: "Correo electrónico o número de teléfono *", ph_contact: "name@mail.com o +963…", err_contact: "Por favor, introduce un medio de contacto válido",
+          lbl_email: "Correo electrónico", ph_email: "nombre@mail.com", err_email: "Por favor, introduce un correo electrónico válido", lbl_phone: "Número de teléfono con código de país *", ph_phone: "+963 9XX XXX XXX", hint_phone: "Escribe el número completo empezando por el código de tu país — +963 para Siria, por ejemplo — a ese número te llamaremos y escribiremos.", err_phone_code: "El número debe empezar por el código de país, ej. +963 — sin él no podemos llamarte", err_phone: "Este número parece incompleto — asegúrate de que el código de país va primero, seguido de tu número completo", ok_phone: "✓ Perfecto — el número está en formato internacional con su código de país; te contactaremos en él",
           lbl_plan: "Plan o servicio solicitado",
           opt_general: "Consulta general: aún no estoy seguro", opt_p1: "Plan Despegue — $15 / mes", opt_p2: "Plan Crecimiento — $45 / mes", opt_p3: "Plan Empresas — $120 / mes",
           opt_web: "Proyecto: sitio web", opt_store: "Proyecto: tienda en línea", opt_app: "Proyecto: software / aplicación", opt_game: "Proyecto: videojuego", opt_mkt: "Servicio: marketing digital", opt_social: "Servicio: contenido y redes sociales",
           lbl_pay: "Método de pago preferido", opt_sham: "Sham Cash", opt_undecided: "Aún no lo he decidido",
           lbl_msg: "Cuéntanos tu proyecto", ph_msg: "¿Qué quieres crear o desarrollar? Cualquier detalle que nos ayude a preparar un presupuesto preciso…",
           submit_btn: "Enviar la solicitud y recibir mi presupuesto gratuito",
-          form_note: "Al pulsar «Enviar la solicitud», se prepara aquí en la página un resumen de tu solicitud para que lo copies y nos lo envíes por el medio que prefieras.",
+          form_note: "Al pulsar «Enviar la solicitud», se prepara aquí en la página un resumen de tu solicitud para que lo copies y nos lo envíes por el medio que prefieras — y te contactaremos de las dos formas: en el chat aquí con Lucía, y con una llamada o mensaje a tu número de teléfono y tu correo.",
           sum_h: "Tu solicitud está lista", copy_btn: "Copiar el resumen de la solicitud",
-          sum_title: "Nueva solicitud — sitio web de A.A", sum_name: "Nombre", sum_contact: "Contacto", sum_plan: "Plan / servicio", sum_cycle: "Ciclo de facturación", sum_pay: "Método de pago preferido", sum_msg: "Detalles del proyecto",
+          sum_title: "Nueva solicitud — sitio web de A.A", sum_name: "Nombre", sum_phone: "Teléfono", sum_email: "Correo", sum_plan: "Plan / servicio", sum_cycle: "Ciclo de facturación", sum_pay: "Método de pago preferido", sum_msg: "Detalles del proyecto",
           cyc_m: "Mensual", cyc_y: "Anual (20 % de descuento extra)",
           copied: "Copiado ✓ Envíalo y te responderemos en 24 horas", copy_manual: "Por favor, copia el texto de arriba manualmente",
           foot_p: "Una empresa tecnológica integral: sitios web, software, videojuegos y marketing digital, con planes claros y precios publicados, para clientes en Siria y en todo el mundo.",
@@ -1628,16 +1640,16 @@
           ord_lead: "填写表格，您将在 24 小时内收到我们清晰的书面报价回复——首次咨询免费且毫无义务。",
           ord_p1: "最迟 24 小时内回复", ord_p2: "开始前提供书面报价和最终价格", ord_p3: "可从任何地方通过 Visa 或 PayPal 付款，或在叙利亚境内使用 Sham Cash", ord_p4: "您的信息严格保密，仅用于回复您的请求",
           lbl_name: "全名 *", ph_name: "您的全名", err_name: "请输入您的姓名",
-          lbl_contact: "电子邮件或电话号码 *", ph_contact: "name@mail.com 或 +963…", err_contact: "请输入有效的联系方式",
+          lbl_email: "电子邮件地址", ph_email: "name@mail.com", err_email: "请输入有效的电子邮件地址", lbl_phone: "电话号码（含国家代码）*", ph_phone: "+963 9XX XXX XXX", hint_phone: "请填写以您所在国家代码开头的完整号码——例如叙利亚为 +963——我们将通过这个号码给您打电话和发消息。", err_phone_code: "电话号码必须以国家代码开头，例如 +963——没有国家代码，我们无法给您回电", err_phone: "号码似乎不完整——请确认国家代码在前，后跟您的完整号码", ok_phone: "✓ 很好——号码为带国家代码的国际格式，我们将通过它与您联系",
           lbl_plan: "所需套餐或服务",
           opt_general: "一般咨询——尚不确定", opt_p1: "起步版套餐 — $15 / 月", opt_p2: "成长版套餐 — $45 / 月", opt_p3: "企业版套餐 — $120 / 月",
           opt_web: "项目：网站", opt_store: "项目：在线商店", opt_app: "项目：软件 / 应用", opt_game: "项目：游戏", opt_mkt: "服务：数字营销", opt_social: "服务：内容与社交媒体",
           lbl_pay: "首选付款方式", opt_sham: "Sham Cash", opt_undecided: "尚未决定",
           lbl_msg: "向我们介绍您的项目", ph_msg: "您想构建或开发什么？任何有助于我们准备准确报价的细节…",
           submit_btn: "提交申请并获取免费报价",
-          form_note: "点击“提交申请”后，您的申请摘要将在此页面上准备好，供您复制并通过任何方便的方式发送给我们。",
+          form_note: "点击“提交申请”后，您的申请摘要将在此页面上准备好，供您复制并通过任何方便的方式发送给我们——我们将通过两种方式与您联系：在这里与小梅聊天，以及拨打或发送消息到您留下的电话号码和电子邮件。",
           sum_h: "您的申请已准备好", copy_btn: "复制申请摘要",
-          sum_title: "新申请 — A.A 网站", sum_name: "姓名", sum_contact: "联系方式", sum_plan: "套餐 / 服务", sum_cycle: "计费周期", sum_pay: "首选付款方式", sum_msg: "项目详情",
+          sum_title: "新申请 — A.A 网站", sum_name: "姓名", sum_phone: "电话", sum_email: "电子邮件", sum_plan: "套餐 / 服务", sum_cycle: "计费周期", sum_pay: "首选付款方式", sum_msg: "项目详情",
           cyc_m: "按月", cyc_y: "按年（额外 20% 折扣）",
           copied: "已复制 ✓ 请发送给我们，我们将在 24 小时内回复", copy_manual: "请手动复制上方文本",
           foot_p: "一家综合性技术公司：网站、软件、游戏和数字营销——套餐清晰、价格公开，服务叙利亚及世界各地的客户。",
@@ -2082,13 +2094,44 @@
           document.getElementById(id).classList.toggle("invalid", bad);
           return !bad;
         }
+        var phoneInput = document.getElementById("inPhone");
+        var phoneField = document.getElementById("f-phone");
+        var errPhone = document.getElementById("errPhone");
+        function phoneStatus() {
+          var raw = phoneInput.value.trim();
+          var clean = raw.replace(/[\s\-()]/g, "");
+          if (clean.indexOf("00") === 0) clean = "+" + clean.slice(2);
+          if (!raw) return "empty";
+          if (clean.charAt(0) !== "+") return "code";
+          if (!/^\+[1-9]\d{7,14}$/.test(clean)) return "bad";
+          return "ok";
+        }
+        function paintPhone(submitted) {
+          var st = phoneStatus();
+          var good = st === "ok";
+          phoneField.classList.toggle("valid", good);
+          if (good) {
+            phoneField.classList.remove("invalid");
+            return true;
+          }
+          if (submitted) {
+            errPhone.textContent = t(st === "bad" ? "err_phone" : "err_phone_code");
+            phoneField.classList.add("invalid");
+          }
+          return false;
+        }
+        phoneInput.addEventListener("input", function () { paintPhone(false); });
+        phoneInput.addEventListener("blur", function () { if (phoneInput.value.trim()) paintPhone(true); });
+
         form.addEventListener("submit", function (e) {
           e.preventDefault();
           var name = document.getElementById("inName").value.trim();
-          var contact = document.getElementById("inContact").value.trim();
+          var email = document.getElementById("inEmail").value.trim();
+          var phoneRaw = phoneInput.value.trim();
           var okName = setInvalid("f-name", name.length < 2);
-          var okContact = setInvalid("f-contact", contact.length < 5);
-          if (!okName || !okContact) {
+          var okEmail = setInvalid("f-email", email.length > 0 && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email));
+          var okPhone = paintPhone(true);
+          if (!okName || !okEmail || !okPhone) {
             summaryBox.classList.remove("show");
             return;
           }
@@ -2099,11 +2142,14 @@
           var lines = [
             t("sum_title"),
             t("sum_name") + ": " + name,
-            t("sum_contact") + ": " + contact,
+            t("sum_phone") + ": " + phoneRaw
+          ];
+          if (email) lines.push(t("sum_email") + ": " + email);
+          lines.push(
             t("sum_plan") + ": " + planText,
             t("sum_cycle") + ": " + (yearly ? t("cyc_y") : t("cyc_m")),
             t("sum_pay") + ": " + payText
-          ];
+          );
           if (msg) lines.push(t("sum_msg") + ": " + msg);
           lastSummary = lines.join("\n");
           summaryText.textContent = lastSummary;
