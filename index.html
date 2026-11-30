@@ -431,9 +431,45 @@
       .best-item h3{font-size:1.02rem;font-weight:800;margin-bottom:7px;color:var(--teal-deep)}
       .best-item p{color:var(--muted);font-size:.9rem}
       @media (prefers-reduced-motion: reduce){ .proj{transition:none} .proj:hover{transform:none} }
+
+      /* ---------- motion & interactivity layer ---------- */
+      .scroll-progress{position:fixed;top:0;inset-inline-start:0;height:3px;width:0;background:var(--gold);z-index:95}
+      /* scroll reveal — the hidden state only exists once JS adds html.motion, so content is never hidden without JS */
+      html.motion .rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease var(--d,0s),transform .7s cubic-bezier(.22,.61,.36,1) var(--d,0s)}
+      html.motion .rv-zoom{transform:translateY(14px) scale(.94)}
+      html.motion .rv.in{opacity:1;transform:none}
+      /* hero: soft glow that follows the cursor + a stage for parallax/tilt */
+      .hero{position:relative}
+      .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(560px circle at var(--mx,50%) var(--my,-10%),rgba(232,182,76,.14),transparent 65%);pointer-events:none}
+      .hero .wrap{position:relative;z-index:1}
+      .hero-img{transition:transform .25s ease-out}
+      /* services ticker — an endlessly scrolling strip (pauses on hover) */
+      .ticker{background:var(--navy);border-block:1px solid rgba(232,182,76,.35);overflow:hidden;padding:13px 0;direction:ltr}
+      .ticker-track{display:flex;width:max-content;animation:tickmove 38s linear infinite}
+      .ticker:hover .ticker-track{animation-play-state:paused}
+      .tk{display:inline-flex;align-items:center;gap:26px;padding-inline-end:26px;color:var(--on-navy);font-weight:600;font-size:.95rem;white-space:nowrap}
+      .tk i{width:8px;height:8px;background:var(--gold);transform:rotate(45deg);flex:none;border-radius:1px}
+      @keyframes tickmove{to{transform:translateX(-50%)}}
+      /* service icons gently float; each card on its own rhythm */
+      html.motion .svc .ic svg{animation:iconfloat 3.8s ease-in-out infinite}
+      html.motion .svc:nth-child(3n+2) .ic svg{animation-delay:.6s}
+      html.motion .svc:nth-child(3n) .ic svg{animation-delay:1.2s}
+      @keyframes iconfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+      /* scrollspy: underline the nav link of the section on screen */
+      .nav a.on:not(.nav-cta)::after{transform:scaleX(1)}
+      /* chat button breathes gently to invite a tap */
+      html.motion .fab{animation:fabpulse 2.8s ease-in-out infinite}
+      @keyframes fabpulse{0%,100%{box-shadow:0 14px 30px -10px rgba(13,125,116,.55)}50%{box-shadow:0 14px 34px -8px rgba(13,125,116,.55),0 0 0 7px rgba(45,212,191,.16)}}
+      @media (prefers-reduced-motion: reduce){
+        .ticker-track{animation:none}
+        html.motion .svc .ic svg,html.motion .fab{animation:none}
+        .hero::before{display:none}
+        .hero-img{transition:none}
+      }
     </style>
   </head>
   <body>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
     <!-- ======================= top bar ======================= -->
     <div class="topbar">
@@ -494,6 +530,28 @@
         </div>
       </div>
     </header>
+
+    <!-- ======================= services ticker ======================= -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span class="tk"><i></i><span data-i18n="mq1">تطوير مواقع إلكترونية</span></span>
+        <span class="tk"><i></i><span data-i18n="mq2">برمجيات وتطبيقات مخصصة</span></span>
+        <span class="tk"><i></i><span data-i18n="mq3">تسويق رقمي وإعلانات</span></span>
+        <span class="tk"><i></i><span data-i18n="mq4">محتوى وتواصل اجتماعي</span></span>
+        <span class="tk"><i></i><span data-i18n="mq5">تطوير ألعاب</span></span>
+        <span class="tk"><i></i><span data-i18n="mq6">تصميم تجربة وواجهة استخدام</span></span>
+        <span class="tk"><i></i><span data-i18n="mq7">دعم ٢٤/٧ بخمس لغات</span></span>
+        <span class="tk"><i></i><span data-i18n="mq8">خصم ٧٠٪ على جميع الباقات</span></span>
+        <span class="tk"><i></i><span data-i18n="mq1">تطوير مواقع إلكترونية</span></span>
+        <span class="tk"><i></i><span data-i18n="mq2">برمجيات وتطبيقات مخصصة</span></span>
+        <span class="tk"><i></i><span data-i18n="mq3">تسويق رقمي وإعلانات</span></span>
+        <span class="tk"><i></i><span data-i18n="mq4">محتوى وتواصل اجتماعي</span></span>
+        <span class="tk"><i></i><span data-i18n="mq5">تطوير ألعاب</span></span>
+        <span class="tk"><i></i><span data-i18n="mq6">تصميم تجربة وواجهة استخدام</span></span>
+        <span class="tk"><i></i><span data-i18n="mq7">دعم ٢٤/٧ بخمس لغات</span></span>
+        <span class="tk"><i></i><span data-i18n="mq8">خصم ٧٠٪ على جميع الباقات</span></span>
+      </div>
+    </div>
 
     <!-- ======================= services ======================= -->
     <section id="services">
@@ -1323,7 +1381,8 @@
           copied: "تم النسخ ✓ أرسله إلينا وسنرد خلال ٢٤ ساعة", copy_manual: "انسخ النص أعلاه يدوياً من فضلك",
           foot_p: "شركة تقنية متكاملة: مواقع وبرمجيات وألعاب وتسويق رقمي — بباقات واضحة وأسعار معلنة، لعملاء في سوريا وحول العالم.",
           foot_compare: "مقارنة الباقات", foot_order: "اطلب الآن",
-          rights: "© A.A — جميع الحقوق محفوظة", foot_pay: "الدفع: Visa · PayPal · شام كاش"
+          rights: "© A.A — جميع الحقوق محفوظة", foot_pay: "الدفع: Visa · PayPal · شام كاش",
+          mq1: "تطوير مواقع إلكترونية", mq2: "برمجيات وتطبيقات مخصصة", mq3: "تسويق رقمي وإعلانات", mq4: "محتوى وتواصل اجتماعي", mq5: "تطوير ألعاب", mq6: "تصميم تجربة وواجهة استخدام", mq7: "دعم ٢٤/٧ بخمس لغات", mq8: "خصم ٧٠٪ على جميع الباقات"
         };
 
         I18N.en = {
@@ -1421,7 +1480,8 @@
           copied: "Copied ✓ Send it to us and we will reply within 24 hours", copy_manual: "Please copy the text above manually",
           foot_p: "A full-service tech company: websites, software, games, and digital marketing — with clear plans and published prices, for clients in Syria and around the world.",
           foot_compare: "Compare plans", foot_order: "Order now",
-          rights: "© A.A — All rights reserved", foot_pay: "Payment: Visa · PayPal · Sham Cash"
+          rights: "© A.A — All rights reserved", foot_pay: "Payment: Visa · PayPal · Sham Cash",
+          mq1: "Website development", mq2: "Custom software & apps", mq3: "Digital marketing & ads", mq4: "Content & social media", mq5: "Game development", mq6: "UX & UI design", mq7: "24/7 support in five languages", mq8: "70% off all plans"
         };
 
         I18N.fr = {
@@ -1519,7 +1579,8 @@
           copied: "Copié ✓ Envoyez-le-nous et nous répondrons sous 24 heures", copy_manual: "Veuillez copier le texte ci-dessus manuellement",
           foot_p: "Une entreprise technologique complète : sites web, logiciels, jeux et marketing digital — avec des formules claires et des prix affichés, pour des clients en Syrie et dans le monde entier.",
           foot_compare: "Comparer les formules", foot_order: "Commander",
-          rights: "© A.A — Tous droits réservés", foot_pay: "Paiement : Visa · PayPal · Sham Cash"
+          rights: "© A.A — Tous droits réservés", foot_pay: "Paiement : Visa · PayPal · Sham Cash",
+          mq1: "Développement de sites web", mq2: "Logiciels et applications sur mesure", mq3: "Marketing digital et publicité", mq4: "Contenu et réseaux sociaux", mq5: "Développement de jeux", mq6: "Design UX et UI", mq7: "Assistance 24/7 en cinq langues", mq8: "-70 % sur toutes les formules"
         };
 
         I18N.es = {
@@ -1617,7 +1678,8 @@
           copied: "Copiado ✓ Envíalo y te responderemos en 24 horas", copy_manual: "Por favor, copia el texto de arriba manualmente",
           foot_p: "Una empresa tecnológica integral: sitios web, software, videojuegos y marketing digital, con planes claros y precios publicados, para clientes en Siria y en todo el mundo.",
           foot_compare: "Comparar planes", foot_order: "Pedir ahora",
-          rights: "© A.A — Todos los derechos reservados", foot_pay: "Pago: Visa · PayPal · Sham Cash"
+          rights: "© A.A — Todos los derechos reservados", foot_pay: "Pago: Visa · PayPal · Sham Cash",
+          mq1: "Desarrollo de sitios web", mq2: "Software y aplicaciones a medida", mq3: "Marketing digital y publicidad", mq4: "Contenido y redes sociales", mq5: "Desarrollo de videojuegos", mq6: "Diseño UX y UI", mq7: "Soporte 24/7 en cinco idiomas", mq8: "70 % de descuento en todos los planes"
         };
 
         I18N.zh = {
@@ -1715,7 +1777,8 @@
           copied: "已复制 ✓ 请发送给我们，我们将在 24 小时内回复", copy_manual: "请手动复制上方文本",
           foot_p: "一家综合性技术公司：网站、软件、游戏和数字营销——套餐清晰、价格公开，服务叙利亚及世界各地的客户。",
           foot_compare: "比较套餐", foot_order: "立即订购",
-          rights: "© A.A — 版权所有", foot_pay: "付款方式：Visa · PayPal · Sham Cash"
+          rights: "© A.A — 版权所有", foot_pay: "付款方式：Visa · PayPal · Sham Cash",
+          mq1: "网站开发", mq2: "定制软件与应用", mq3: "数字营销与广告", mq4: "内容与社交媒体", mq5: "游戏开发", mq6: "用户体验与界面设计", mq7: "五种语言 24/7 支持", mq8: "所有套餐直降 70%"
         };
 
         /* ---------- customer-service strings (all languages) ---------- */
@@ -2644,6 +2707,147 @@
           if (!intake) startIntake();
           chatInput.focus();
         });
+
+        /* ================= motion & interactivity ================= */
+        (function () {
+          if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+          var finePointer = window.matchMedia("(pointer: fine)").matches;
+
+          /* --- reading-progress bar --- */
+          var bar = document.getElementById("scrollProgress");
+          var barTick = false;
+          function paintBar() {
+            var h = document.documentElement;
+            var max = h.scrollHeight - h.clientHeight;
+            bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+            barTick = false;
+          }
+          window.addEventListener("scroll", function () {
+            if (!barTick) { barTick = true; requestAnimationFrame(paintBar); }
+          }, { passive: true });
+          paintBar();
+
+          /* --- scroll reveal (staggered per row) + animated counters --- */
+          function countUp(el) {
+            var m = el.textContent.trim().match(/^(\d+)(.*)$/);
+            if (!m) return;
+            var target = parseInt(m[1], 10), suffix = m[2], t0 = null;
+            function frame(ts) {
+              if (!t0) t0 = ts;
+              var k = Math.min((ts - t0) / 1300, 1);
+              var eased = 1 - Math.pow(1 - k, 3);
+              el.textContent = Math.round(target * eased) + suffix;
+              if (k < 1) requestAnimationFrame(frame);
+            }
+            requestAnimationFrame(frame);
+          }
+          var targets = [];
+          document.querySelectorAll(".sec-head, .svc, .why-list li, .step, .craft-item, .plan, .cmp-table, .proj, .pay-card, .best-item, .faq-list details, .custom-strip, .order form, .hero-in > *, .hero-img, .trust span").forEach(function (el) { targets.push(el); });
+          document.querySelectorAll(".why-in img, .stat, .co-stat, .persona").forEach(function (el) {
+            el.classList.add("rv-zoom");
+            if (targets.indexOf(el) === -1) targets.push(el);
+          });
+          var seenParents = [];
+          targets.forEach(function (el) {
+            el.classList.add("rv");
+            var p = el.parentElement, idx = 0, i;
+            for (i = 0; i < seenParents.length; i++) if (seenParents[i] === p) idx++;
+            seenParents.push(p);
+            el.style.setProperty("--d", Math.min(idx * 0.07, 0.42) + "s");
+          });
+          document.documentElement.classList.add("motion");
+          if ("IntersectionObserver" in window) {
+            var io = new IntersectionObserver(function (entries) {
+              entries.forEach(function (en) {
+                if (!en.isIntersecting) return;
+                var el = en.target;
+                el.classList.add("in");
+                io.unobserve(el);
+                if (el.classList.contains("stat") || el.classList.contains("co-stat")) {
+                  var b = el.querySelector("b");
+                  if (b) countUp(b);
+                }
+                setTimeout(function () {
+                  el.classList.remove("rv", "rv-zoom", "in");
+                  el.style.removeProperty("--d");
+                }, 1500);
+              });
+            }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+            targets.forEach(function (el) { io.observe(el); });
+            /* safety net: anything still hidden after 4s (e.g. a capture that never scrolls) is shown */
+            setTimeout(function () {
+              targets.forEach(function (el) {
+                if (el.classList.contains("rv") && !el.classList.contains("in")) {
+                  var r = el.getBoundingClientRect();
+                  if (r.top < window.innerHeight) el.classList.add("in");
+                }
+              });
+            }, 4000);
+          } else {
+            document.documentElement.classList.remove("motion");
+          }
+
+          /* --- scrollspy: underline the nav link of the section on screen --- */
+          var navLinks = {};
+          document.querySelectorAll(".nav a[href^='#']").forEach(function (a) {
+            navLinks[a.getAttribute("href").slice(1)] = a;
+          });
+          if ("IntersectionObserver" in window) {
+            var spy = new IntersectionObserver(function (entries) {
+              entries.forEach(function (en) {
+                if (!en.isIntersecting) return;
+                Object.keys(navLinks).forEach(function (k) { navLinks[k].classList.remove("on"); });
+                if (navLinks[en.target.id]) navLinks[en.target.id].classList.add("on");
+              });
+            }, { rootMargin: "-38% 0px -55% 0px" });
+            Object.keys(navLinks).forEach(function (id) {
+              var s = document.getElementById(id);
+              if (s) spy.observe(s);
+            });
+          }
+
+          /* --- hero: cursor glow, gentle parallax on scroll, slight tilt toward the cursor --- */
+          var hero = document.querySelector(".hero");
+          var heroImg = document.querySelector(".hero-img");
+          var mx = 0, my = 0, par = 0, heroTick = false;
+          function paintHero() {
+            heroTick = false;
+            if (!heroImg) return;
+            var t = "";
+            if (par) t += "translateY(" + par.toFixed(1) + "px) ";
+            if (finePointer) t += "perspective(1200px) rotateX(" + (-my * 1.6).toFixed(2) + "deg) rotateY(" + (mx * 2.2).toFixed(2) + "deg)";
+            heroImg.style.transform = t;
+          }
+          function queueHero() { if (!heroTick) { heroTick = true; requestAnimationFrame(paintHero); } }
+          window.addEventListener("scroll", function () {
+            var y = window.scrollY || 0;
+            if (y < 720) { par = Math.min(y * 0.05, 30); queueHero(); }
+          }, { passive: true });
+          if (finePointer && hero) {
+            hero.addEventListener("mousemove", function (e) {
+              var r = hero.getBoundingClientRect();
+              var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+              hero.style.setProperty("--mx", (x * 100) + "%");
+              hero.style.setProperty("--my", (y * 100) + "%");
+              mx = x - 0.5; my = y - 0.5;
+              queueHero();
+            });
+            hero.addEventListener("mouseleave", function () { mx = 0; my = 0; queueHero(); });
+          }
+
+          /* --- cards lean toward the cursor (desktop pointers only) --- */
+          if (finePointer) {
+            document.querySelectorAll(".svc, .proj, .plan").forEach(function (card) {
+              card.addEventListener("mousemove", function (e) {
+                var r = card.getBoundingClientRect();
+                var x = (e.clientX - r.left) / r.width - 0.5;
+                var y = (e.clientY - r.top) / r.height - 0.5;
+                card.style.transform = "perspective(900px) rotateX(" + (-y * 5).toFixed(2) + "deg) rotateY(" + (x * 5).toFixed(2) + "deg) translateY(-3px)";
+              });
+              card.addEventListener("mouseleave", function () { card.style.transform = ""; });
+            });
+          }
+        })();
 
         applyBilling();
       })();
