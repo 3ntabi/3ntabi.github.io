@@ -868,9 +868,9 @@
             <thead>
               <tr>
                 <th scope="col" data-i18n="th_feat">الميزة</th>
-                <th scope="col" class="c" data-i18n-html="th1_html">الانطلاقة<br /><s>$49</s> $15 / شهر</th>
-                <th scope="col" class="c pop-h" data-i18n-html="th2_html">النمو<br /><s>$149</s> $45 / شهر</th>
-                <th scope="col" class="c" data-i18n-html="th3_html">الأعمال<br /><s>$399</s> $120 / شهر</th>
+                <th scope="col" class="c" data-i18n-html="th1_html">الانطلاقة<br /><s>$<span class="cmp-was" data-monthly="49" data-yearly="39">49</span></s> $<span class="cmp-amt" data-monthly="15" data-yearly="12">15</span> / شهر</th>
+                <th scope="col" class="c pop-h" data-i18n-html="th2_html">النمو<br /><s>$<span class="cmp-was" data-monthly="149" data-yearly="119">149</span></s> $<span class="cmp-amt" data-monthly="45" data-yearly="36">45</span> / شهر</th>
+                <th scope="col" class="c" data-i18n-html="th3_html">الأعمال<br /><s>$<span class="cmp-was" data-monthly="399" data-yearly="319">399</span></s> $<span class="cmp-amt" data-monthly="120" data-yearly="96">120</span> / شهر</th>
               </tr>
             </thead>
             <tbody>
@@ -1238,9 +1238,9 @@
               <label for="inPlan" data-i18n="lbl_plan">الباقة أو الخدمة المطلوبة</label>
               <select id="inPlan" name="plan">
                 <option value="general" data-i18n="opt_general">استشارة عامة — لست متأكداً بعد</option>
-                <option value="plan1" data-i18n="opt_p1">باقة الانطلاقة — $15 شهرياً</option>
-                <option value="plan2" data-i18n="opt_p2">باقة النمو — $45 شهرياً</option>
-                <option value="plan3" data-i18n="opt_p3">باقة الأعمال — $120 شهرياً</option>
+                <option value="plan1" data-i18n-opt="opt_p1">باقة الانطلاقة — $15 شهرياً</option>
+                <option value="plan2" data-i18n-opt="opt_p2">باقة النمو — $45 شهرياً</option>
+                <option value="plan3" data-i18n-opt="opt_p3">باقة الأعمال — $120 شهرياً</option>
                 <option value="web" data-i18n="opt_web">مشروع: موقع إلكتروني</option>
                 <option value="store" data-i18n="opt_store">مشروع: متجر إلكتروني</option>
                 <option value="app" data-i18n="opt_app">مشروع: برنامج / تطبيق</option>
@@ -1322,7 +1322,7 @@
       <div class="chat-msgs" id="chatMsgs" aria-live="polite"></div>
       <div class="chat-chips" id="chatChips"></div>
       <form class="chat-form" id="chatForm">
-        <input id="chatInput" type="text" autocomplete="off" data-i18n-ph="chat_ph" placeholder="اكتب رسالتك هنا…" aria-label="Message" />
+        <input id="chatInput" type="text" autocomplete="off" data-i18n-ph="chat_ph" data-i18n-aria="chat_ph" placeholder="اكتب رسالتك هنا…" aria-label="اكتب رسالتك هنا…" />
         <button type="submit" class="chat-send" data-i18n="chat_send">إرسال</button>
       </form>
       <button type="button" class="chat-order-link" id="chatOrderLink" data-i18n="chat_order_link">ابدأ طلب مشروعك معي هنا — خطوة بخطوة</button>
@@ -1381,7 +1381,7 @@
           bill_m: "يُدفع شهرياً — ألغِ في أي وقت", bill_y: "المعروض شهرياً عند الدفع السنوي — وفّر ٢٠٪ إضافية",
           cmp_h: "قارن بين الباقات", cmp_sub: "كل التفاصيل في جدول واحد، لتختار بثقة ما يناسب عملك وميزانيتك.",
           th_feat: "الميزة",
-          th1_html: "الانطلاقة<br /><s>$49</s> $15 / شهر", th2_html: "النمو<br /><s>$149</s> $45 / شهر", th3_html: "الأعمال<br /><s>$399</s> $120 / شهر",
+          th1_html: "الانطلاقة<br /><s>$<span class=\"cmp-was\" data-monthly=\"49\" data-yearly=\"39\">49</span></s> $<span class=\"cmp-amt\" data-monthly=\"15\" data-yearly=\"12\">15</span> / شهر", th2_html: "النمو<br /><s>$<span class=\"cmp-was\" data-monthly=\"149\" data-yearly=\"119\">149</span></s> $<span class=\"cmp-amt\" data-monthly=\"45\" data-yearly=\"36\">45</span> / شهر", th3_html: "الأعمال<br /><s>$<span class=\"cmp-was\" data-monthly=\"399\" data-yearly=\"319\">399</span></s> $<span class=\"cmp-amt\" data-monthly=\"120\" data-yearly=\"96\">120</span> / شهر",
           cf1: "الموقع الإلكتروني", cf2: "منشورات التواصل الاجتماعي", cf3: "فيديوهات ترويجية قصيرة", cf4: "إدارة الإعلانات المدفوعة", cf5: "تحسين محركات البحث SEO", cf6: "تقارير الأداء", cf7: "قنوات الدعم", cf8: "تطويرات مخصصة",
           v_5pages: "تعريفي — ٥ صفحات", v_15pages: "موقع / متجر — ١٥ صفحة", v_unlimited: "غير محدود + أنظمة خاصة",
           v_8posts: "٨ شهرياً — منصتان", v_16posts: "١٦ شهرياً — ٣ منصات", v_daily: "يومياً — ٤ منصات",
@@ -1415,7 +1415,7 @@
           lbl_name: "الاسم الكامل *", ph_name: "اكتب اسمك الكامل", err_name: "يرجى إدخال الاسم",
           lbl_email: "البريد الإلكتروني", ph_email: "name@mail.com", err_email: "يرجى إدخال بريد إلكتروني صحيح", lbl_phone: "رقم الهاتف مع رمز البلد *", ph_phone: "+963 9XX XXX XXX", hint_phone: "اكتب الرقم كاملاً مسبوقاً برمز بلدك — ‎+963 لسوريا مثلاً — فعلى هذا الرقم سنتصل بك ونراسلك.", err_phone_code: "رقم الهاتف يجب أن يبدأ برمز البلد مثل ‎+963 — بدون رمز البلد لا نستطيع الاتصال بك", err_phone: "يبدو أن الرقم غير مكتمل — تأكد من رمز البلد في البداية متبوعاً برقم هاتفك كاملاً", ok_phone: "✓ الرقم مكتوب بالصيغة الدولية مع رمز البلد — سنتواصل معك عليه",
           lbl_plan: "الباقة أو الخدمة المطلوبة",
-          opt_general: "استشارة عامة — لست متأكداً بعد", opt_p1: "باقة الانطلاقة — $15 شهرياً", opt_p2: "باقة النمو — $45 شهرياً", opt_p3: "باقة الأعمال — $120 شهرياً",
+          opt_general: "استشارة عامة — لست متأكداً بعد", opt_p1: "باقة الانطلاقة — ${amt} شهرياً", opt_p2: "باقة النمو — ${amt} شهرياً", opt_p3: "باقة الأعمال — ${amt} شهرياً",
           opt_web: "مشروع: موقع إلكتروني", opt_store: "مشروع: متجر إلكتروني", opt_app: "مشروع: برنامج / تطبيق", opt_game: "مشروع: لعبة", opt_mkt: "خدمة: تسويق رقمي", opt_social: "خدمة: محتوى وتواصل اجتماعي",
           lbl_pay: "طريقة الدفع المفضلة", opt_sham: "شام كاش", opt_undecided: "لم أقرر بعد",
           lbl_msg: "حدثنا عن مشروعك", ph_msg: "ما الذي تريد بناءه أو تطويره؟ أي تفاصيل تساعدنا على تجهيز عرض دقيق لك…",
@@ -1480,7 +1480,7 @@
           bill_m: "Billed monthly — cancel anytime", bill_y: "Shown per month when billed yearly — save an extra 20%",
           cmp_h: "Compare the plans", cmp_sub: "Every detail in one table, so you can confidently choose what fits your business and budget.",
           th_feat: "Feature",
-          th1_html: "Starter<br /><s>$49</s> $15 / month", th2_html: "Growth<br /><s>$149</s> $45 / month", th3_html: "Business<br /><s>$399</s> $120 / month",
+          th1_html: "Starter<br /><s>$<span class=\"cmp-was\" data-monthly=\"49\" data-yearly=\"39\">49</span></s> $<span class=\"cmp-amt\" data-monthly=\"15\" data-yearly=\"12\">15</span> / month", th2_html: "Growth<br /><s>$<span class=\"cmp-was\" data-monthly=\"149\" data-yearly=\"119\">149</span></s> $<span class=\"cmp-amt\" data-monthly=\"45\" data-yearly=\"36\">45</span> / month", th3_html: "Business<br /><s>$<span class=\"cmp-was\" data-monthly=\"399\" data-yearly=\"319\">399</span></s> $<span class=\"cmp-amt\" data-monthly=\"120\" data-yearly=\"96\">120</span> / month",
           cf1: "Website", cf2: "Social media posts", cf3: "Short promotional videos", cf4: "Paid ads management", cf5: "SEO", cf6: "Performance reports", cf7: "Support channels", cf8: "Custom development",
           v_5pages: "Business site — 5 pages", v_15pages: "Site / store — 15 pages", v_unlimited: "Unlimited + custom systems",
           v_8posts: "8 / month — 2 platforms", v_16posts: "16 / month — 3 platforms", v_daily: "Daily — 4 platforms",
@@ -1514,7 +1514,7 @@
           lbl_name: "Full name *", ph_name: "Your full name", err_name: "Please enter your name",
           lbl_email: "Email address", ph_email: "name@mail.com", err_email: "Please enter a valid email address", lbl_phone: "Phone number with country code *", ph_phone: "+963 9XX XXX XXX", hint_phone: "Write your full number starting with your country code — +963 for Syria, for example — this is the number we will call and message you on.", err_phone_code: "Your phone number must start with the country code, e.g. +963 — without it we cannot call you back", err_phone: "This number looks incomplete — make sure the country code comes first, followed by your full number", ok_phone: "✓ Great — the number is in international format with its country code; we will reach you on it",
           lbl_plan: "Required plan or service",
-          opt_general: "General consultation — not sure yet", opt_p1: "Starter plan — $15 / month", opt_p2: "Growth plan — $45 / month", opt_p3: "Business plan — $120 / month",
+          opt_general: "General consultation — not sure yet", opt_p1: "Starter plan — ${amt} / month", opt_p2: "Growth plan — ${amt} / month", opt_p3: "Business plan — ${amt} / month",
           opt_web: "Project: website", opt_store: "Project: online store", opt_app: "Project: software / app", opt_game: "Project: game", opt_mkt: "Service: digital marketing", opt_social: "Service: content & social media",
           lbl_pay: "Preferred payment method", opt_sham: "Sham Cash", opt_undecided: "Not decided yet",
           lbl_msg: "Tell us about your project", ph_msg: "What do you want to build or develop? Any details that help us prepare an accurate quote…",
@@ -1579,7 +1579,7 @@
           bill_m: "Facturé mensuellement — annulez à tout moment", bill_y: "Affiché par mois avec le paiement annuel — économisez 20 % de plus",
           cmp_h: "Comparez les formules", cmp_sub: "Tous les détails dans un seul tableau, pour choisir en confiance ce qui convient à votre entreprise et à votre budget.",
           th_feat: "Fonctionnalité",
-          th1_html: "Lancement<br /><s>$49</s> $15 / mois", th2_html: "Croissance<br /><s>$149</s> $45 / mois", th3_html: "Entreprise<br /><s>$399</s> $120 / mois",
+          th1_html: "Lancement<br /><s>$<span class=\"cmp-was\" data-monthly=\"49\" data-yearly=\"39\">49</span></s> $<span class=\"cmp-amt\" data-monthly=\"15\" data-yearly=\"12\">15</span> / mois", th2_html: "Croissance<br /><s>$<span class=\"cmp-was\" data-monthly=\"149\" data-yearly=\"119\">149</span></s> $<span class=\"cmp-amt\" data-monthly=\"45\" data-yearly=\"36\">45</span> / mois", th3_html: "Entreprise<br /><s>$<span class=\"cmp-was\" data-monthly=\"399\" data-yearly=\"319\">399</span></s> $<span class=\"cmp-amt\" data-monthly=\"120\" data-yearly=\"96\">120</span> / mois",
           cf1: "Site web", cf2: "Publications sur les réseaux sociaux", cf3: "Courtes vidéos promotionnelles", cf4: "Gestion des publicités payantes", cf5: "SEO", cf6: "Rapports de performance", cf7: "Canaux d'assistance", cf8: "Développements sur mesure",
           v_5pages: "Site vitrine — 5 pages", v_15pages: "Site / boutique — 15 pages", v_unlimited: "Illimité + systèmes sur mesure",
           v_8posts: "8 / mois — 2 plateformes", v_16posts: "16 / mois — 3 plateformes", v_daily: "Quotidien — 4 plateformes",
@@ -1613,7 +1613,7 @@
           lbl_name: "Nom complet *", ph_name: "Votre nom complet", err_name: "Veuillez saisir votre nom",
           lbl_email: "Adresse e-mail", ph_email: "nom@mail.com", err_email: "Veuillez saisir une adresse e-mail valide", lbl_phone: "Numéro de téléphone avec indicatif du pays *", ph_phone: "+963 9XX XXX XXX", hint_phone: "Écrivez le numéro complet en commençant par l'indicatif de votre pays — +963 pour la Syrie, par exemple — c'est sur ce numéro que nous vous appellerons et écrirons.", err_phone_code: "Le numéro doit commencer par l'indicatif du pays, par ex. +963 — sans lui, nous ne pouvons pas vous rappeler", err_phone: "Ce numéro semble incomplet — vérifiez que l'indicatif vient en premier, suivi de votre numéro complet", ok_phone: "✓ Parfait — le numéro est au format international avec son indicatif ; nous vous joindrons dessus",
           lbl_plan: "Formule ou service souhaité",
-          opt_general: "Consultation générale — je ne suis pas encore sûr", opt_p1: "Formule Lancement — $15 / mois", opt_p2: "Formule Croissance — $45 / mois", opt_p3: "Formule Entreprise — $120 / mois",
+          opt_general: "Consultation générale — je ne suis pas encore sûr", opt_p1: "Formule Lancement — ${amt} / mois", opt_p2: "Formule Croissance — ${amt} / mois", opt_p3: "Formule Entreprise — ${amt} / mois",
           opt_web: "Projet : site web", opt_store: "Projet : boutique en ligne", opt_app: "Projet : logiciel / application", opt_game: "Projet : jeu", opt_mkt: "Service : marketing digital", opt_social: "Service : contenu et réseaux sociaux",
           lbl_pay: "Moyen de paiement préféré", opt_sham: "Sham Cash", opt_undecided: "Pas encore décidé",
           lbl_msg: "Parlez-nous de votre projet", ph_msg: "Que voulez-vous créer ou développer ? Tous les détails qui nous aideront à préparer un devis précis…",
@@ -1678,7 +1678,7 @@
           bill_m: "Facturación mensual: cancela cuando quieras", bill_y: "Precio mostrado por mes con pago anual: ahorra un 20 % extra",
           cmp_h: "Compara los planes", cmp_sub: "Todos los detalles en una sola tabla, para que elijas con confianza lo que conviene a tu negocio y a tu presupuesto.",
           th_feat: "Característica",
-          th1_html: "Despegue<br /><s>$49</s> $15 / mes", th2_html: "Crecimiento<br /><s>$149</s> $45 / mes", th3_html: "Empresas<br /><s>$399</s> $120 / mes",
+          th1_html: "Despegue<br /><s>$<span class=\"cmp-was\" data-monthly=\"49\" data-yearly=\"39\">49</span></s> $<span class=\"cmp-amt\" data-monthly=\"15\" data-yearly=\"12\">15</span> / mes", th2_html: "Crecimiento<br /><s>$<span class=\"cmp-was\" data-monthly=\"149\" data-yearly=\"119\">149</span></s> $<span class=\"cmp-amt\" data-monthly=\"45\" data-yearly=\"36\">45</span> / mes", th3_html: "Empresas<br /><s>$<span class=\"cmp-was\" data-monthly=\"399\" data-yearly=\"319\">399</span></s> $<span class=\"cmp-amt\" data-monthly=\"120\" data-yearly=\"96\">120</span> / mes",
           cf1: "Sitio web", cf2: "Publicaciones en redes sociales", cf3: "Videos promocionales cortos", cf4: "Gestión de publicidad pagada", cf5: "SEO", cf6: "Informes de rendimiento", cf7: "Canales de soporte", cf8: "Desarrollos a medida",
           v_5pages: "Sitio corporativo — 5 páginas", v_15pages: "Sitio / tienda — 15 páginas", v_unlimited: "Ilimitado + sistemas a medida",
           v_8posts: "8 al mes — 2 plataformas", v_16posts: "16 al mes — 3 plataformas", v_daily: "Diario — 4 plataformas",
@@ -1712,7 +1712,7 @@
           lbl_name: "Nombre completo *", ph_name: "Tu nombre completo", err_name: "Por favor, introduce tu nombre",
           lbl_email: "Correo electrónico", ph_email: "nombre@mail.com", err_email: "Por favor, introduce un correo electrónico válido", lbl_phone: "Número de teléfono con código de país *", ph_phone: "+963 9XX XXX XXX", hint_phone: "Escribe el número completo empezando por el código de tu país — +963 para Siria, por ejemplo — a ese número te llamaremos y escribiremos.", err_phone_code: "El número debe empezar por el código de país, ej. +963 — sin él no podemos llamarte", err_phone: "Este número parece incompleto — asegúrate de que el código de país va primero, seguido de tu número completo", ok_phone: "✓ Perfecto — el número está en formato internacional con su código de país; te contactaremos en él",
           lbl_plan: "Plan o servicio solicitado",
-          opt_general: "Consulta general: aún no estoy seguro", opt_p1: "Plan Despegue — $15 / mes", opt_p2: "Plan Crecimiento — $45 / mes", opt_p3: "Plan Empresas — $120 / mes",
+          opt_general: "Consulta general: aún no estoy seguro", opt_p1: "Plan Despegue — ${amt} / mes", opt_p2: "Plan Crecimiento — ${amt} / mes", opt_p3: "Plan Empresas — ${amt} / mes",
           opt_web: "Proyecto: sitio web", opt_store: "Proyecto: tienda en línea", opt_app: "Proyecto: software / aplicación", opt_game: "Proyecto: videojuego", opt_mkt: "Servicio: marketing digital", opt_social: "Servicio: contenido y redes sociales",
           lbl_pay: "Método de pago preferido", opt_sham: "Sham Cash", opt_undecided: "Aún no lo he decidido",
           lbl_msg: "Cuéntanos tu proyecto", ph_msg: "¿Qué quieres crear o desarrollar? Cualquier detalle que nos ayude a preparar un presupuesto preciso…",
@@ -1777,7 +1777,7 @@
           bill_m: "按月计费——随时取消", bill_y: "按年支付时显示的月均价格——再省 20%",
           cmp_h: "比较各套餐", cmp_sub: "所有细节汇于一表，让您自信地选择最适合您的业务和预算的套餐。",
           th_feat: "功能",
-          th1_html: "起步版<br /><s>$49</s> $15 / 月", th2_html: "成长版<br /><s>$149</s> $45 / 月", th3_html: "企业版<br /><s>$399</s> $120 / 月",
+          th1_html: "起步版<br /><s>$<span class=\"cmp-was\" data-monthly=\"49\" data-yearly=\"39\">49</span></s> $<span class=\"cmp-amt\" data-monthly=\"15\" data-yearly=\"12\">15</span> / 月", th2_html: "成长版<br /><s>$<span class=\"cmp-was\" data-monthly=\"149\" data-yearly=\"119\">149</span></s> $<span class=\"cmp-amt\" data-monthly=\"45\" data-yearly=\"36\">45</span> / 月", th3_html: "企业版<br /><s>$<span class=\"cmp-was\" data-monthly=\"399\" data-yearly=\"319\">399</span></s> $<span class=\"cmp-amt\" data-monthly=\"120\" data-yearly=\"96\">120</span> / 月",
           cf1: "网站", cf2: "社交媒体帖子", cf3: "短宣传视频", cf4: "付费广告管理", cf5: "SEO", cf6: "绩效报告", cf7: "支持渠道", cf8: "定制开发",
           v_5pages: "企业网站 — 5 个页面", v_15pages: "网站 / 商店 — 15 个页面", v_unlimited: "不限量 + 定制系统",
           v_8posts: "每月 8 条 — 2 个平台", v_16posts: "每月 16 条 — 3 个平台", v_daily: "每日 — 4 个平台",
@@ -1811,7 +1811,7 @@
           lbl_name: "全名 *", ph_name: "您的全名", err_name: "请输入您的姓名",
           lbl_email: "电子邮件地址", ph_email: "name@mail.com", err_email: "请输入有效的电子邮件地址", lbl_phone: "电话号码（含国家代码）*", ph_phone: "+963 9XX XXX XXX", hint_phone: "请填写以您所在国家代码开头的完整号码——例如叙利亚为 +963——我们将通过这个号码给您打电话和发消息。", err_phone_code: "电话号码必须以国家代码开头，例如 +963——没有国家代码，我们无法给您回电", err_phone: "号码似乎不完整——请确认国家代码在前，后跟您的完整号码", ok_phone: "✓ 很好——号码为带国家代码的国际格式，我们将通过它与您联系",
           lbl_plan: "所需套餐或服务",
-          opt_general: "一般咨询——尚不确定", opt_p1: "起步版套餐 — $15 / 月", opt_p2: "成长版套餐 — $45 / 月", opt_p3: "企业版套餐 — $120 / 月",
+          opt_general: "一般咨询——尚不确定", opt_p1: "起步版套餐 — ${amt} / 月", opt_p2: "成长版套餐 — ${amt} / 月", opt_p3: "企业版套餐 — ${amt} / 月",
           opt_web: "项目：网站", opt_store: "项目：在线商店", opt_app: "项目：软件 / 应用", opt_game: "项目：游戏", opt_mkt: "服务：数字营销", opt_social: "服务：内容与社交媒体",
           lbl_pay: "首选付款方式", opt_sham: "Sham Cash", opt_undecided: "尚未决定",
           lbl_msg: "向我们介绍您的项目", ph_msg: "您想构建或开发什么？任何有助于我们准备准确报价的细节…",
@@ -2277,6 +2277,10 @@
             var v = d[el.getAttribute("data-i18n-ph")];
             if (v != null) el.setAttribute("placeholder", v);
           });
+          document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
+            var v = d[el.getAttribute("data-i18n-aria")];
+            if (v != null) el.setAttribute("aria-label", v);
+          });
           document.querySelectorAll("[data-i18n-alt]").forEach(function (el) {
             var v = d[el.getAttribute("data-i18n-alt")];
             if (v != null) el.setAttribute("alt", v);
@@ -2309,9 +2313,24 @@
           wasPrices.forEach(function (el) {
             el.textContent = "$" + (yearly ? el.getAttribute("data-yearly") : el.getAttribute("data-monthly"));
           });
+          /* comparison-table header prices follow the same billing cycle */
+          document.querySelectorAll(".cmp-amt, .cmp-was").forEach(function (el) {
+            el.textContent = yearly ? el.getAttribute("data-yearly") : el.getAttribute("data-monthly");
+          });
+          /* order-form plan options follow the same billing cycle */
+          var planOptPrices = { opt_p1: [15, 12], opt_p2: [45, 36], opt_p3: [120, 96] };
+          document.querySelectorAll("[data-i18n-opt]").forEach(function (el) {
+            var key = el.getAttribute("data-i18n-opt");
+            var pr = planOptPrices[key];
+            var txt = t(key);
+            if (pr) txt = txt.split("{amt}").join(String(yearly ? pr[1] : pr[0]));
+            el.textContent = txt;
+          });
           notes.forEach(function (el) {
             el.textContent = yearly ? t("bill_y") : t("bill_m");
           });
+          /* keep any open chat (intake plan chips) on the same prices */
+          if (typeof refreshChat === "function") refreshChat();
         }
         toggle.addEventListener("click", function () { yearly = !yearly; applyBilling(); });
         document.getElementById("lblMonthly").addEventListener("click", function () { yearly = false; applyBilling(); });
@@ -2593,6 +2612,7 @@
         var chatInput = document.getElementById("chatInput");
         var chatStarted = false;
         var chatTimer = null;
+        var welcomeMsg = null;
 
         function chatDict() { return CHAT[lang] || CHAT.ar; }
         function scrollChat() { chatMsgs.scrollTop = chatMsgs.scrollHeight; }
@@ -2632,7 +2652,12 @@
             addChip(label, function () { sendChat(label); });
           });
         }
-        function refreshChat() { renderChips(); }
+        function refreshChat() {
+          renderChips();
+          /* the welcome bubble and any dynamic chat buttons follow the UI language too */
+          if (welcomeMsg) welcomeMsg.textContent = t("sup_persona_msg");
+          chatMsgs.querySelectorAll(".chat-copy").forEach(function (b) { b.textContent = t("copy_btn"); });
+        }
         function replyFor(text) {
           var c = chatDict();
           var s = " " + String(text).toLowerCase() + " ";
@@ -2777,7 +2802,7 @@
           renderChips();
           if (!chatStarted) {
             chatStarted = true;
-            addMsg(t("sup_persona_msg"), "her");
+            welcomeMsg = addMsg(t("sup_persona_msg"), "her");
           }
           chatInput.focus();
         }
