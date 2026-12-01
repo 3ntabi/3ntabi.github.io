@@ -1101,41 +1101,35 @@
 &lt;body&gt;
 &lt;div class=&quot;wrap&quot;&gt;
   
-  &lt;h1&gt;حاسبة الباقات الحية&lt;/h1&gt;
-  &lt;p class=&quot;sub&quot;&gt;بدّل بين الشهري والسنوي وغيّر العملة — الأسعار تتحرك لحظياً، والزائر يرى توفيره بنفسه قبل أن يطلب.&lt;/p&gt;
+  &lt;h1 data-t=&quot;t_title&quot;&gt;حاسبة الباقات الحية&lt;/h1&gt;
+  &lt;p class=&quot;sub&quot; data-t=&quot;t_sub&quot;&gt;بدّل بين الشهري والسنوي وغيّر العملة — الأسعار تتحرك لحظياً، والزائر يرى توفيره بنفسه قبل أن يطلب.&lt;/p&gt;
 
   &lt;div class=&quot;controls&quot;&gt;
     &lt;div class=&quot;toggle&quot;&gt;
-      &lt;button id=&quot;btnMonthly&quot; class=&quot;active&quot; onclick=&quot;setPeriod(&#x27;monthly&#x27;)&quot;&gt;شهري&lt;/button&gt;
-      &lt;button id=&quot;btnAnnual&quot; onclick=&quot;setPeriod(&#x27;annual&#x27;)&quot;&gt;سنوي&lt;/button&gt;
+      &lt;button id=&quot;btnMonthly&quot; class=&quot;active&quot; data-t=&quot;t_monthly&quot; onclick=&quot;setPeriod(&#x27;monthly&#x27;)&quot;&gt;شهري&lt;/button&gt;
+      &lt;button id=&quot;btnAnnual&quot; data-t=&quot;t_annual&quot; onclick=&quot;setPeriod(&#x27;annual&#x27;)&quot;&gt;سنوي&lt;/button&gt;
     &lt;/div&gt;
     &lt;select id=&quot;currency&quot; onchange=&quot;render()&quot;&gt;
-      &lt;option value=&quot;USD&quot;&gt;دولار أمريكي (USD)&lt;/option&gt;
-      &lt;option value=&quot;SAR&quot;&gt;ريال سعودي (SAR)&lt;/option&gt;
-      &lt;option value=&quot;AED&quot;&gt;درهم إماراتي (AED)&lt;/option&gt;
-      &lt;option value=&quot;KWD&quot;&gt;دينار كويتي (KWD)&lt;/option&gt;
-      &lt;option value=&quot;EGP&quot;&gt;جنيه مصري (EGP)&lt;/option&gt;
-      &lt;option value=&quot;EUR&quot;&gt;يورو (EUR)&lt;/option&gt;
+      &lt;option value=&quot;USD&quot; data-t=&quot;cur_usd&quot;&gt;دولار أمريكي (USD)&lt;/option&gt;
+      &lt;option value=&quot;SAR&quot; data-t=&quot;cur_sar&quot;&gt;ريال سعودي (SAR)&lt;/option&gt;
+      &lt;option value=&quot;AED&quot; data-t=&quot;cur_aed&quot;&gt;درهم إماراتي (AED)&lt;/option&gt;
+      &lt;option value=&quot;KWD&quot; data-t=&quot;cur_kwd&quot;&gt;دينار كويتي (KWD)&lt;/option&gt;
+      &lt;option value=&quot;EGP&quot; data-t=&quot;cur_egp&quot;&gt;جنيه مصري (EGP)&lt;/option&gt;
+      &lt;option value=&quot;EUR&quot; data-t=&quot;cur_eur&quot;&gt;يورو (EUR)&lt;/option&gt;
     &lt;/select&gt;
     &lt;span class=&quot;save-note&quot; id=&quot;saveNote&quot;&gt;&lt;/span&gt;
   &lt;/div&gt;
 
   &lt;div class=&quot;cards&quot; id=&quot;cards&quot;&gt;&lt;/div&gt;
 
-  &lt;p class=&quot;foot&quot;&gt;الدفع عند الاشتراك: Visa • PayPal • شام كاش — الأسعار بالعملات الأخرى تقريبية بسعر صرف إرشادي.&lt;br&gt;© A.A — جميع الحقوق محفوظة&lt;/p&gt;
+  &lt;p class=&quot;foot&quot;&gt;&lt;span data-t=&quot;t_foot1&quot;&gt;الدفع عند الاشتراك: Visa • PayPal • شام كاش — الأسعار بالعملات الأخرى تقريبية بسعر صرف إرشادي.&lt;/span&gt;&lt;br&gt;&lt;span data-t=&quot;t_foot2&quot;&gt;© A.A — جميع الحقوق محفوظة&lt;/span&gt;&lt;/p&gt;
 &lt;/div&gt;
 
 &lt;script&gt;
   var RATES = { USD: 1, SAR: 3.75, AED: 3.67, KWD: 0.31, EGP: 48.5, EUR: 0.92 };
   var SYMBOLS = { USD: &quot;$&quot;, SAR: &quot;ر.س&quot;, AED: &quot;د.إ&quot;, KWD: &quot;د.ك&quot;, EGP: &quot;ج.م&quot;, EUR: &quot;€&quot; };
-  var PLANS = [
-    { name: &quot;الأساسية&quot;, desc: &quot;انطلاقة رقمية محترفة للشركات الصغيرة والمشاريع الناشئة&quot;, monthly: 15, annual: 12, featured: false,
-      features: [&quot;موقع تعريفي كامل بخمس لغات&quot;, &quot;صفحة هبوط لحملة واحدة&quot;, &quot;دعم بالبريد والمحادثة&quot;, &quot;تحديثات شهرية&quot;] },
-    { name: &quot;النمو&quot;, desc: &quot;للشركات التي تريد مبيعات فعلية وحضوراً يتوسع باستمرار&quot;, monthly: 45, annual: 36, featured: true,
-      features: [&quot;كل مزايا الأساسية&quot;, &quot;متجر أو نظام طلبات متكامل&quot;, &quot;محتوى وتسويق شهري&quot;, &quot;دعم أولوية 24/7&quot;, &quot;تقارير أداء شهرية&quot;] },
-    { name: &quot;المؤسسات&quot;, desc: &quot;حلول مخصصة بالكامل للشركات والمؤسسات الكبيرة&quot;, monthly: 120, annual: 96, featured: false,
-      features: [&quot;كل مزايا النمو&quot;, &quot;برمجيات وألعاب مخصصة&quot;, &quot;مدير حساب مخصص&quot;, &quot;اتفاقية مستوى خدمة&quot;, &quot;تقارير أسبوعية واجتماعات دورية&quot;] }
-  ];
+  var AA_PLANS = {&quot;ar&quot;: [{&quot;annual&quot;: 12, &quot;desc&quot;: &quot;انطلاقة رقمية محترفة للشركات الصغيرة والمشاريع الناشئة&quot;, &quot;featured&quot;: false, &quot;features&quot;: [&quot;موقع تعريفي كامل بخمس لغات&quot;, &quot;صفحة هبوط لحملة واحدة&quot;, &quot;دعم بالبريد والمحادثة&quot;, &quot;تحديثات شهرية&quot;], &quot;monthly&quot;: 15, &quot;name&quot;: &quot;الانطلاقة&quot;}, {&quot;annual&quot;: 36, &quot;desc&quot;: &quot;للشركات التي تريد مبيعات فعلية وحضوراً يتوسع باستمرار&quot;, &quot;featured&quot;: true, &quot;features&quot;: [&quot;كل مزايا الانطلاقة&quot;, &quot;متجر أو نظام طلبات متكامل&quot;, &quot;محتوى وتسويق شهري&quot;, &quot;دعم أولوية 24/7&quot;, &quot;تقارير أداء شهرية&quot;], &quot;monthly&quot;: 45, &quot;name&quot;: &quot;النمو&quot;}, {&quot;annual&quot;: 96, &quot;desc&quot;: &quot;حلول مخصصة بالكامل للشركات والمؤسسات الكبيرة&quot;, &quot;featured&quot;: false, &quot;features&quot;: [&quot;كل مزايا النمو&quot;, &quot;برمجيات وألعاب مخصصة&quot;, &quot;مدير حساب مخصص&quot;, &quot;اتفاقية مستوى خدمة&quot;, &quot;تقارير أسبوعية واجتماعات دورية&quot;], &quot;monthly&quot;: 120, &quot;name&quot;: &quot;المؤسسات&quot;}], &quot;en&quot;: [{&quot;annual&quot;: 12, &quot;desc&quot;: &quot;A professional digital launch for small businesses and startups&quot;, &quot;featured&quot;: false, &quot;features&quot;: [&quot;Full company website in five languages&quot;, &quot;One campaign landing page&quot;, &quot;Email and chat support&quot;, &quot;Monthly updates&quot;], &quot;monthly&quot;: 15, &quot;name&quot;: &quot;Launch&quot;}, {&quot;annual&quot;: 36, &quot;desc&quot;: &quot;For businesses that want real sales and a constantly expanding presence&quot;, &quot;featured&quot;: true, &quot;features&quot;: [&quot;Everything in Launch&quot;, &quot;Store or full ordering system&quot;, &quot;Monthly content and marketing&quot;, &quot;24/7 priority support&quot;, &quot;Monthly performance reports&quot;], &quot;monthly&quot;: 45, &quot;name&quot;: &quot;Growth&quot;}, {&quot;annual&quot;: 96, &quot;desc&quot;: &quot;Fully tailored solutions for large companies and institutions&quot;, &quot;featured&quot;: false, &quot;features&quot;: [&quot;Everything in Growth&quot;, &quot;Custom software and games&quot;, &quot;Dedicated account manager&quot;, &quot;Service-level agreement&quot;, &quot;Weekly reports and regular meetings&quot;], &quot;monthly&quot;: 120, &quot;name&quot;: &quot;Enterprise&quot;}], &quot;es&quot;: [{&quot;annual&quot;: 12, &quot;desc&quot;: &quot;Un lanzamiento digital profesional para pequeñas empresas y startups&quot;, &quot;featured&quot;: false, &quot;features&quot;: [&quot;Sitio web completo en cinco idiomas&quot;, &quot;Una página de aterrizaje por campaña&quot;, &quot;Soporte por correo y chat&quot;, &quot;Actualizaciones mensuales&quot;], &quot;monthly&quot;: 15, &quot;name&quot;: &quot;Lanzamiento&quot;}, {&quot;annual&quot;: 36, &quot;desc&quot;: &quot;Para empresas que quieren ventas reales y una presencia en constante expansión&quot;, &quot;featured&quot;: true, &quot;features&quot;: [&quot;Todo lo de Lanzamiento&quot;, &quot;Tienda o sistema de pedidos completo&quot;, &quot;Contenido y marketing mensuales&quot;, &quot;Soporte prioritario 24/7&quot;, &quot;Informes de rendimiento mensuales&quot;], &quot;monthly&quot;: 45, &quot;name&quot;: &quot;Crecimiento&quot;}, {&quot;annual&quot;: 96, &quot;desc&quot;: &quot;Soluciones totalmente a medida para grandes empresas e instituciones&quot;, &quot;featured&quot;: false, &quot;features&quot;: [&quot;Todo lo de Crecimiento&quot;, &quot;Software y juegos a medida&quot;, &quot;Gerente de cuenta dedicado&quot;, &quot;Acuerdo de nivel de servicio&quot;, &quot;Informes semanales y reuniones periódicas&quot;], &quot;monthly&quot;: 120, &quot;name&quot;: &quot;Empresas&quot;}], &quot;fr&quot;: [{&quot;annual&quot;: 12, &quot;desc&quot;: &quot;Un lancement numérique professionnel pour les petites entreprises et les startups&quot;, &quot;featured&quot;: false, &quot;features&quot;: [&quot;Site vitrine complet en cinq langues&quot;, &quot;Une page d’atterrissage de campagne&quot;, &quot;Support par e-mail et chat&quot;, &quot;Mises à jour mensuelles&quot;], &quot;monthly&quot;: 15, &quot;name&quot;: &quot;Lancement&quot;}, {&quot;annual&quot;: 36, &quot;desc&quot;: &quot;Pour les entreprises qui veulent des ventes réelles et une présence qui s’étend sans cesse&quot;, &quot;featured&quot;: true, &quot;features&quot;: [&quot;Tous les avantages de Lancement&quot;, &quot;Boutique ou système de commandes complet&quot;, &quot;Contenu et marketing mensuels&quot;, &quot;Support prioritaire 24/7&quot;, &quot;Rapports de performance mensuels&quot;], &quot;monthly&quot;: 45, &quot;name&quot;: &quot;Croissance&quot;}, {&quot;annual&quot;: 96, &quot;desc&quot;: &quot;Des solutions entièrement sur mesure pour les grandes entreprises et institutions&quot;, &quot;featured&quot;: false, &quot;features&quot;: [&quot;Tous les avantages de Croissance&quot;, &quot;Logiciels et jeux sur mesure&quot;, &quot;Chef de compte dédié&quot;, &quot;Accord de niveau de service&quot;, &quot;Rapports hebdomadaires et réunions régulières&quot;], &quot;monthly&quot;: 120, &quot;name&quot;: &quot;Entreprises&quot;}], &quot;zh&quot;: [{&quot;annual&quot;: 12, &quot;desc&quot;: &quot;为小型企业和初创项目打造的专业数字化起步&quot;, &quot;featured&quot;: false, &quot;features&quot;: [&quot;五种语言的完整企业网站&quot;, &quot;一个营销活动着陆页&quot;, &quot;邮件与在线客服支持&quot;, &quot;每月更新&quot;], &quot;monthly&quot;: 15, &quot;name&quot;: &quot;起步版&quot;}, {&quot;annual&quot;: 36, &quot;desc&quot;: &quot;适合想要真实销量与持续扩大影响力的企业&quot;, &quot;featured&quot;: true, &quot;features&quot;: [&quot;包含起步版全部权益&quot;, &quot;商店或完整下单系统&quot;, &quot;每月内容与营销&quot;, &quot;7×24 优先支持&quot;, &quot;每月绩效报告&quot;], &quot;monthly&quot;: 45, &quot;name&quot;: &quot;成长版&quot;}, {&quot;annual&quot;: 96, &quot;desc&quot;: &quot;为大型企业与机构量身定制的完整方案&quot;, &quot;featured&quot;: false, &quot;features&quot;: [&quot;包含成长版全部权益&quot;, &quot;定制软件与游戏&quot;, &quot;专属客户经理&quot;, &quot;服务水平协议&quot;, &quot;每周报告与定期会议&quot;], &quot;monthly&quot;: 120, &quot;name&quot;: &quot;企业版&quot;}]};
+  function plans() { return AA_PLANS[aaLang] || AA_PLANS.ar; }
   var period = &quot;monthly&quot;;
 
   function fmt(n, cur) {
@@ -1152,27 +1146,49 @@
   function render() {
     var cur = document.getElementById(&quot;currency&quot;).value;
     var html = &quot;&quot;;
-    PLANS.forEach(function (pl) {
+    plans().forEach(function (pl) {
       var price = period === &quot;monthly&quot; ? pl.monthly : pl.annual;
       var saving = &quot;&quot;;
       if (period === &quot;annual&quot;) {
         var savedYear = (pl.monthly - pl.annual) * 12;
-        saving = &quot;وفّرت &quot; + fmt(savedYear, cur) + &quot; سنوياً مقارنة بالشهري&quot;;
+        saving = aaT(&quot;t_saved&quot;).split(&quot;{amt}&quot;).join(fmt(savedYear, cur));
       }
       html += &#x27;&lt;div class=&quot;card&#x27; + (pl.featured ? &quot; featured&quot; : &quot;&quot;) + &#x27;&quot;&gt;&#x27;
-        + (pl.featured ? &#x27;&lt;span class=&quot;tag&quot;&gt;الأكثر طلباً&lt;/span&gt;&#x27; : &quot;&quot;)
+        + (pl.featured ? &#x27;&lt;span class=&quot;tag&quot;&gt;&#x27; + aaT(&quot;t_popular&quot;) + &#x27;&lt;/span&gt;&#x27; : &quot;&quot;)
         + &#x27;&lt;div class=&quot;name&quot;&gt;&#x27; + pl.name + &#x27;&lt;/div&gt;&#x27;
         + &#x27;&lt;div class=&quot;desc&quot;&gt;&#x27; + pl.desc + &#x27;&lt;/div&gt;&#x27;
         + &#x27;&lt;div class=&quot;price&quot;&gt;&#x27; + fmt(price, cur) + &#x27;&lt;/div&gt;&#x27;
-        + &#x27;&lt;div class=&quot;per&quot;&gt;شهرياً&#x27; + (period === &quot;annual&quot; ? &quot; — بالدفع السنوي&quot; : &quot; — بالدفع الشهري&quot;) + &#x27;&lt;/div&gt;&#x27;
+        + &#x27;&lt;div class=&quot;per&quot;&gt;&#x27; + aaT(period === &quot;annual&quot; ? &quot;t_per_y&quot; : &quot;t_per_m&quot;) + &#x27;&lt;/div&gt;&#x27;
         + &#x27;&lt;div class=&quot;saving&quot;&gt;&#x27; + saving + &#x27;&lt;/div&gt;&#x27;
         + &#x27;&lt;ul&gt;&#x27; + pl.features.map(function (f) { return &quot;&lt;li&gt;&quot; + f + &quot;&lt;/li&gt;&quot;; }).join(&quot;&quot;) + &#x27;&lt;/ul&gt;&#x27;
-        + &#x27;&lt;a class=&quot;cta&quot; href=&quot;https://3ntabi.github.io/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;ابدأ مشروعك&lt;/a&gt;&#x27;
+        + &#x27;&lt;a class=&quot;cta&quot; href=&quot;https://3ntabi.github.io/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;&#x27; + aaT(&quot;t_cta&quot;) + &#x27;&lt;/a&gt;&#x27;
         + &#x27;&lt;/div&gt;&#x27;;
     });
     document.getElementById(&quot;cards&quot;).innerHTML = html;
-    document.getElementById(&quot;saveNote&quot;).textContent = period === &quot;annual&quot; ? &quot;الدفع السنوي يوفّر 20% على كل الباقات&quot; : &quot;&quot;;
+    document.getElementById(&quot;saveNote&quot;).textContent = period === &quot;annual&quot; ? aaT(&quot;t_save20&quot;) : &quot;&quot;;
   }
+  /* --- تتبع لغة الصفحة الأم عبر postMessage (الحالة محفوظة: لا إعادة بناء) --- */
+  var AA_I18N = {&quot;ar&quot;: {&quot;cur_aed&quot;: &quot;درهم إماراتي (AED)&quot;, &quot;cur_egp&quot;: &quot;جنيه مصري (EGP)&quot;, &quot;cur_eur&quot;: &quot;يورو (EUR)&quot;, &quot;cur_kwd&quot;: &quot;دينار كويتي (KWD)&quot;, &quot;cur_sar&quot;: &quot;ريال سعودي (SAR)&quot;, &quot;cur_usd&quot;: &quot;دولار أمريكي (USD)&quot;, &quot;t_annual&quot;: &quot;سنوي&quot;, &quot;t_cta&quot;: &quot;ابدأ مشروعك&quot;, &quot;t_foot1&quot;: &quot;الدفع عند الاشتراك: Visa • PayPal • شام كاش — الأسعار بالعملات الأخرى تقريبية بسعر صرف إرشادي.&quot;, &quot;t_foot2&quot;: &quot;© A.A — جميع الحقوق محفوظة&quot;, &quot;t_monthly&quot;: &quot;شهري&quot;, &quot;t_per_m&quot;: &quot;شهرياً — بالدفع الشهري&quot;, &quot;t_per_y&quot;: &quot;شهرياً — بالدفع السنوي&quot;, &quot;t_popular&quot;: &quot;الأكثر طلباً&quot;, &quot;t_save20&quot;: &quot;الدفع السنوي يوفّر 20% على كل الباقات&quot;, &quot;t_saved&quot;: &quot;وفّرت {amt} سنوياً مقارنة بالشهري&quot;, &quot;t_sub&quot;: &quot;بدّل بين الشهري والسنوي وغيّر العملة — الأسعار تتحرك لحظياً، والزائر يرى توفيره بنفسه قبل أن يطلب.&quot;, &quot;t_title&quot;: &quot;حاسبة الباقات الحية&quot;}, &quot;en&quot;: {&quot;cur_aed&quot;: &quot;UAE dirham (AED)&quot;, &quot;cur_egp&quot;: &quot;Egyptian pound (EGP)&quot;, &quot;cur_eur&quot;: &quot;Euro (EUR)&quot;, &quot;cur_kwd&quot;: &quot;Kuwaiti dinar (KWD)&quot;, &quot;cur_sar&quot;: &quot;Saudi riyal (SAR)&quot;, &quot;cur_usd&quot;: &quot;US dollar (USD)&quot;, &quot;t_annual&quot;: &quot;Annual&quot;, &quot;t_cta&quot;: &quot;Start your project&quot;, &quot;t_foot1&quot;: &quot;Pay on signup: Visa • PayPal • Sham Cash — prices in other currencies are approximate, at an indicative exchange rate.&quot;, &quot;t_foot2&quot;: &quot;© A.A — All rights reserved&quot;, &quot;t_monthly&quot;: &quot;Monthly&quot;, &quot;t_per_m&quot;: &quot;monthly — billed monthly&quot;, &quot;t_per_y&quot;: &quot;monthly — billed annually&quot;, &quot;t_popular&quot;: &quot;Most popular&quot;, &quot;t_save20&quot;: &quot;Annual billing saves 20% on every plan&quot;, &quot;t_saved&quot;: &quot;You save {amt} a year vs monthly&quot;, &quot;t_sub&quot;: &quot;Switch between monthly and annual, change the currency — prices move instantly, and you see your savings before you order.&quot;, &quot;t_title&quot;: &quot;Live Plan Calculator&quot;}, &quot;es&quot;: {&quot;cur_aed&quot;: &quot;Dírham de EAU (AED)&quot;, &quot;cur_egp&quot;: &quot;Libra egipcia (EGP)&quot;, &quot;cur_eur&quot;: &quot;Euro (EUR)&quot;, &quot;cur_kwd&quot;: &quot;Dinar kuwaití (KWD)&quot;, &quot;cur_sar&quot;: &quot;Riyal saudí (SAR)&quot;, &quot;cur_usd&quot;: &quot;Dólar estadounidense (USD)&quot;, &quot;t_annual&quot;: &quot;Anual&quot;, &quot;t_cta&quot;: &quot;Empieza tu proyecto&quot;, &quot;t_foot1&quot;: &quot;Paga al suscribirte: Visa • PayPal • Sham Cash — los precios en otras monedas son aproximados, con un tipo de cambio orientativo.&quot;, &quot;t_foot2&quot;: &quot;© A.A — Todos los derechos reservados&quot;, &quot;t_monthly&quot;: &quot;Mensual&quot;, &quot;t_per_m&quot;: &quot;al mes — facturación mensual&quot;, &quot;t_per_y&quot;: &quot;al mes — facturación anual&quot;, &quot;t_popular&quot;: &quot;El más solicitado&quot;, &quot;t_save20&quot;: &quot;La facturación anual ahorra un 20 % en todos los planes&quot;, &quot;t_saved&quot;: &quot;Ahorras {amt} al año frente al mensual&quot;, &quot;t_sub&quot;: &quot;Cambia entre mensual y anual y cambia la moneda: los precios se mueven al instante y ves tu ahorro antes de pedir.&quot;, &quot;t_title&quot;: &quot;Calculadora de planes en vivo&quot;}, &quot;fr&quot;: {&quot;cur_aed&quot;: &quot;Dirham des Émirats (AED)&quot;, &quot;cur_egp&quot;: &quot;Livre égyptienne (EGP)&quot;, &quot;cur_eur&quot;: &quot;Euro (EUR)&quot;, &quot;cur_kwd&quot;: &quot;Dinar koweïtien (KWD)&quot;, &quot;cur_sar&quot;: &quot;Riyal saoudien (SAR)&quot;, &quot;cur_usd&quot;: &quot;Dollar américain (USD)&quot;, &quot;t_annual&quot;: &quot;Annuel&quot;, &quot;t_cta&quot;: &quot;Démarrer votre projet&quot;, &quot;t_foot1&quot;: &quot;Paiement à l’inscription : Visa • PayPal • Sham Cash — les prix dans les autres devises sont approximatifs, au taux indicatif.&quot;, &quot;t_foot2&quot;: &quot;© A.A — Tous droits réservés&quot;, &quot;t_monthly&quot;: &quot;Mensuel&quot;, &quot;t_per_m&quot;: &quot;par mois — facturation mensuelle&quot;, &quot;t_per_y&quot;: &quot;par mois — facturation annuelle&quot;, &quot;t_popular&quot;: &quot;Le plus demandé&quot;, &quot;t_save20&quot;: &quot;La facturation annuelle fait économiser 20 % sur chaque formule&quot;, &quot;t_saved&quot;: &quot;Vous économisez {amt} par an par rapport au mensuel&quot;, &quot;t_sub&quot;: &quot;Basculez entre mensuel et annuel et changez de devise : les prix s’ajustent instantanément, et vous voyez vos économies avant de commander.&quot;, &quot;t_title&quot;: &quot;Calculateur de formules en direct&quot;}, &quot;zh&quot;: {&quot;cur_aed&quot;: &quot;阿联酋迪拉姆 (AED)&quot;, &quot;cur_egp&quot;: &quot;埃及镑 (EGP)&quot;, &quot;cur_eur&quot;: &quot;欧元 (EUR)&quot;, &quot;cur_kwd&quot;: &quot;科威特第纳尔 (KWD)&quot;, &quot;cur_sar&quot;: &quot;沙特里亚尔 (SAR)&quot;, &quot;cur_usd&quot;: &quot;美元 (USD)&quot;, &quot;t_annual&quot;: &quot;按年&quot;, &quot;t_cta&quot;: &quot;开始您的项目&quot;, &quot;t_foot1&quot;: &quot;订阅时付款：Visa • PayPal • Sham Cash——其他货币的价格为按参考汇率折算的约价。&quot;, &quot;t_foot2&quot;: &quot;© A.A — 版权所有&quot;, &quot;t_monthly&quot;: &quot;按月&quot;, &quot;t_per_m&quot;: &quot;每月——按月付费&quot;, &quot;t_per_y&quot;: &quot;每月——按年付费&quot;, &quot;t_popular&quot;: &quot;最受欢迎&quot;, &quot;t_save20&quot;: &quot;按年付费所有套餐立省 20%&quot;, &quot;t_saved&quot;: &quot;比按月付费每年省 {amt}&quot;, &quot;t_sub&quot;: &quot;在按月和按年之间切换、更换货币——价格实时变动，下单前就能看到自己省了多少。&quot;, &quot;t_title&quot;: &quot;套餐实时计算器&quot;}};
+  var aaLang = &quot;ar&quot;;
+  function aaT(k) { var d = AA_I18N[aaLang] || AA_I18N.ar; return d[k] != null ? d[k] : (AA_I18N.ar[k] || k); }
+  function aaApplyStatic() {
+    document.querySelectorAll(&quot;[data-t]&quot;).forEach(function (el) { var v = aaT(el.getAttribute(&quot;data-t&quot;)); if (v != null) el.textContent = v; });
+    document.querySelectorAll(&quot;[data-th]&quot;).forEach(function (el) { var v = aaT(el.getAttribute(&quot;data-th&quot;)); if (v != null) el.innerHTML = v; });
+  }
+  function aaSetLang(l) {
+    if (!AA_I18N[l]) l = &quot;ar&quot;;
+    aaLang = l;
+    document.documentElement.lang = l;
+    document.documentElement.dir = l === &quot;ar&quot; ? &quot;rtl&quot; : &quot;ltr&quot;;
+    aaApplyStatic();
+    render();
+  }
+
+  window.addEventListener(&quot;message&quot;, function (ev) {
+    if (ev.data &amp;&amp; ev.data.type === &quot;aa-lang&quot;) aaSetLang(ev.data.lang);
+  });
+  try { parent.postMessage({ type: &quot;aa-lang-request&quot; }, &quot;*&quot;); } catch (e) {}
+
   render();
 &lt;/script&gt;
 &lt;/body&gt;
@@ -1239,8 +1255,8 @@
 &lt;body&gt;
 &lt;div class=&quot;wrap&quot;&gt;
   
-  &lt;h1&gt;اختبار ترشيح الباقة&lt;/h1&gt;
-  &lt;p class=&quot;sub&quot;&gt;خمسة أسئلة قصيرة، وبعدها نرشّح لك الباقة الأنسب لاحتياجك فعلاً — لا الأغلى، ولا الأرخص، بل الصحيحة.&lt;/p&gt;
+  &lt;h1 data-t=&quot;t_title&quot;&gt;اختبار ترشيح الباقة&lt;/h1&gt;
+  &lt;p class=&quot;sub&quot; data-t=&quot;t_sub&quot;&gt;خمسة أسئلة قصيرة، وبعدها نرشّح لك الباقة الأنسب لاحتياجك فعلاً — لا الأغلى، ولا الأرخص، بل الصحيحة.&lt;/p&gt;
 
   &lt;div class=&quot;panel&quot; id=&quot;quizPanel&quot;&gt;
     &lt;div class=&quot;progress-head&quot;&gt;
@@ -1254,88 +1270,50 @@
       &lt;div class=&quot;options&quot; id=&quot;qOptions&quot;&gt;&lt;/div&gt;
     &lt;/div&gt;
     &lt;div class=&quot;nav&quot;&gt;
-      &lt;button class=&quot;btn btn-ghost&quot; id=&quot;backBtn&quot; onclick=&quot;goBack()&quot;&gt;السابق&lt;/button&gt;
+      &lt;button class=&quot;btn btn-ghost&quot; id=&quot;backBtn&quot; data-t=&quot;t_back&quot; onclick=&quot;goBack()&quot;&gt;السابق&lt;/button&gt;
       &lt;button class=&quot;btn btn-primary&quot; id=&quot;nextBtn&quot; onclick=&quot;goNext()&quot; disabled&gt;التالي&lt;/button&gt;
     &lt;/div&gt;
   &lt;/div&gt;
 
   &lt;div class=&quot;panel hidden&quot; id=&quot;resultPanel&quot;&gt;
-    &lt;span class=&quot;result-tag&quot;&gt;الباقة المرشّحة لك&lt;/span&gt;
+    &lt;span class=&quot;result-tag&quot; data-t=&quot;t_result_tag&quot;&gt;الباقة المرشّحة لك&lt;/span&gt;
     &lt;div class=&quot;plan-name&quot; id=&quot;rName&quot;&gt;&lt;/div&gt;
     &lt;p class=&quot;reason&quot; id=&quot;rReason&quot;&gt;&lt;/p&gt;
     &lt;div class=&quot;price-row&quot;&gt;
       &lt;div class=&quot;price-box&quot;&gt;
-        &lt;div class=&quot;p&quot;&gt;&lt;span id=&quot;rMonthly&quot;&gt;&lt;/span&gt; &lt;small&gt;/ شهرياً&lt;/small&gt;&lt;/div&gt;
-        &lt;div class=&quot;lbl&quot;&gt;بالدفع الشهري&lt;/div&gt;
+        &lt;div class=&quot;p&quot;&gt;&lt;span id=&quot;rMonthly&quot;&gt;&lt;/span&gt; &lt;small data-t=&quot;t_per_month&quot;&gt;/ شهرياً&lt;/small&gt;&lt;/div&gt;
+        &lt;div class=&quot;lbl&quot; data-t=&quot;t_bill_m&quot;&gt;بالدفع الشهري&lt;/div&gt;
         &lt;div class=&quot;sv&quot;&gt;&lt;/div&gt;
       &lt;/div&gt;
       &lt;div class=&quot;price-box&quot;&gt;
-        &lt;div class=&quot;p&quot;&gt;&lt;span id=&quot;rAnnual&quot;&gt;&lt;/span&gt; &lt;small&gt;/ شهرياً&lt;/small&gt;&lt;/div&gt;
-        &lt;div class=&quot;lbl&quot;&gt;بالدفع السنوي&lt;/div&gt;
+        &lt;div class=&quot;p&quot;&gt;&lt;span id=&quot;rAnnual&quot;&gt;&lt;/span&gt; &lt;small data-t=&quot;t_per_month&quot;&gt;/ شهرياً&lt;/small&gt;&lt;/div&gt;
+        &lt;div class=&quot;lbl&quot; data-t=&quot;t_bill_y&quot;&gt;بالدفع السنوي&lt;/div&gt;
         &lt;div class=&quot;sv&quot; id=&quot;rSaving&quot;&gt;&lt;/div&gt;
       &lt;/div&gt;
     &lt;/div&gt;
     &lt;ul class=&quot;feats&quot; id=&quot;rFeats&quot;&gt;&lt;/ul&gt;
-    &lt;a class=&quot;cta&quot; href=&quot;https://3ntabi.github.io/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;ابدأ مشروعك&lt;/a&gt;
-    &lt;button class=&quot;restart&quot; onclick=&quot;restart()&quot;&gt;إعادة الاختبار&lt;/button&gt;
+    &lt;a class=&quot;cta&quot; data-t=&quot;t_cta&quot; href=&quot;https://3ntabi.github.io/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;ابدأ مشروعك&lt;/a&gt;
+    &lt;button class=&quot;restart&quot; data-t=&quot;t_restart&quot; onclick=&quot;restart()&quot;&gt;إعادة الاختبار&lt;/button&gt;
   &lt;/div&gt;
 
-  &lt;p class=&quot;foot&quot;&gt;الدفع عند الاشتراك: Visa • PayPal • شام كاش — ودعم 24/7 بخمس لغات يرافقك في كل باقة.&lt;br&gt;© A.A — جميع الحقوق محفوظة&lt;/p&gt;
+  &lt;p class=&quot;foot&quot;&gt;&lt;span data-t=&quot;t_foot1&quot;&gt;الدفع عند الاشتراك: Visa • PayPal • شام كاش — ودعم 24/7 بخمس لغات يرافقك في كل باقة.&lt;/span&gt;&lt;br&gt;&lt;span data-t=&quot;t_foot2&quot;&gt;© A.A — جميع الحقوق محفوظة&lt;/span&gt;&lt;/p&gt;
 &lt;/div&gt;
 
 &lt;script&gt;
-  var PLANS = {
-    basic: { name: &quot;باقة الأساس&quot;, monthly: 15, annual: 12,
-      feats: [&quot;موقع تعريفي كامل بخمس لغات&quot;, &quot;صفحة هبوط لحملة واحدة&quot;, &quot;دعم بالبريد والمحادثة&quot;, &quot;تحديثات شهرية&quot;] },
-    growth: { name: &quot;باقة النمو&quot;, monthly: 45, annual: 36,
-      feats: [&quot;كل مزايا الأساس&quot;, &quot;متجر أو نظام طلبات متكامل&quot;, &quot;محتوى وتسويق شهري&quot;, &quot;دعم أولوية 24/7&quot;, &quot;تقارير أداء شهرية&quot;] },
-    enterprise: { name: &quot;باقة المؤسسات&quot;, monthly: 120, annual: 96,
-      feats: [&quot;كل مزايا النمو&quot;, &quot;برمجيات وألعاب مخصصة&quot;, &quot;مدير حساب مخصص&quot;, &quot;اتفاقية مستوى خدمة&quot;, &quot;تقارير أسبوعية واجتماعات دورية&quot;] }
-  };
+  var AA_PLANS = {&quot;ar&quot;: {&quot;basic&quot;: {&quot;annual&quot;: 12, &quot;feats&quot;: [&quot;موقع تعريفي كامل بخمس لغات&quot;, &quot;صفحة هبوط لحملة واحدة&quot;, &quot;دعم بالبريد والمحادثة&quot;, &quot;تحديثات شهرية&quot;], &quot;monthly&quot;: 15, &quot;name&quot;: &quot;باقة الأساس&quot;}, &quot;enterprise&quot;: {&quot;annual&quot;: 96, &quot;feats&quot;: [&quot;كل مزايا النمو&quot;, &quot;برمجيات وألعاب مخصصة&quot;, &quot;مدير حساب مخصص&quot;, &quot;اتفاقية مستوى خدمة&quot;, &quot;تقارير أسبوعية واجتماعات دورية&quot;], &quot;monthly&quot;: 120, &quot;name&quot;: &quot;باقة المؤسسات&quot;}, &quot;growth&quot;: {&quot;annual&quot;: 36, &quot;feats&quot;: [&quot;كل مزايا الأساس&quot;, &quot;متجر أو نظام طلبات متكامل&quot;, &quot;محتوى وتسويق شهري&quot;, &quot;دعم أولوية 24/7&quot;, &quot;تقارير أداء شهرية&quot;], &quot;monthly&quot;: 45, &quot;name&quot;: &quot;باقة النمو&quot;}}, &quot;en&quot;: {&quot;basic&quot;: {&quot;annual&quot;: 12, &quot;feats&quot;: [&quot;Full company website in five languages&quot;, &quot;One campaign landing page&quot;, &quot;Email and chat support&quot;, &quot;Monthly updates&quot;], &quot;monthly&quot;: 15, &quot;name&quot;: &quot;Basic plan&quot;}, &quot;enterprise&quot;: {&quot;annual&quot;: 96, &quot;feats&quot;: [&quot;Everything in Growth&quot;, &quot;Custom software and games&quot;, &quot;Dedicated account manager&quot;, &quot;Service-level agreement&quot;, &quot;Weekly reports and regular meetings&quot;], &quot;monthly&quot;: 120, &quot;name&quot;: &quot;Enterprise plan&quot;}, &quot;growth&quot;: {&quot;annual&quot;: 36, &quot;feats&quot;: [&quot;Everything in Basic&quot;, &quot;Store or full ordering system&quot;, &quot;Monthly content and marketing&quot;, &quot;24/7 priority support&quot;, &quot;Monthly performance reports&quot;], &quot;monthly&quot;: 45, &quot;name&quot;: &quot;Growth plan&quot;}}, &quot;es&quot;: {&quot;basic&quot;: {&quot;annual&quot;: 12, &quot;feats&quot;: [&quot;Sitio web completo en cinco idiomas&quot;, &quot;Una página de aterrizaje por campaña&quot;, &quot;Soporte por correo y chat&quot;, &quot;Actualizaciones mensuales&quot;], &quot;monthly&quot;: 15, &quot;name&quot;: &quot;Plan Básico&quot;}, &quot;enterprise&quot;: {&quot;annual&quot;: 96, &quot;feats&quot;: [&quot;Todo lo de Crecimiento&quot;, &quot;Software y juegos a medida&quot;, &quot;Gerente de cuenta dedicado&quot;, &quot;Acuerdo de nivel de servicio&quot;, &quot;Informes semanales y reuniones periódicas&quot;], &quot;monthly&quot;: 120, &quot;name&quot;: &quot;Plan Empresas&quot;}, &quot;growth&quot;: {&quot;annual&quot;: 36, &quot;feats&quot;: [&quot;Todo lo de Básico&quot;, &quot;Tienda o sistema de pedidos completo&quot;, &quot;Contenido y marketing mensuales&quot;, &quot;Soporte prioritario 24/7&quot;, &quot;Informes de rendimiento mensuales&quot;], &quot;monthly&quot;: 45, &quot;name&quot;: &quot;Plan Crecimiento&quot;}}, &quot;fr&quot;: {&quot;basic&quot;: {&quot;annual&quot;: 12, &quot;feats&quot;: [&quot;Site vitrine complet en cinq langues&quot;, &quot;Une page d’atterrissage de campagne&quot;, &quot;Support par e-mail et chat&quot;, &quot;Mises à jour mensuelles&quot;], &quot;monthly&quot;: 15, &quot;name&quot;: &quot;Formule Essentielle&quot;}, &quot;enterprise&quot;: {&quot;annual&quot;: 96, &quot;feats&quot;: [&quot;Tous les avantages de Croissance&quot;, &quot;Logiciels et jeux sur mesure&quot;, &quot;Chef de compte dédié&quot;, &quot;Accord de niveau de service&quot;, &quot;Rapports hebdomadaires et réunions régulières&quot;], &quot;monthly&quot;: 120, &quot;name&quot;: &quot;Formule Entreprises&quot;}, &quot;growth&quot;: {&quot;annual&quot;: 36, &quot;feats&quot;: [&quot;Tous les avantages d’Essentielle&quot;, &quot;Boutique ou système de commandes complet&quot;, &quot;Contenu et marketing mensuels&quot;, &quot;Support prioritaire 24/7&quot;, &quot;Rapports de performance mensuels&quot;], &quot;monthly&quot;: 45, &quot;name&quot;: &quot;Formule Croissance&quot;}}, &quot;zh&quot;: {&quot;basic&quot;: {&quot;annual&quot;: 12, &quot;feats&quot;: [&quot;五种语言的完整企业网站&quot;, &quot;一个营销活动着陆页&quot;, &quot;邮件与在线客服支持&quot;, &quot;每月更新&quot;], &quot;monthly&quot;: 15, &quot;name&quot;: &quot;基础套餐&quot;}, &quot;enterprise&quot;: {&quot;annual&quot;: 96, &quot;feats&quot;: [&quot;包含成长版全部权益&quot;, &quot;定制软件与游戏&quot;, &quot;专属客户经理&quot;, &quot;服务水平协议&quot;, &quot;每周报告与定期会议&quot;], &quot;monthly&quot;: 120, &quot;name&quot;: &quot;企业套餐&quot;}, &quot;growth&quot;: {&quot;annual&quot;: 36, &quot;feats&quot;: [&quot;包含基础版全部权益&quot;, &quot;商店或完整下单系统&quot;, &quot;每月内容与营销&quot;, &quot;7×24 优先支持&quot;, &quot;每月绩效报告&quot;], &quot;monthly&quot;: 45, &quot;name&quot;: &quot;成长套餐&quot;}}};
+  function pls() { return AA_PLANS[aaLang] || AA_PLANS.ar; }
 
-  var QUESTIONS = [
-    { title: &quot;ما حجم شركتك أو مشروعك؟&quot;, hint: &quot;اختر الأقرب لوضعك اليوم، لا لما تطمح إليه بعد سنوات.&quot;,
-      options: [
-        { t: &quot;مشروع ناشئ أو عمل فردي&quot;, ic: &quot;🌱&quot;, s: { basic: 2 } },
-        { t: &quot;شركة صغيرة (2 – 10 أشخاص)&quot;, ic: &quot;🏪&quot;, s: { basic: 1, growth: 1 } },
-        { t: &quot;شركة متوسطة (11 – 50 شخصاً)&quot;, ic: &quot;🏢&quot;, s: { growth: 2 } },
-        { t: &quot;شركة كبيرة أو مؤسسة (أكثر من 50)&quot;, ic: &quot;🏛️&quot;, s: { enterprise: 2 } }
-      ]},
-    { title: &quot;ما هدفك الرئيسي من الموقع؟&quot;, hint: &quot;الهدف الأول الذي ستقيس به نجاح المشروع.&quot;,
-      options: [
-        { t: &quot;حضور تعريفي احترافي يبني الثقة&quot;, ic: &quot;🪪&quot;, s: { basic: 2 } },
-        { t: &quot;مبيعات وطلبات فعلية عبر الموقع&quot;, ic: &quot;🛒&quot;, s: { growth: 2 } },
-        { t: &quot;نمو مستمر: تسويق ومحتوى وتوسّع&quot;, ic: &quot;📈&quot;, s: { growth: 1, enterprise: 1 } },
-        { t: &quot;حل مخصص: برمجيات أو ألعاب أو أنظمة خاصة&quot;, ic: &quot;🧩&quot;, s: { enterprise: 2 } }
-      ]},
-    { title: &quot;كم لغة يحتاجها موقعك؟&quot;, hint: &quot;لغات واجهة الموقع ومحتواه أمام زوّارك.&quot;,
-      options: [
-        { t: &quot;لغة واحدة تكفي الآن&quot;, ic: &quot;🔤&quot;, s: { basic: 1 } },
-        { t: &quot;لغتان (مثلاً عربي + إنجليزي)&quot;, ic: &quot;🌍&quot;, s: { growth: 1 } },
-        { t: &quot;خمس لغات من اليوم الأول&quot;, ic: &quot;🗺️&quot;, s: { growth: 1, enterprise: 1 } }
-      ]},
-    { title: &quot;ما سرعة الإطلاق التي تحتاجها؟&quot;, hint: &quot;إيقاع التنفيذ والتسليم الذي يناسب خطتك.&quot;,
-      options: [
-        { t: &quot;إيقاع عادي مدروس&quot;, ic: &quot;🐢&quot;, s: { basic: 1 } },
-        { t: &quot;سريع — عندي موعد إطلاق قريب&quot;, ic: &quot;🚀&quot;, s: { growth: 1 } },
-        { t: &quot;أولوية قصوى — كل يوم تأخير يكلّفني&quot;, ic: &quot;⚡&quot;, s: { enterprise: 2 } }
-      ]},
-    { title: &quot;ما ميزانيتك الشهرية التقريبية؟&quot;, hint: &quot;بصراحة — الترشيح سيحترمها.&quot;,
-      options: [
-        { t: &quot;حتى $15 شهرياً&quot;, ic: &quot;💵&quot;, s: { basic: 3 } },
-        { t: &quot;حتى $45 شهرياً&quot;, ic: &quot;💰&quot;, s: { growth: 3 } },
-        { t: &quot;حتى $120 شهرياً&quot;, ic: &quot;💎&quot;, s: { enterprise: 3 } },
-        { t: &quot;مفتوحة — المهم النتيجة&quot;, ic: &quot;🎯&quot;, s: { growth: 1, enterprise: 1 } }
-      ]}
-  ];
+  var AA_QUESTIONS = {&quot;ar&quot;: [{&quot;hint&quot;: &quot;اختر الأقرب لوضعك اليوم، لا لما تطمح إليه بعد سنوات.&quot;, &quot;options&quot;: [{&quot;ic&quot;: &quot;🌱&quot;, &quot;s&quot;: {&quot;basic&quot;: 2}, &quot;t&quot;: &quot;مشروع ناشئ أو عمل فردي&quot;}, {&quot;ic&quot;: &quot;🏪&quot;, &quot;s&quot;: {&quot;basic&quot;: 1, &quot;growth&quot;: 1}, &quot;t&quot;: &quot;شركة صغيرة (2 – 10 أشخاص)&quot;}, {&quot;ic&quot;: &quot;🏢&quot;, &quot;s&quot;: {&quot;growth&quot;: 2}, &quot;t&quot;: &quot;شركة متوسطة (11 – 50 شخصاً)&quot;}, {&quot;ic&quot;: &quot;🏛️&quot;, &quot;s&quot;: {&quot;enterprise&quot;: 2}, &quot;t&quot;: &quot;شركة كبيرة أو مؤسسة (أكثر من 50)&quot;}], &quot;title&quot;: &quot;ما حجم شركتك أو مشروعك؟&quot;}, {&quot;hint&quot;: &quot;الهدف الأول الذي ستقيس به نجاح المشروع.&quot;, &quot;options&quot;: [{&quot;ic&quot;: &quot;🪪&quot;, &quot;s&quot;: {&quot;basic&quot;: 2}, &quot;t&quot;: &quot;حضور تعريفي احترافي يبني الثقة&quot;}, {&quot;ic&quot;: &quot;🛒&quot;, &quot;s&quot;: {&quot;growth&quot;: 2}, &quot;t&quot;: &quot;مبيعات وطلبات فعلية عبر الموقع&quot;}, {&quot;ic&quot;: &quot;📈&quot;, &quot;s&quot;: {&quot;enterprise&quot;: 1, &quot;growth&quot;: 1}, &quot;t&quot;: &quot;نمو مستمر: تسويق ومحتوى وتوسّع&quot;}, {&quot;ic&quot;: &quot;🧩&quot;, &quot;s&quot;: {&quot;enterprise&quot;: 2}, &quot;t&quot;: &quot;حل مخصص: برمجيات أو ألعاب أو أنظمة خاصة&quot;}], &quot;title&quot;: &quot;ما هدفك الرئيسي من الموقع؟&quot;}, {&quot;hint&quot;: &quot;لغات واجهة الموقع ومحتواه أمام زوّارك.&quot;, &quot;options&quot;: [{&quot;ic&quot;: &quot;🔤&quot;, &quot;s&quot;: {&quot;basic&quot;: 1}, &quot;t&quot;: &quot;لغة واحدة تكفي الآن&quot;}, {&quot;ic&quot;: &quot;🌍&quot;, &quot;s&quot;: {&quot;growth&quot;: 1}, &quot;t&quot;: &quot;لغتان (مثلاً عربي + إنجليزي)&quot;}, {&quot;ic&quot;: &quot;🗺️&quot;, &quot;s&quot;: {&quot;enterprise&quot;: 1, &quot;growth&quot;: 1}, &quot;t&quot;: &quot;خمس لغات من اليوم الأول&quot;}], &quot;title&quot;: &quot;كم لغة يحتاجها موقعك؟&quot;}, {&quot;hint&quot;: &quot;إيقاع التنفيذ والتسليم الذي يناسب خطتك.&quot;, &quot;options&quot;: [{&quot;ic&quot;: &quot;🐢&quot;, &quot;s&quot;: {&quot;basic&quot;: 1}, &quot;t&quot;: &quot;إيقاع عادي مدروس&quot;}, {&quot;ic&quot;: &quot;🚀&quot;, &quot;s&quot;: {&quot;growth&quot;: 1}, &quot;t&quot;: &quot;سريع — عندي موعد إطلاق قريب&quot;}, {&quot;ic&quot;: &quot;⚡&quot;, &quot;s&quot;: {&quot;enterprise&quot;: 2}, &quot;t&quot;: &quot;أولوية قصوى — كل يوم تأخير يكلّفني&quot;}], &quot;title&quot;: &quot;ما سرعة الإطلاق التي تحتاجها؟&quot;}, {&quot;hint&quot;: &quot;بصراحة — الترشيح سيحترمها.&quot;, &quot;options&quot;: [{&quot;ic&quot;: &quot;💵&quot;, &quot;s&quot;: {&quot;basic&quot;: 3}, &quot;t&quot;: &quot;حتى $15 شهرياً&quot;}, {&quot;ic&quot;: &quot;💰&quot;, &quot;s&quot;: {&quot;growth&quot;: 3}, &quot;t&quot;: &quot;حتى $45 شهرياً&quot;}, {&quot;ic&quot;: &quot;💎&quot;, &quot;s&quot;: {&quot;enterprise&quot;: 3}, &quot;t&quot;: &quot;حتى $120 شهرياً&quot;}, {&quot;ic&quot;: &quot;🎯&quot;, &quot;s&quot;: {&quot;enterprise&quot;: 1, &quot;growth&quot;: 1}, &quot;t&quot;: &quot;مفتوحة — المهم النتيجة&quot;}], &quot;title&quot;: &quot;ما ميزانيتك الشهرية التقريبية؟&quot;}], &quot;en&quot;: [{&quot;hint&quot;: &quot;Pick what fits you today, not what you hope for in a few years.&quot;, &quot;options&quot;: [{&quot;ic&quot;: &quot;🌱&quot;, &quot;s&quot;: {&quot;basic&quot;: 2}, &quot;t&quot;: &quot;Startup or solo venture&quot;}, {&quot;ic&quot;: &quot;🏪&quot;, &quot;s&quot;: {&quot;basic&quot;: 1, &quot;growth&quot;: 1}, &quot;t&quot;: &quot;Small business (2–10 people)&quot;}, {&quot;ic&quot;: &quot;🏢&quot;, &quot;s&quot;: {&quot;growth&quot;: 2}, &quot;t&quot;: &quot;Medium business (11–50 people)&quot;}, {&quot;ic&quot;: &quot;🏛️&quot;, &quot;s&quot;: {&quot;enterprise&quot;: 2}, &quot;t&quot;: &quot;Large company or institution (50+)&quot;}], &quot;title&quot;: &quot;How big is your company or project?&quot;}, {&quot;hint&quot;: &quot;The first goal you will use to measure the project’s success.&quot;, &quot;options&quot;: [{&quot;ic&quot;: &quot;🪪&quot;, &quot;s&quot;: {&quot;basic&quot;: 2}, &quot;t&quot;: &quot;A professional presence that builds trust&quot;}, {&quot;ic&quot;: &quot;🛒&quot;, &quot;s&quot;: {&quot;growth&quot;: 2}, &quot;t&quot;: &quot;Real sales and orders through the website&quot;}, {&quot;ic&quot;: &quot;📈&quot;, &quot;s&quot;: {&quot;enterprise&quot;: 1, &quot;growth&quot;: 1}, &quot;t&quot;: &quot;Steady growth: marketing, content and expansion&quot;}, {&quot;ic&quot;: &quot;🧩&quot;, &quot;s&quot;: {&quot;enterprise&quot;: 2}, &quot;t&quot;: &quot;A custom solution: software, games or special systems&quot;}], &quot;title&quot;: &quot;What is your main goal for the website?&quot;}, {&quot;hint&quot;: &quot;The languages of your site’s interface and content for visitors.&quot;, &quot;options&quot;: [{&quot;ic&quot;: &quot;🔤&quot;, &quot;s&quot;: {&quot;basic&quot;: 1}, &quot;t&quot;: &quot;One language is enough for now&quot;}, {&quot;ic&quot;: &quot;🌍&quot;, &quot;s&quot;: {&quot;growth&quot;: 1}, &quot;t&quot;: &quot;Two languages (e.g. Arabic + English)&quot;}, {&quot;ic&quot;: &quot;🗺️&quot;, &quot;s&quot;: {&quot;enterprise&quot;: 1, &quot;growth&quot;: 1}, &quot;t&quot;: &quot;Five languages from day one&quot;}], &quot;title&quot;: &quot;How many languages does your website need?&quot;}, {&quot;hint&quot;: &quot;The execution and delivery pace that fits your plan.&quot;, &quot;options&quot;: [{&quot;ic&quot;: &quot;🐢&quot;, &quot;s&quot;: {&quot;basic&quot;: 1}, &quot;t&quot;: &quot;A steady, measured pace&quot;}, {&quot;ic&quot;: &quot;🚀&quot;, &quot;s&quot;: {&quot;growth&quot;: 1}, &quot;t&quot;: &quot;Fast — I have a launch date coming up&quot;}, {&quot;ic&quot;: &quot;⚡&quot;, &quot;s&quot;: {&quot;enterprise&quot;: 2}, &quot;t&quot;: &quot;Top priority — every day of delay costs me&quot;}], &quot;title&quot;: &quot;How fast do you need to launch?&quot;}, {&quot;hint&quot;: &quot;Honestly — the recommendation will respect it.&quot;, &quot;options&quot;: [{&quot;ic&quot;: &quot;💵&quot;, &quot;s&quot;: {&quot;basic&quot;: 3}, &quot;t&quot;: &quot;Up to $15 a month&quot;}, {&quot;ic&quot;: &quot;💰&quot;, &quot;s&quot;: {&quot;growth&quot;: 3}, &quot;t&quot;: &quot;Up to $45 a month&quot;}, {&quot;ic&quot;: &quot;💎&quot;, &quot;s&quot;: {&quot;enterprise&quot;: 3}, &quot;t&quot;: &quot;Up to $120 a month&quot;}, {&quot;ic&quot;: &quot;🎯&quot;, &quot;s&quot;: {&quot;enterprise&quot;: 1, &quot;growth&quot;: 1}, &quot;t&quot;: &quot;Open — the result matters most&quot;}], &quot;title&quot;: &quot;What is your approximate monthly budget?&quot;}], &quot;es&quot;: [{&quot;hint&quot;: &quot;Elige lo más cercano a tu situación actual, no a lo que aspiras dentro de unos años.&quot;, &quot;options&quot;: [{&quot;ic&quot;: &quot;🌱&quot;, &quot;s&quot;: {&quot;basic&quot;: 2}, &quot;t&quot;: &quot;Proyecto naciente o trabajo individual&quot;}, {&quot;ic&quot;: &quot;🏪&quot;, &quot;s&quot;: {&quot;basic&quot;: 1, &quot;growth&quot;: 1}, &quot;t&quot;: &quot;Empresa pequeña (2–10 personas)&quot;}, {&quot;ic&quot;: &quot;🏢&quot;, &quot;s&quot;: {&quot;growth&quot;: 2}, &quot;t&quot;: &quot;Empresa mediana (11–50 personas)&quot;}, {&quot;ic&quot;: &quot;🏛️&quot;, &quot;s&quot;: {&quot;enterprise&quot;: 2}, &quot;t&quot;: &quot;Empresa grande o institución (más de 50)&quot;}], &quot;title&quot;: &quot;¿Qué tamaño tiene tu empresa o proyecto?&quot;}, {&quot;hint&quot;: &quot;El primer objetivo con el que medirás el éxito del proyecto.&quot;, &quot;options&quot;: [{&quot;ic&quot;: &quot;🪪&quot;, &quot;s&quot;: {&quot;basic&quot;: 2}, &quot;t&quot;: &quot;Una presencia profesional que genera confianza&quot;}, {&quot;ic&quot;: &quot;🛒&quot;, &quot;s&quot;: {&quot;growth&quot;: 2}, &quot;t&quot;: &quot;Ventas y pedidos reales a través del sitio&quot;}, {&quot;ic&quot;: &quot;📈&quot;, &quot;s&quot;: {&quot;enterprise&quot;: 1, &quot;growth&quot;: 1}, &quot;t&quot;: &quot;Crecimiento continuo: marketing, contenido y expansión&quot;}, {&quot;ic&quot;: &quot;🧩&quot;, &quot;s&quot;: {&quot;enterprise&quot;: 2}, &quot;t&quot;: &quot;Una solución a medida: software, juegos o sistemas especiales&quot;}], &quot;title&quot;: &quot;¿Cuál es tu objetivo principal para el sitio web?&quot;}, {&quot;hint&quot;: &quot;Los idiomas de la interfaz y el contenido del sitio para tus visitantes.&quot;, &quot;options&quot;: [{&quot;ic&quot;: &quot;🔤&quot;, &quot;s&quot;: {&quot;basic&quot;: 1}, &quot;t&quot;: &quot;Un idioma basta por ahora&quot;}, {&quot;ic&quot;: &quot;🌍&quot;, &quot;s&quot;: {&quot;growth&quot;: 1}, &quot;t&quot;: &quot;Dos idiomas (por ejemplo, árabe + inglés)&quot;}, {&quot;ic&quot;: &quot;🗺️&quot;, &quot;s&quot;: {&quot;enterprise&quot;: 1, &quot;growth&quot;: 1}, &quot;t&quot;: &quot;Cinco idiomas desde el primer día&quot;}], &quot;title&quot;: &quot;¿Cuántos idiomas necesita tu sitio web?&quot;}, {&quot;hint&quot;: &quot;El ritmo de ejecución y entrega que se ajusta a tu plan.&quot;, &quot;options&quot;: [{&quot;ic&quot;: &quot;🐢&quot;, &quot;s&quot;: {&quot;basic&quot;: 1}, &quot;t&quot;: &quot;Un ritmo normal y meditado&quot;}, {&quot;ic&quot;: &quot;🚀&quot;, &quot;s&quot;: {&quot;growth&quot;: 1}, &quot;t&quot;: &quot;Rápido: tengo una fecha de lanzamiento cercana&quot;}, {&quot;ic&quot;: &quot;⚡&quot;, &quot;s&quot;: {&quot;enterprise&quot;: 2}, &quot;t&quot;: &quot;Máxima prioridad: cada día de retraso me cuesta&quot;}], &quot;title&quot;: &quot;¿Con qué rapidez necesitas lanzar?&quot;}, {&quot;hint&quot;: &quot;Con sinceridad: la recomendación lo respetará.&quot;, &quot;options&quot;: [{&quot;ic&quot;: &quot;💵&quot;, &quot;s&quot;: {&quot;basic&quot;: 3}, &quot;t&quot;: &quot;Hasta $15 al mes&quot;}, {&quot;ic&quot;: &quot;💰&quot;, &quot;s&quot;: {&quot;growth&quot;: 3}, &quot;t&quot;: &quot;Hasta $45 al mes&quot;}, {&quot;ic&quot;: &quot;💎&quot;, &quot;s&quot;: {&quot;enterprise&quot;: 3}, &quot;t&quot;: &quot;Hasta $120 al mes&quot;}, {&quot;ic&quot;: &quot;🎯&quot;, &quot;s&quot;: {&quot;enterprise&quot;: 1, &quot;growth&quot;: 1}, &quot;t&quot;: &quot;Abierto: lo importante es el resultado&quot;}], &quot;title&quot;: &quot;¿Cuál es tu presupuesto mensual aproximado?&quot;}], &quot;fr&quot;: [{&quot;hint&quot;: &quot;Choisissez ce qui correspond à votre situation actuelle, pas à vos ambitions futures.&quot;, &quot;options&quot;: [{&quot;ic&quot;: &quot;🌱&quot;, &quot;s&quot;: {&quot;basic&quot;: 2}, &quot;t&quot;: &quot;Projet naissant ou activité individuelle&quot;}, {&quot;ic&quot;: &quot;🏪&quot;, &quot;s&quot;: {&quot;basic&quot;: 1, &quot;growth&quot;: 1}, &quot;t&quot;: &quot;Petite entreprise (2 à 10 personnes)&quot;}, {&quot;ic&quot;: &quot;🏢&quot;, &quot;s&quot;: {&quot;growth&quot;: 2}, &quot;t&quot;: &quot;Entreprise moyenne (11 à 50 personnes)&quot;}, {&quot;ic&quot;: &quot;🏛️&quot;, &quot;s&quot;: {&quot;enterprise&quot;: 2}, &quot;t&quot;: &quot;Grande entreprise ou institution (plus de 50)&quot;}], &quot;title&quot;: &quot;Quelle est la taille de votre entreprise ou de votre projet ?&quot;}, {&quot;hint&quot;: &quot;Le premier objectif qui mesurera le succès du projet.&quot;, &quot;options&quot;: [{&quot;ic&quot;: &quot;🪪&quot;, &quot;s&quot;: {&quot;basic&quot;: 2}, &quot;t&quot;: &quot;Une présence professionnelle qui inspire confiance&quot;}, {&quot;ic&quot;: &quot;🛒&quot;, &quot;s&quot;: {&quot;growth&quot;: 2}, &quot;t&quot;: &quot;Des ventes et des commandes réelles via le site&quot;}, {&quot;ic&quot;: &quot;📈&quot;, &quot;s&quot;: {&quot;enterprise&quot;: 1, &quot;growth&quot;: 1}, &quot;t&quot;: &quot;Une croissance continue : marketing, contenu et expansion&quot;}, {&quot;ic&quot;: &quot;🧩&quot;, &quot;s&quot;: {&quot;enterprise&quot;: 2}, &quot;t&quot;: &quot;Une solution sur mesure : logiciels, jeux ou systèmes spécifiques&quot;}], &quot;title&quot;: &quot;Quel est votre objectif principal pour le site ?&quot;}, {&quot;hint&quot;: &quot;Les langues de l’interface et du contenu du site pour vos visiteurs.&quot;, &quot;options&quot;: [{&quot;ic&quot;: &quot;🔤&quot;, &quot;s&quot;: {&quot;basic&quot;: 1}, &quot;t&quot;: &quot;Une seule langue suffit pour l’instant&quot;}, {&quot;ic&quot;: &quot;🌍&quot;, &quot;s&quot;: {&quot;growth&quot;: 1}, &quot;t&quot;: &quot;Deux langues (par ex. arabe + anglais)&quot;}, {&quot;ic&quot;: &quot;🗺️&quot;, &quot;s&quot;: {&quot;enterprise&quot;: 1, &quot;growth&quot;: 1}, &quot;t&quot;: &quot;Cinq langues dès le premier jour&quot;}], &quot;title&quot;: &quot;De combien de langues votre site a-t-il besoin ?&quot;}, {&quot;hint&quot;: &quot;Le rythme d’exécution et de livraison qui convient à votre plan.&quot;, &quot;options&quot;: [{&quot;ic&quot;: &quot;🐢&quot;, &quot;s&quot;: {&quot;basic&quot;: 1}, &quot;t&quot;: &quot;Un rythme normal et réfléchi&quot;}, {&quot;ic&quot;: &quot;🚀&quot;, &quot;s&quot;: {&quot;growth&quot;: 1}, &quot;t&quot;: &quot;Rapide — j’ai une date de lancement proche&quot;}, {&quot;ic&quot;: &quot;⚡&quot;, &quot;s&quot;: {&quot;enterprise&quot;: 2}, &quot;t&quot;: &quot;Priorité absolue — chaque jour de retard me coûte cher&quot;}], &quot;title&quot;: &quot;Quelle rapidité de lancement vous faut-il ?&quot;}, {&quot;hint&quot;: &quot;En toute franchise — la recommandation le respectera.&quot;, &quot;options&quot;: [{&quot;ic&quot;: &quot;💵&quot;, &quot;s&quot;: {&quot;basic&quot;: 3}, &quot;t&quot;: &quot;Jusqu’à 15 $ par mois&quot;}, {&quot;ic&quot;: &quot;💰&quot;, &quot;s&quot;: {&quot;growth&quot;: 3}, &quot;t&quot;: &quot;Jusqu’à 45 $ par mois&quot;}, {&quot;ic&quot;: &quot;💎&quot;, &quot;s&quot;: {&quot;enterprise&quot;: 3}, &quot;t&quot;: &quot;Jusqu’à 120 $ par mois&quot;}, {&quot;ic&quot;: &quot;🎯&quot;, &quot;s&quot;: {&quot;enterprise&quot;: 1, &quot;growth&quot;: 1}, &quot;t&quot;: &quot;Ouvert — c’est le résultat qui compte&quot;}], &quot;title&quot;: &quot;Quel est votre budget mensuel approximatif ?&quot;}], &quot;zh&quot;: [{&quot;hint&quot;: &quot;请选择最符合您现状的选项，而不是几年后的愿景。&quot;, &quot;options&quot;: [{&quot;ic&quot;: &quot;🌱&quot;, &quot;s&quot;: {&quot;basic&quot;: 2}, &quot;t&quot;: &quot;初创项目或个人创业&quot;}, {&quot;ic&quot;: &quot;🏪&quot;, &quot;s&quot;: {&quot;basic&quot;: 1, &quot;growth&quot;: 1}, &quot;t&quot;: &quot;小型企业（2–10 人）&quot;}, {&quot;ic&quot;: &quot;🏢&quot;, &quot;s&quot;: {&quot;growth&quot;: 2}, &quot;t&quot;: &quot;中型企业（11–50 人）&quot;}, {&quot;ic&quot;: &quot;🏛️&quot;, &quot;s&quot;: {&quot;enterprise&quot;: 2}, &quot;t&quot;: &quot;大型企业或机构（50 人以上）&quot;}], &quot;title&quot;: &quot;您的公司或项目规模如何？&quot;}, {&quot;hint&quot;: &quot;这是您衡量项目成功的第一目标。&quot;, &quot;options&quot;: [{&quot;ic&quot;: &quot;🪪&quot;, &quot;s&quot;: {&quot;basic&quot;: 2}, &quot;t&quot;: &quot;建立信任的专业形象&quot;}, {&quot;ic&quot;: &quot;🛒&quot;, &quot;s&quot;: {&quot;growth&quot;: 2}, &quot;t&quot;: &quot;通过网站实现真实销售与订单&quot;}, {&quot;ic&quot;: &quot;📈&quot;, &quot;s&quot;: {&quot;enterprise&quot;: 1, &quot;growth&quot;: 1}, &quot;t&quot;: &quot;持续增长：营销、内容与扩张&quot;}, {&quot;ic&quot;: &quot;🧩&quot;, &quot;s&quot;: {&quot;enterprise&quot;: 2}, &quot;t&quot;: &quot;定制方案：软件、游戏或专属系统&quot;}], &quot;title&quot;: &quot;您建网站的主要目标是什么？&quot;}, {&quot;hint&quot;: &quot;面向访客的网站界面与内容语言。&quot;, &quot;options&quot;: [{&quot;ic&quot;: &quot;🔤&quot;, &quot;s&quot;: {&quot;basic&quot;: 1}, &quot;t&quot;: &quot;一种语言目前就够了&quot;}, {&quot;ic&quot;: &quot;🌍&quot;, &quot;s&quot;: {&quot;growth&quot;: 1}, &quot;t&quot;: &quot;两种语言（例如中文 + 英文）&quot;}, {&quot;ic&quot;: &quot;🗺️&quot;, &quot;s&quot;: {&quot;enterprise&quot;: 1, &quot;growth&quot;: 1}, &quot;t&quot;: &quot;从第一天起就用五种语言&quot;}], &quot;title&quot;: &quot;您的网站需要几种语言？&quot;}, {&quot;hint&quot;: &quot;符合您计划的执行与交付节奏。&quot;, &quot;options&quot;: [{&quot;ic&quot;: &quot;🐢&quot;, &quot;s&quot;: {&quot;basic&quot;: 1}, &quot;t&quot;: &quot;稳健从容的节奏&quot;}, {&quot;ic&quot;: &quot;🚀&quot;, &quot;s&quot;: {&quot;growth&quot;: 1}, &quot;t&quot;: &quot;要快——我已有临近的上线日期&quot;}, {&quot;ic&quot;: &quot;⚡&quot;, &quot;s&quot;: {&quot;enterprise&quot;: 2}, &quot;t&quot;: &quot;最高优先级——每拖一天都有损失&quot;}], &quot;title&quot;: &quot;您需要多快上线？&quot;}, {&quot;hint&quot;: &quot;请如实选择——推荐结果会尊重您的预算。&quot;, &quot;options&quot;: [{&quot;ic&quot;: &quot;💵&quot;, &quot;s&quot;: {&quot;basic&quot;: 3}, &quot;t&quot;: &quot;每月最高 $15&quot;}, {&quot;ic&quot;: &quot;💰&quot;, &quot;s&quot;: {&quot;growth&quot;: 3}, &quot;t&quot;: &quot;每月最高 $45&quot;}, {&quot;ic&quot;: &quot;💎&quot;, &quot;s&quot;: {&quot;enterprise&quot;: 3}, &quot;t&quot;: &quot;每月最高 $120&quot;}, {&quot;ic&quot;: &quot;🎯&quot;, &quot;s&quot;: {&quot;enterprise&quot;: 1, &quot;growth&quot;: 1}, &quot;t&quot;: &quot;不限——结果最重要&quot;}], &quot;title&quot;: &quot;您每月的大致预算是多少？&quot;}]};
+  function qs() { return AA_QUESTIONS[aaLang] || AA_QUESTIONS.ar; }
+  var AA_REASONS = {&quot;ar&quot;: {&quot;basic&quot;: &quot;لأن مشروعك ({size}) وهدفك الأساسي هو «{goal}»، فباقة الأساس تمنحك حضوراً احترافياً كاملاً بخمس لغات دون أن تدفع مقابل مزايا لست بحاجتها بعد — وتستطيع الترقية في أي وقت عندما يكبر مشروعك.&quot;, &quot;enterprise&quot;: &quot;لأن حجمك ({size}) وهدفك «{goal}» يتطلبان قدرات مخصصة بالكامل: باقة المؤسسات تمنحك برمجيات وألعاباً مصممة لك، ومدير حساب مخصصاً، واتفاقية مستوى خدمة — شراكة تنفيذية لا مجرد موقع.&quot;, &quot;growth&quot;: &quot;لأن حجمك ({size}) وهدفك «{goal}» يحتاجان أكثر من مجرد حضور: باقة النمو تضيف متجراً أو نظام طلبات، وتسويقاً شهرياً، ودعم أولوية على مدار الساعة — محرك مبيعات فعلي بميزانية محسوبة.&quot;}, &quot;en&quot;: {&quot;basic&quot;: &quot;Because your project ({size}) and your main goal — “{goal}” — call for a full professional presence in five languages, without paying for features you don’t need yet. You can upgrade any time as your project grows.&quot;, &quot;enterprise&quot;: &quot;Because your size ({size}) and your goal — “{goal}” — need fully tailored capabilities: the Enterprise plan gives you custom software and games, a dedicated account manager and a service-level agreement — an execution partnership, not just a website.&quot;, &quot;growth&quot;: &quot;Because your size ({size}) and your goal — “{goal}” — need more than presence: the Growth plan adds a store or ordering system, monthly marketing and 24/7 priority support — a real sales engine on a measured budget.&quot;}, &quot;es&quot;: {&quot;basic&quot;: &quot;Porque tu proyecto ({size}) y tu objetivo principal —«{goal}»— piden una presencia profesional completa en cinco idiomas, sin pagar por funciones que aún no necesitas. Puedes subir de plan cuando tu proyecto crezca.&quot;, &quot;enterprise&quot;: &quot;Porque tu tamaño ({size}) y tu objetivo —«{goal}»— exigen capacidades totalmente a medida: el plan Empresas te da software y juegos diseñados para ti, un gerente de cuenta dedicado y un acuerdo de nivel de servicio: una alianza de ejecución, no solo un sitio web.&quot;, &quot;growth&quot;: &quot;Porque tu tamaño ({size}) y tu objetivo —«{goal}»— necesitan más que presencia: el plan Crecimiento añade tienda o sistema de pedidos, marketing mensual y soporte prioritario 24/7: un verdadero motor de ventas con un presupuesto medido.&quot;}, &quot;fr&quot;: {&quot;basic&quot;: &quot;Parce que votre projet ({size}) et votre objectif principal — « {goal} » — demandent une présence professionnelle complète en cinq langues, sans payer pour des fonctions dont vous n’avez pas encore besoin. Vous pourrez passer à la formule supérieure quand votre projet grandira.&quot;, &quot;enterprise&quot;: &quot;Parce que votre taille ({size}) et votre objectif — « {goal} » — exigent des capacités entièrement sur mesure : la formule Entreprises vous offre logiciels et jeux conçus pour vous, un chef de compte dédié et un accord de niveau de service — un partenariat d’exécution, pas un simple site.&quot;, &quot;growth&quot;: &quot;Parce que votre taille ({size}) et votre objectif — « {goal} » — exigent plus qu’une simple présence : la formule Croissance ajoute une boutique ou un système de commandes, du marketing mensuel et un support prioritaire 24/7 — un vrai moteur de ventes, avec un budget maîtrisé.&quot;}, &quot;zh&quot;: {&quot;basic&quot;: &quot;因为您的项目（{size})与主要目标“{goal}”需要五种语言的完整专业形象，又不必为暂时用不到的功能付费——项目壮大时可随时升级。&quot;, &quot;enterprise&quot;: &quot;因为您的规模（{size})与目标“{goal}”需要完全定制的能力：企业套餐为您量身打造软件与游戏，配备专属客户经理与服务水平协议——是执行层面的合作伙伴，而不只是一个网站。&quot;, &quot;growth&quot;: &quot;因为您的规模（{size})与目标“{goal}”需要的不仅是形象展示：成长套餐增加了商店或下单系统、每月营销与 7×24 优先支持——是以可控预算驱动真实销售的引擎。&quot;}};
 
   var current = 0;
   var answers = [null, null, null, null, null];
 
   function renderQuestion() {
-    var q = QUESTIONS[current];
-    document.getElementById(&quot;stepLabel&quot;).textContent = &quot;السؤال &quot; + (current + 1) + &quot; من &quot; + QUESTIONS.length;
-    var pct = Math.round((current / QUESTIONS.length) * 100);
+    var q = qs()[current];
+    document.getElementById(&quot;stepLabel&quot;).textContent = aaT(&quot;t_step&quot;).split(&quot;{n}&quot;).join(String(current + 1)).split(&quot;{total}&quot;).join(String(qs().length));
+    var pct = Math.round((current / qs().length) * 100);
     document.getElementById(&quot;pctLabel&quot;).textContent = pct + &quot;%&quot;;
     document.getElementById(&quot;progressBar&quot;).style.width = pct + &quot;%&quot;;
     document.getElementById(&quot;qTitle&quot;).textContent = q.title;
@@ -1352,7 +1330,7 @@
     document.getElementById(&quot;backBtn&quot;).disabled = current === 0;
     var next = document.getElementById(&quot;nextBtn&quot;);
     next.disabled = answers[current] === null;
-    next.textContent = current === QUESTIONS.length - 1 ? &quot;اعرض نتيجتي&quot; : &quot;التالي&quot;;
+    next.textContent = current === qs().length - 1 ? aaT(&quot;t_show&quot;) : aaT(&quot;t_next&quot;);
   }
 
   function pick(i) {
@@ -1366,45 +1344,42 @@
 
   function goNext() {
     if (answers[current] === null) return;
-    if (current &lt; QUESTIONS.length - 1) { current++; renderQuestion(); }
+    if (current &lt; qs().length - 1) { current++; renderQuestion(); }
     else { showResult(); }
   }
 
-  function showResult() {
+  function showResult(noScroll) {
     var scores = { basic: 0, growth: 0, enterprise: 0 };
     answers.forEach(function (a, qi) {
       if (a === null) return;
-      var s = QUESTIONS[qi].options[a].s;
+      var s = qs()[qi].options[a].s;
       for (var k in s) { scores[k] += s[k]; }
     });
     var best = &quot;basic&quot;;
     if (scores.growth &gt; scores[best]) best = &quot;growth&quot;;
     if (scores.enterprise &gt; scores[best]) best = &quot;enterprise&quot;;
-    var plan = PLANS[best];
+    /* الميزانية قيد صلب: الترشيح يحترم الميزانية التي اختارها الزائر */
+    var budgetCap = [&quot;basic&quot;, &quot;growth&quot;, &quot;enterprise&quot;, &quot;enterprise&quot;][answers[4]];
+    var tier = { basic: 0, growth: 1, enterprise: 2 };
+    if (tier[best] &gt; tier[budgetCap]) best = budgetCap;
+    var plan = pls()[best];
 
-    var sizeTxt = QUESTIONS[0].options[answers[0]].t;
-    var goalTxt = QUESTIONS[1].options[answers[1]].t;
-    var reason = &quot;&quot;;
-    if (best === &quot;basic&quot;) {
-      reason = &quot;لأن مشروعك (&quot; + sizeTxt + &quot;) وهدفك الأساسي هو «&quot; + goalTxt + &quot;»، فباقة الأساس تمنحك حضوراً احترافياً كاملاً بخمس لغات دون أن تدفع مقابل مزايا لست بحاجتها بعد — وتستطيع الترقية في أي وقت عندما يكبر مشروعك.&quot;;
-    } else if (best === &quot;growth&quot;) {
-      reason = &quot;لأن حجمك (&quot; + sizeTxt + &quot;) وهدفك «&quot; + goalTxt + &quot;» يحتاجان أكثر من مجرد حضور: باقة النمو تضيف متجراً أو نظام طلبات، وتسويقاً شهرياً، ودعم أولوية على مدار الساعة — محرك مبيعات فعلي بميزانية محسوبة.&quot;;
-    } else {
-      reason = &quot;لأن حجمك (&quot; + sizeTxt + &quot;) وهدفك «&quot; + goalTxt + &quot;» يتطلبان قدرات مخصصة بالكامل: باقة المؤسسات تمنحك برمجيات وألعاباً مصممة لك، ومدير حساب مخصصاً، واتفاقية مستوى خدمة — شراكة تنفيذية لا مجرد موقع.&quot;;
-    }
+    var sizeTxt = qs()[0].options[answers[0]].t;
+    var goalTxt = qs()[1].options[answers[1]].t;
+    var reason = (AA_REASONS[aaLang] || AA_REASONS.ar)[best].split(&quot;{size}&quot;).join(sizeTxt).split(&quot;{goal}&quot;).join(goalTxt);
 
     document.getElementById(&quot;rName&quot;).textContent = plan.name;
     document.getElementById(&quot;rReason&quot;).textContent = reason;
     document.getElementById(&quot;rMonthly&quot;).textContent = &quot;$&quot; + plan.monthly;
     document.getElementById(&quot;rAnnual&quot;).textContent = &quot;$&quot; + plan.annual;
-    document.getElementById(&quot;rSaving&quot;).textContent = &quot;وفّر $&quot; + ((plan.monthly - plan.annual) * 12) + &quot; سنوياً&quot;;
+    document.getElementById(&quot;rSaving&quot;).textContent = aaT(&quot;t_save_y&quot;).split(&quot;{amt}&quot;).join(&quot;$&quot; + ((plan.monthly - plan.annual) * 12));
     document.getElementById(&quot;rFeats&quot;).innerHTML = plan.feats.map(function (f) { return &quot;&lt;li&gt;&quot; + f + &quot;&lt;/li&gt;&quot;; }).join(&quot;&quot;);
 
     document.getElementById(&quot;quizPanel&quot;).classList.add(&quot;hidden&quot;);
     var rp = document.getElementById(&quot;resultPanel&quot;);
     rp.classList.remove(&quot;hidden&quot;);
     rp.classList.add(&quot;fade&quot;);
-    window.scrollTo({ top: 0, behavior: &quot;smooth&quot; });
+    if (!noScroll) window.scrollTo({ top: 0, behavior: &quot;smooth&quot; });
   }
 
   function restart() {
@@ -1415,6 +1390,29 @@
     renderQuestion();
     window.scrollTo({ top: 0, behavior: &quot;smooth&quot; });
   }
+
+  /* --- تتبع لغة الصفحة الأم عبر postMessage (الحالة محفوظة: لا إعادة بناء) --- */
+  var AA_I18N = {&quot;ar&quot;: {&quot;t_back&quot;: &quot;السابق&quot;, &quot;t_bill_m&quot;: &quot;بالدفع الشهري&quot;, &quot;t_bill_y&quot;: &quot;بالدفع السنوي&quot;, &quot;t_cta&quot;: &quot;ابدأ مشروعك&quot;, &quot;t_foot1&quot;: &quot;الدفع عند الاشتراك: Visa • PayPal • شام كاش — ودعم 24/7 بخمس لغات يرافقك في كل باقة.&quot;, &quot;t_foot2&quot;: &quot;© A.A — جميع الحقوق محفوظة&quot;, &quot;t_next&quot;: &quot;التالي&quot;, &quot;t_per_month&quot;: &quot;/ شهرياً&quot;, &quot;t_restart&quot;: &quot;إعادة الاختبار&quot;, &quot;t_result_tag&quot;: &quot;الباقة المرشّحة لك&quot;, &quot;t_save_y&quot;: &quot;وفّر {amt} سنوياً&quot;, &quot;t_show&quot;: &quot;اعرض نتيجتي&quot;, &quot;t_step&quot;: &quot;السؤال {n} من {total}&quot;, &quot;t_sub&quot;: &quot;خمسة أسئلة قصيرة، وبعدها نرشّح لك الباقة الأنسب لاحتياجك فعلاً — لا الأغلى، ولا الأرخص، بل الصحيحة.&quot;, &quot;t_title&quot;: &quot;اختبار ترشيح الباقة&quot;}, &quot;en&quot;: {&quot;t_back&quot;: &quot;Back&quot;, &quot;t_bill_m&quot;: &quot;Billed monthly&quot;, &quot;t_bill_y&quot;: &quot;Billed annually&quot;, &quot;t_cta&quot;: &quot;Start your project&quot;, &quot;t_foot1&quot;: &quot;Pay on signup: Visa • PayPal • Sham Cash — with 24/7 support in five languages on every plan.&quot;, &quot;t_foot2&quot;: &quot;© A.A — All rights reserved&quot;, &quot;t_next&quot;: &quot;Next&quot;, &quot;t_per_month&quot;: &quot;/ month&quot;, &quot;t_restart&quot;: &quot;Retake the quiz&quot;, &quot;t_result_tag&quot;: &quot;Your recommended plan&quot;, &quot;t_save_y&quot;: &quot;Save {amt} a year&quot;, &quot;t_show&quot;: &quot;Show my result&quot;, &quot;t_step&quot;: &quot;Question {n} of {total}&quot;, &quot;t_sub&quot;: &quot;Five short questions, then we recommend the plan that truly fits your needs — not the most expensive, not the cheapest, the right one.&quot;, &quot;t_title&quot;: &quot;Find Your Plan Quiz&quot;}, &quot;es&quot;: {&quot;t_back&quot;: &quot;Anterior&quot;, &quot;t_bill_m&quot;: &quot;Facturación mensual&quot;, &quot;t_bill_y&quot;: &quot;Facturación anual&quot;, &quot;t_cta&quot;: &quot;Empieza tu proyecto&quot;, &quot;t_foot1&quot;: &quot;Paga al suscribirte: Visa • PayPal • Sham Cash — con soporte 24/7 en cinco idiomas en todos los planes.&quot;, &quot;t_foot2&quot;: &quot;© A.A — Todos los derechos reservados&quot;, &quot;t_next&quot;: &quot;Siguiente&quot;, &quot;t_per_month&quot;: &quot;/ mes&quot;, &quot;t_restart&quot;: &quot;Repetir el cuestionario&quot;, &quot;t_result_tag&quot;: &quot;Tu plan recomendado&quot;, &quot;t_save_y&quot;: &quot;Ahorra {amt} al año&quot;, &quot;t_show&quot;: &quot;Ver mi resultado&quot;, &quot;t_step&quot;: &quot;Pregunta {n} de {total}&quot;, &quot;t_sub&quot;: &quot;Cinco preguntas cortas y te recomendamos el plan que realmente se ajusta a lo que necesitas: ni el más caro ni el más barato, el correcto.&quot;, &quot;t_title&quot;: &quot;Cuestionario para encontrar tu plan&quot;}, &quot;fr&quot;: {&quot;t_back&quot;: &quot;Précédent&quot;, &quot;t_bill_m&quot;: &quot;Facturation mensuelle&quot;, &quot;t_bill_y&quot;: &quot;Facturation annuelle&quot;, &quot;t_cta&quot;: &quot;Démarrer votre projet&quot;, &quot;t_foot1&quot;: &quot;Paiement à l’inscription : Visa • PayPal • Sham Cash — et un support 24/7 en cinq langues sur chaque formule.&quot;, &quot;t_foot2&quot;: &quot;© A.A — Tous droits réservés&quot;, &quot;t_next&quot;: &quot;Suivant&quot;, &quot;t_per_month&quot;: &quot;/ mois&quot;, &quot;t_restart&quot;: &quot;Refaire le test&quot;, &quot;t_result_tag&quot;: &quot;La formule recommandée pour vous&quot;, &quot;t_save_y&quot;: &quot;Économisez {amt} par an&quot;, &quot;t_show&quot;: &quot;Voir mon résultat&quot;, &quot;t_step&quot;: &quot;Question {n} sur {total}&quot;, &quot;t_sub&quot;: &quot;Cinq courtes questions, puis nous vous recommandons la formule qui correspond vraiment à vos besoins — ni la plus chère, ni la moins chère, la bonne.&quot;, &quot;t_title&quot;: &quot;Test : trouvez votre formule&quot;}, &quot;zh&quot;: {&quot;t_back&quot;: &quot;上一题&quot;, &quot;t_bill_m&quot;: &quot;按月付费&quot;, &quot;t_bill_y&quot;: &quot;按年付费&quot;, &quot;t_cta&quot;: &quot;开始您的项目&quot;, &quot;t_foot1&quot;: &quot;订阅时付款：Visa • PayPal • Sham Cash——每个套餐均享五种语言 7×24 支持。&quot;, &quot;t_foot2&quot;: &quot;© A.A — 版权所有&quot;, &quot;t_next&quot;: &quot;下一题&quot;, &quot;t_per_month&quot;: &quot;/ 月&quot;, &quot;t_restart&quot;: &quot;重新测试&quot;, &quot;t_result_tag&quot;: &quot;为您推荐的套餐&quot;, &quot;t_save_y&quot;: &quot;每年省 {amt}&quot;, &quot;t_show&quot;: &quot;查看我的结果&quot;, &quot;t_step&quot;: &quot;第 {n} 题，共 {total} 题&quot;, &quot;t_sub&quot;: &quot;五个简短问题，之后我们会为您推荐真正适合您需求的套餐——不是最贵的，也不是最便宜的，而是最合适的。&quot;, &quot;t_title&quot;: &quot;套餐推荐测试&quot;}};
+  var aaLang = &quot;ar&quot;;
+  function aaT(k) { var d = AA_I18N[aaLang] || AA_I18N.ar; return d[k] != null ? d[k] : (AA_I18N.ar[k] || k); }
+  function aaApplyStatic() {
+    document.querySelectorAll(&quot;[data-t]&quot;).forEach(function (el) { var v = aaT(el.getAttribute(&quot;data-t&quot;)); if (v != null) el.textContent = v; });
+    document.querySelectorAll(&quot;[data-th]&quot;).forEach(function (el) { var v = aaT(el.getAttribute(&quot;data-th&quot;)); if (v != null) el.innerHTML = v; });
+  }
+  function aaSetLang(l) {
+    if (!AA_I18N[l]) l = &quot;ar&quot;;
+    aaLang = l;
+    document.documentElement.lang = l;
+    document.documentElement.dir = l === &quot;ar&quot; ? &quot;rtl&quot; : &quot;ltr&quot;;
+    aaApplyStatic();
+    renderQuestion();
+    if (!document.getElementById(&quot;resultPanel&quot;).classList.contains(&quot;hidden&quot;)) showResult(true);
+  }
+
+  window.addEventListener(&quot;message&quot;, function (ev) {
+    if (ev.data &amp;&amp; ev.data.type === &quot;aa-lang&quot;) aaSetLang(ev.data.lang);
+  });
+  try { parent.postMessage({ type: &quot;aa-lang-request&quot; }, &quot;*&quot;); } catch (e) {}
 
   renderQuestion();
 &lt;/script&gt;
@@ -1475,42 +1473,37 @@
 &lt;body&gt;
 &lt;div class=&quot;wrap&quot;&gt;
   
-  &lt;h1&gt;لعبة ذاكرة الخدمات&lt;/h1&gt;
-  &lt;p class=&quot;sub&quot;&gt;اقلب البطاقات وطابِق كل خدمة بزوجها. ستة أزواج فقط — لكن ذاكرتك هي التي تقرر كم حركة تحتاج.&lt;/p&gt;
+  &lt;h1 data-t=&quot;t_title&quot;&gt;لعبة ذاكرة الخدمات&lt;/h1&gt;
+  &lt;p class=&quot;sub&quot; data-t=&quot;t_sub&quot;&gt;اقلب البطاقات وطابِق كل خدمة بزوجها. ستة أزواج فقط — لكن ذاكرتك هي التي تقرر كم حركة تحتاج.&lt;/p&gt;
 
   &lt;div class=&quot;hud&quot;&gt;
-    &lt;div class=&quot;stat&quot;&gt;&lt;div class=&quot;v&quot; id=&quot;moves&quot;&gt;0&lt;/div&gt;&lt;div class=&quot;l&quot;&gt;حركة&lt;/div&gt;&lt;/div&gt;
-    &lt;div class=&quot;stat&quot;&gt;&lt;div class=&quot;v&quot; id=&quot;pairs&quot;&gt;0 / 6&lt;/div&gt;&lt;div class=&quot;l&quot;&gt;أزواج مطابقة&lt;/div&gt;&lt;/div&gt;
-    &lt;div class=&quot;stat&quot;&gt;&lt;div class=&quot;v&quot; id=&quot;time&quot;&gt;0:00&lt;/div&gt;&lt;div class=&quot;l&quot;&gt;الوقت&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;stat&quot;&gt;&lt;div class=&quot;v&quot; id=&quot;moves&quot;&gt;0&lt;/div&gt;&lt;div class=&quot;l&quot; data-t=&quot;t_moves&quot;&gt;حركة&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;stat&quot;&gt;&lt;div class=&quot;v&quot; id=&quot;pairs&quot;&gt;0 / 6&lt;/div&gt;&lt;div class=&quot;l&quot; data-t=&quot;t_pairs&quot;&gt;أزواج مطابقة&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;stat&quot;&gt;&lt;div class=&quot;v&quot; id=&quot;time&quot;&gt;0:00&lt;/div&gt;&lt;div class=&quot;l&quot; data-t=&quot;t_time&quot;&gt;الوقت&lt;/div&gt;&lt;/div&gt;
   &lt;/div&gt;
 
   &lt;div class=&quot;board&quot; id=&quot;board&quot;&gt;&lt;/div&gt;
 
   &lt;div class=&quot;win&quot; id=&quot;winBox&quot;&gt;
-    &lt;div class=&quot;big&quot;&gt;🎉 أكملت اللعبة!&lt;/div&gt;
+    &lt;div class=&quot;big&quot; data-t=&quot;t_win&quot;&gt;🎉 أكملت اللعبة!&lt;/div&gt;
     &lt;p id=&quot;winText&quot;&gt;&lt;/p&gt;
     &lt;div class=&quot;actions&quot; style=&quot;margin-top:0&quot;&gt;
-      &lt;button class=&quot;btn&quot; onclick=&quot;newGame()&quot;&gt;العب مجدداً&lt;/button&gt;
-      &lt;a class=&quot;btn btn-ghost&quot; href=&quot;https://3ntabi.github.io/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;ابدأ مشروعك مع A.A.&lt;/a&gt;
+      &lt;button class=&quot;btn&quot; data-t=&quot;t_play_again&quot; onclick=&quot;newGame()&quot;&gt;العب مجدداً&lt;/button&gt;
+      &lt;a class=&quot;btn btn-ghost&quot; data-t=&quot;t_cta&quot; href=&quot;https://3ntabi.github.io/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;ابدأ مشروعك مع A.A.&lt;/a&gt;
     &lt;/div&gt;
   &lt;/div&gt;
 
   &lt;div class=&quot;actions&quot;&gt;
-    &lt;button class=&quot;btn btn-ghost&quot; onclick=&quot;newGame()&quot;&gt;لعبة جديدة&lt;/button&gt;
+    &lt;button class=&quot;btn btn-ghost&quot; data-t=&quot;t_new&quot; onclick=&quot;newGame()&quot;&gt;لعبة جديدة&lt;/button&gt;
   &lt;/div&gt;
 
-  &lt;p class=&quot;foot&quot;&gt;خدمات A.A. كلها تحت سقف واحد: موقع، برنامج، لعبة، تسويق، دعم، ودفع آمن.&lt;br&gt;© A.A — جميع الحقوق محفوظة&lt;/p&gt;
+  &lt;p class=&quot;foot&quot;&gt;&lt;span data-t=&quot;t_foot1&quot;&gt;خدمات A.A. كلها تحت سقف واحد: موقع، برنامج، لعبة، تسويق، دعم، ودفع آمن.&lt;/span&gt;&lt;br&gt;&lt;span data-t=&quot;t_foot2&quot;&gt;© A.A — جميع الحقوق محفوظة&lt;/span&gt;&lt;/p&gt;
 &lt;/div&gt;
 
 &lt;script&gt;
-  var SERVICES = [
-    { ic: &quot;🌐&quot;, nm: &quot;موقع&quot; },
-    { ic: &quot;💻&quot;, nm: &quot;برنامج&quot; },
-    { ic: &quot;🎮&quot;, nm: &quot;لعبة&quot; },
-    { ic: &quot;📣&quot;, nm: &quot;تسويق&quot; },
-    { ic: &quot;🎧&quot;, nm: &quot;دعم&quot; },
-    { ic: &quot;💳&quot;, nm: &quot;دفع&quot; }
-  ];
+  var AA_ICONS = [&quot;🌐&quot;, &quot;💻&quot;, &quot;🎮&quot;, &quot;📣&quot;, &quot;🎧&quot;, &quot;💳&quot;];
+  var AA_SERVICES = {&quot;ar&quot;: [&quot;موقع&quot;, &quot;برنامج&quot;, &quot;لعبة&quot;, &quot;تسويق&quot;, &quot;دعم&quot;, &quot;دفع&quot;], &quot;en&quot;: [&quot;Website&quot;, &quot;Software&quot;, &quot;Game&quot;, &quot;Marketing&quot;, &quot;Support&quot;, &quot;Payment&quot;], &quot;es&quot;: [&quot;Sitio web&quot;, &quot;Software&quot;, &quot;Juego&quot;, &quot;Marketing&quot;, &quot;Soporte&quot;, &quot;Pago&quot;], &quot;fr&quot;: [&quot;Site&quot;, &quot;Logiciel&quot;, &quot;Jeu&quot;, &quot;Marketing&quot;, &quot;Support&quot;, &quot;Paiement&quot;], &quot;zh&quot;: [&quot;网站&quot;, &quot;软件&quot;, &quot;游戏&quot;, &quot;营销&quot;, &quot;客服&quot;, &quot;支付&quot;]};
+  function svcs() { return AA_SERVICES[aaLang] || AA_SERVICES.ar; }
 
   var first = null;        // أول بطاقة مكشوفة بانتظار زوجها
   var lock = false;        // قفل اللوحة أثناء فحص زوج
@@ -1545,11 +1538,11 @@
 
   function buildBoard() {
     var deck = [];
-    SERVICES.forEach(function (s, idx) { deck.push(idx); deck.push(idx); });
+    svcs().forEach(function (nm, idx) { deck.push(idx); deck.push(idx); });
     shuffle(deck);
     var html = &quot;&quot;;
     deck.forEach(function (idx) {
-      var s = SERVICES[idx];
+      var s = { ic: AA_ICONS[idx], nm: svcs()[idx] };
       html += &#x27;&lt;div class=&quot;cell&quot; data-idx=&quot;&#x27; + idx + &#x27;&quot; onclick=&quot;flip(this)&quot;&gt;&#x27;
         + &#x27;&lt;div class=&quot;inner&quot;&gt;&#x27;
         + &#x27;&lt;div class=&quot;face back&quot;&gt;&lt;div class=&quot;logo&quot;&gt;A.A&lt;/div&gt;&lt;div class=&quot;q&quot;&gt;؟&lt;/div&gt;&lt;/div&gt;&#x27;
@@ -1575,7 +1568,7 @@
       first = null;
       matched++;
       document.getElementById(&quot;pairs&quot;).textContent = matched + &quot; / 6&quot;;
-      if (matched === SERVICES.length) { onWin(); }
+      if (matched === svcs().length) { onWin(); }
     } else {
       lock = true;
       var a = first;
@@ -1589,12 +1582,15 @@
     }
   }
 
+  function winTextHtml() {
+    var verdict = moves &lt;= 9 ? aaT(&quot;t_verdict1&quot;) : (moves &lt;= 13 ? aaT(&quot;t_verdict2&quot;) : aaT(&quot;t_verdict3&quot;));
+    return aaT(&quot;t_win_text&quot;).split(&quot;{moves}&quot;).join(String(moves)).split(&quot;{time}&quot;).join(fmtTime(seconds)).split(&quot;{verdict}&quot;).join(verdict);
+  }
+
   function onWin() {
     clearInterval(timerId);
     timerId = null;
-    var verdict = moves &lt;= 9 ? &quot;ذاكرة حديدية! 🏆&quot; : (moves &lt;= 13 ? &quot;أداء ممتاز 👏&quot; : &quot;أكملتها — والمحاولة القادمة أسرع 😉&quot;);
-    document.getElementById(&quot;winText&quot;).innerHTML =
-      &quot;طابَقت الأزواج الستة في &lt;b&gt;&quot; + moves + &quot; حركة&lt;/b&gt; وخلال &lt;b&gt;&quot; + fmtTime(seconds) + &quot;&lt;/b&gt;.&lt;br&gt;&quot; + verdict;
+    document.getElementById(&quot;winText&quot;).innerHTML = winTextHtml();
     var w = document.getElementById(&quot;winBox&quot;);
     w.classList.add(&quot;show&quot;);
     w.scrollIntoView({ behavior: &quot;smooth&quot;, block: &quot;nearest&quot; });
@@ -1614,6 +1610,34 @@
     document.getElementById(&quot;winBox&quot;).classList.remove(&quot;show&quot;);
     buildBoard();
   }
+
+  /* --- تتبع لغة الصفحة الأم عبر postMessage (الحالة محفوظة: لا إعادة بناء) --- */
+  var AA_I18N = {&quot;ar&quot;: {&quot;t_cta&quot;: &quot;ابدأ مشروعك مع A.A.&quot;, &quot;t_foot1&quot;: &quot;خدمات A.A. كلها تحت سقف واحد: موقع، برنامج، لعبة، تسويق، دعم، ودفع آمن.&quot;, &quot;t_foot2&quot;: &quot;© A.A — جميع الحقوق محفوظة&quot;, &quot;t_moves&quot;: &quot;حركة&quot;, &quot;t_new&quot;: &quot;لعبة جديدة&quot;, &quot;t_pairs&quot;: &quot;أزواج مطابقة&quot;, &quot;t_play_again&quot;: &quot;العب مجدداً&quot;, &quot;t_sub&quot;: &quot;اقلب البطاقات وطابِق كل خدمة بزوجها. ستة أزواج فقط — لكن ذاكرتك هي التي تقرر كم حركة تحتاج.&quot;, &quot;t_time&quot;: &quot;الوقت&quot;, &quot;t_title&quot;: &quot;لعبة ذاكرة الخدمات&quot;, &quot;t_verdict1&quot;: &quot;ذاكرة حديدية! 🏆&quot;, &quot;t_verdict2&quot;: &quot;أداء ممتاز 👏&quot;, &quot;t_verdict3&quot;: &quot;أكملتها — والمحاولة القادمة أسرع 😉&quot;, &quot;t_win&quot;: &quot;🎉 أكملت اللعبة!&quot;, &quot;t_win_text&quot;: &quot;طابَقت الأزواج الستة في &lt;b&gt;{moves} حركة&lt;/b&gt; وخلال &lt;b&gt;{time}&lt;/b&gt;.&lt;br&gt;{verdict}&quot;}, &quot;en&quot;: {&quot;t_cta&quot;: &quot;Start your project with A.A.&quot;, &quot;t_foot1&quot;: &quot;All A.A. services under one roof: website, software, game, marketing, support and secure payment.&quot;, &quot;t_foot2&quot;: &quot;© A.A — All rights reserved&quot;, &quot;t_moves&quot;: &quot;Moves&quot;, &quot;t_new&quot;: &quot;New game&quot;, &quot;t_pairs&quot;: &quot;Matched pairs&quot;, &quot;t_play_again&quot;: &quot;Play again&quot;, &quot;t_sub&quot;: &quot;Flip the cards and match each service with its pair. Only six pairs — but your memory decides how many moves you need.&quot;, &quot;t_time&quot;: &quot;Time&quot;, &quot;t_title&quot;: &quot;Services Memory Game&quot;, &quot;t_verdict1&quot;: &quot;Iron memory! 🏆&quot;, &quot;t_verdict2&quot;: &quot;Excellent work 👏&quot;, &quot;t_verdict3&quot;: &quot;You did it — and the next try will be faster 😉&quot;, &quot;t_win&quot;: &quot;🎉 You finished the game!&quot;, &quot;t_win_text&quot;: &quot;You matched all six pairs in &lt;b&gt;{moves} moves&lt;/b&gt; and &lt;b&gt;{time}&lt;/b&gt;.&lt;br&gt;{verdict}&quot;}, &quot;es&quot;: {&quot;t_cta&quot;: &quot;Empieza tu proyecto con A.A.&quot;, &quot;t_foot1&quot;: &quot;Todos los servicios de A.A. bajo un mismo techo: sitio, software, juego, marketing, soporte y pago seguro.&quot;, &quot;t_foot2&quot;: &quot;© A.A — Todos los derechos reservados&quot;, &quot;t_moves&quot;: &quot;Movimientos&quot;, &quot;t_new&quot;: &quot;Juego nuevo&quot;, &quot;t_pairs&quot;: &quot;Parejas acertadas&quot;, &quot;t_play_again&quot;: &quot;Jugar de nuevo&quot;, &quot;t_sub&quot;: &quot;Voltea las tarjetas y empareja cada servicio con su par. Solo seis parejas, pero tu memoria decide cuántos movimientos necesitas.&quot;, &quot;t_time&quot;: &quot;Tiempo&quot;, &quot;t_title&quot;: &quot;Juego de memoria de servicios&quot;, &quot;t_verdict1&quot;: &quot;¡Memoria de acero! 🏆&quot;, &quot;t_verdict2&quot;: &quot;¡Excelente trabajo! 👏&quot;, &quot;t_verdict3&quot;: &quot;Lo lograste, y el próximo intento será más rápido 😉&quot;, &quot;t_win&quot;: &quot;🎉 ¡Completaste el juego!&quot;, &quot;t_win_text&quot;: &quot;Emparejaste las seis parejas en &lt;b&gt;{moves} movimientos&lt;/b&gt; y en &lt;b&gt;{time}&lt;/b&gt;.&lt;br&gt;{verdict}&quot;}, &quot;fr&quot;: {&quot;t_cta&quot;: &quot;Démarrez votre projet avec A.A.&quot;, &quot;t_foot1&quot;: &quot;Tous les services A.A. sous un même toit : site, logiciel, jeu, marketing, support et paiement sécurisé.&quot;, &quot;t_foot2&quot;: &quot;© A.A — Tous droits réservés&quot;, &quot;t_moves&quot;: &quot;Coups&quot;, &quot;t_new&quot;: &quot;Nouvelle partie&quot;, &quot;t_pairs&quot;: &quot;Paires trouvées&quot;, &quot;t_play_again&quot;: &quot;Rejouer&quot;, &quot;t_sub&quot;: &quot;Retournez les cartes et associez chaque service à son double. Six paires seulement — mais c’est votre mémoire qui décide du nombre de coups.&quot;, &quot;t_time&quot;: &quot;Temps&quot;, &quot;t_title&quot;: &quot;Jeu de mémoire des services&quot;, &quot;t_verdict1&quot;: &quot;Une mémoire d’acier ! 🏆&quot;, &quot;t_verdict2&quot;: &quot;Excellent travail 👏&quot;, &quot;t_verdict3&quot;: &quot;Bravo — et la prochaine partie sera plus rapide 😉&quot;, &quot;t_win&quot;: &quot;🎉 Partie terminée !&quot;, &quot;t_win_text&quot;: &quot;Vous avez associé les six paires en &lt;b&gt;{moves} coups&lt;/b&gt; et en &lt;b&gt;{time}&lt;/b&gt;.&lt;br&gt;{verdict}&quot;}, &quot;zh&quot;: {&quot;t_cta&quot;: &quot;与 A.A. 一起开始您的项目&quot;, &quot;t_foot1&quot;: &quot;A.A. 的全部服务集于一身：网站、软件、游戏、营销、客服与安全支付。&quot;, &quot;t_foot2&quot;: &quot;© A.A — 版权所有&quot;, &quot;t_moves&quot;: &quot;步数&quot;, &quot;t_new&quot;: &quot;新游戏&quot;, &quot;t_pairs&quot;: &quot;已配对&quot;, &quot;t_play_again&quot;: &quot;再玩一次&quot;, &quot;t_sub&quot;: &quot;翻开卡片，把每项服务与它的另一半配对。只有六对——但需要多少步，全看你的记忆。&quot;, &quot;t_time&quot;: &quot;用时&quot;, &quot;t_title&quot;: &quot;服务记忆游戏&quot;, &quot;t_verdict1&quot;: &quot;钢铁般的记忆！🏆&quot;, &quot;t_verdict2&quot;: &quot;表现优秀 👏&quot;, &quot;t_verdict3&quot;: &quot;完成了——下一次会更快 😉&quot;, &quot;t_win&quot;: &quot;🎉 你完成游戏了！&quot;, &quot;t_win_text&quot;: &quot;你用 &lt;b&gt;{moves} 步&lt;/b&gt;、&lt;b&gt;{time}&lt;/b&gt; 配对了全部六对。&lt;br&gt;{verdict}&quot;}};
+  var aaLang = &quot;ar&quot;;
+  function aaT(k) { var d = AA_I18N[aaLang] || AA_I18N.ar; return d[k] != null ? d[k] : (AA_I18N.ar[k] || k); }
+  function aaApplyStatic() {
+    document.querySelectorAll(&quot;[data-t]&quot;).forEach(function (el) { var v = aaT(el.getAttribute(&quot;data-t&quot;)); if (v != null) el.textContent = v; });
+    document.querySelectorAll(&quot;[data-th]&quot;).forEach(function (el) { var v = aaT(el.getAttribute(&quot;data-th&quot;)); if (v != null) el.innerHTML = v; });
+  }
+  function aaSetLang(l) {
+    if (!AA_I18N[l]) l = &quot;ar&quot;;
+    aaLang = l;
+    document.documentElement.lang = l;
+    document.documentElement.dir = l === &quot;ar&quot; ? &quot;rtl&quot; : &quot;ltr&quot;;
+    aaApplyStatic();
+    document.querySelectorAll(&quot;.cell&quot;).forEach(function (cell) {
+      var nm = cell.querySelector(&quot;.nm&quot;);
+      if (nm) nm.textContent = svcs()[parseInt(cell.getAttribute(&quot;data-idx&quot;), 10)];
+    });
+    if (document.getElementById(&quot;winBox&quot;).classList.contains(&quot;show&quot;)) {
+      document.getElementById(&quot;winText&quot;).innerHTML = winTextHtml();
+    }
+  }
+
+  window.addEventListener(&quot;message&quot;, function (ev) {
+    if (ev.data &amp;&amp; ev.data.type === &quot;aa-lang&quot;) aaSetLang(ev.data.lang);
+  });
+  try { parent.postMessage({ type: &quot;aa-lang-request&quot; }, &quot;*&quot;); } catch (e) {}
 
   newGame();
 &lt;/script&gt;
@@ -1638,7 +1662,7 @@
 
   /* ===== البطل ===== */
   .hero { position: relative; padding: 64px 0 72px; text-align: center; overflow: hidden; }
-  .spotlight { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(480px circle at var(--mx, 50%) var(--my, 30%), rgba(124,58,237,.20), transparent 65%); transition: background .12s linear; }
+  .spotlight { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(480px circle at 50% 30%, rgba(124,58,237,.28), transparent 65%); }
   .orb { position: absolute; border-radius: 50%; filter: blur(2px); pointer-events: none; opacity: .55; }
   .orb.o1 { width: 300px; height: 300px; background: radial-gradient(circle, rgba(124,58,237,.5), transparent 70%); top: -90px; inset-inline-start: -70px; }
   .orb.o2 { width: 220px; height: 220px; background: radial-gradient(circle, rgba(63,185,80,.35), transparent 70%); bottom: -60px; inset-inline-end: -40px; }
@@ -1700,19 +1724,19 @@
   &lt;div class=&quot;orb o3&quot; data-depth=&quot;34&quot;&gt;&lt;/div&gt;
   &lt;div class=&quot;wrap&quot;&gt;
     
-    &lt;h1&gt;شركتك التقنية كاملة…&lt;br&gt;&lt;span class=&quot;grad&quot;&gt;تحت سقف واحد، وعلى مدار الساعة&lt;/span&gt;&lt;/h1&gt;
-    &lt;p class=&quot;sub&quot;&gt;موقعك، برمجياتك، ألعابك، وتسويقك — فريق متخصص يعمل على مشروعك من الفكرة حتى الإطلاق، ويدعمه بخمس لغات لا تنام.&lt;/p&gt;
+    &lt;h1 data-th=&quot;t_h1&quot;&gt;شركتك التقنية كاملة…&lt;br&gt;&lt;span class=&quot;grad&quot;&gt;تحت سقف واحد، وعلى مدار الساعة&lt;/span&gt;&lt;/h1&gt;
+    &lt;p class=&quot;sub&quot; data-t=&quot;t_sub&quot;&gt;موقعك، برمجياتك، ألعابك، وتسويقك — فريق متخصص يعمل على مشروعك من الفكرة حتى الإطلاق، ويدعمه بخمس لغات لا تنام.&lt;/p&gt;
     &lt;div class=&quot;hero-ctas&quot;&gt;
-      &lt;a class=&quot;cta&quot; href=&quot;https://3ntabi.github.io/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;ابدأ مشروعك&lt;/a&gt;
-      &lt;a class=&quot;cta ghost&quot; href=&quot;#story&quot;&gt;اكتشف كيف نعمل ↓&lt;/a&gt;
+      &lt;a class=&quot;cta&quot; data-t=&quot;t_cta1&quot; href=&quot;https://3ntabi.github.io/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;ابدأ مشروعك&lt;/a&gt;
+      &lt;a class=&quot;cta ghost&quot; data-t=&quot;t_cta2&quot; href=&quot;#story&quot;&gt;اكتشف كيف نعمل ↓&lt;/a&gt;
     &lt;/div&gt;
     &lt;div class=&quot;stats&quot; id=&quot;stats&quot;&gt;
-      &lt;div class=&quot;stat tilt&quot;&gt;&lt;div class=&quot;num&quot;&gt;&lt;span class=&quot;count&quot; data-target=&quot;103&quot;&gt;0&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;lbl&quot;&gt;وكيلاً متخصصاً&lt;/div&gt;&lt;/div&gt;
-      &lt;div class=&quot;stat tilt&quot;&gt;&lt;div class=&quot;num&quot;&gt;&lt;span class=&quot;count&quot; data-target=&quot;13&quot;&gt;0&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;lbl&quot;&gt;قسماً ووحدة عمل&lt;/div&gt;&lt;/div&gt;
-      &lt;div class=&quot;stat tilt&quot;&gt;&lt;div class=&quot;num&quot;&gt;&lt;span class=&quot;count&quot; data-target=&quot;5&quot;&gt;0&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;lbl&quot;&gt;لغات دعم كاملة&lt;/div&gt;&lt;/div&gt;
-      &lt;div class=&quot;stat tilt&quot;&gt;&lt;div class=&quot;num&quot;&gt;&lt;span class=&quot;count&quot; data-target=&quot;24&quot;&gt;0&lt;/span&gt;&lt;span class=&quot;sfx&quot;&gt;/7&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;lbl&quot;&gt;عمل ودعم متواصل&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;stat tilt&quot;&gt;&lt;div class=&quot;num&quot;&gt;&lt;span class=&quot;count&quot; data-target=&quot;103&quot;&gt;0&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;lbl&quot; data-t=&quot;t_stat1&quot;&gt;وكيلاً متخصصاً&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;stat tilt&quot;&gt;&lt;div class=&quot;num&quot;&gt;&lt;span class=&quot;count&quot; data-target=&quot;13&quot;&gt;0&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;lbl&quot; data-t=&quot;t_stat2&quot;&gt;قسماً ووحدة عمل&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;stat tilt&quot;&gt;&lt;div class=&quot;num&quot;&gt;&lt;span class=&quot;count&quot; data-target=&quot;5&quot;&gt;0&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;lbl&quot; data-t=&quot;t_stat3&quot;&gt;لغات دعم كاملة&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;stat tilt&quot;&gt;&lt;div class=&quot;num&quot;&gt;&lt;span class=&quot;count&quot; data-target=&quot;24&quot;&gt;0&lt;/span&gt;&lt;span class=&quot;sfx&quot;&gt;/7&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;lbl&quot; data-t=&quot;t_stat4&quot;&gt;عمل ودعم متواصل&lt;/div&gt;&lt;/div&gt;
     &lt;/div&gt;
-    &lt;div class=&quot;scroll-hint&quot;&gt;مرّر للأسفل — القصة تبدأ ⌄&lt;/div&gt;
+    &lt;div class=&quot;scroll-hint&quot; data-t=&quot;t_hint&quot;&gt;مرّر للأسفل — القصة تبدأ ⌄&lt;/div&gt;
   &lt;/div&gt;
 &lt;/header&gt;
 
@@ -1722,15 +1746,15 @@
   &lt;section class=&quot;screen reveal&quot;&gt;
     &lt;div class=&quot;grid&quot;&gt;
       &lt;div&gt;
-        &lt;span class=&quot;step-no&quot;&gt;الشاشة 1 من 3&lt;/span&gt;
-        &lt;h2&gt;من فكرة في رأسك… إلى مشروع يُبنى فعلاً&lt;/h2&gt;
-        &lt;p&gt;تصلنا فكرتك عبر نموذج واحد بسيط، فتتحول فوراً إلى خطة: دراسة، تصميم، وبناء — دون أن تتنقل بين جهات متفرقة أو تشرح نفسك عشر مرات.&lt;/p&gt;
+        &lt;span class=&quot;step-no&quot; data-t=&quot;t_scr1&quot;&gt;الشاشة 1 من 3&lt;/span&gt;
+        &lt;h2 data-t=&quot;t_s1h&quot;&gt;من فكرة في رأسك… إلى مشروع يُبنى فعلاً&lt;/h2&gt;
+        &lt;p data-t=&quot;t_s1p&quot;&gt;تصلنا فكرتك عبر نموذج واحد بسيط، فتتحول فوراً إلى خطة: دراسة، تصميم، وبناء — دون أن تتنقل بين جهات متفرقة أو تشرح نفسك عشر مرات.&lt;/p&gt;
       &lt;/div&gt;
       &lt;div class=&quot;visual&quot;&gt;
-        &lt;div class=&quot;row done&quot;&gt;&lt;span class=&quot;ic&quot;&gt;💡&lt;/span&gt; وصلت الفكرة&lt;span class=&quot;st&quot;&gt;تم ✓&lt;/span&gt;&lt;/div&gt;
-        &lt;div class=&quot;row done&quot;&gt;&lt;span class=&quot;ic&quot;&gt;📐&lt;/span&gt; خطة وتصميم&lt;span class=&quot;st&quot;&gt;تم ✓&lt;/span&gt;&lt;/div&gt;
-        &lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;ic&quot;&gt;🛠️&lt;/span&gt; البناء والاختبار&lt;span class=&quot;st wait&quot;&gt;جارٍ…&lt;/span&gt;&lt;/div&gt;
-        &lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;ic&quot;&gt;🚀&lt;/span&gt; الإطلاق&lt;span class=&quot;st wait&quot;&gt;قريباً&lt;/span&gt;&lt;/div&gt;
+        &lt;div class=&quot;row done&quot;&gt;&lt;span class=&quot;ic&quot;&gt;💡&lt;/span&gt;&lt;span data-t=&quot;t_row1&quot;&gt;وصلت الفكرة&lt;/span&gt;&lt;span class=&quot;st&quot; data-t=&quot;t_done&quot;&gt;تم ✓&lt;/span&gt;&lt;/div&gt;
+        &lt;div class=&quot;row done&quot;&gt;&lt;span class=&quot;ic&quot;&gt;📐&lt;/span&gt;&lt;span data-t=&quot;t_row2&quot;&gt;خطة وتصميم&lt;/span&gt;&lt;span class=&quot;st&quot; data-t=&quot;t_done&quot;&gt;تم ✓&lt;/span&gt;&lt;/div&gt;
+        &lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;ic&quot;&gt;🛠️&lt;/span&gt;&lt;span data-t=&quot;t_row3&quot;&gt;البناء والاختبار&lt;/span&gt;&lt;span class=&quot;st wait&quot; data-t=&quot;t_prog&quot;&gt;جارٍ…&lt;/span&gt;&lt;/div&gt;
+        &lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;ic&quot;&gt;🚀&lt;/span&gt;&lt;span data-t=&quot;t_row4&quot;&gt;الإطلاق&lt;/span&gt;&lt;span class=&quot;st wait&quot; data-t=&quot;t_soon&quot;&gt;قريباً&lt;/span&gt;&lt;/div&gt;
       &lt;/div&gt;
     &lt;/div&gt;
   &lt;/section&gt;
@@ -1738,14 +1762,14 @@
   &lt;section class=&quot;screen reveal&quot;&gt;
     &lt;div class=&quot;grid&quot;&gt;
       &lt;div&gt;
-        &lt;span class=&quot;step-no&quot;&gt;الشاشة 2 من 3&lt;/span&gt;
-        &lt;h2&gt;كل التخصصات تعمل معاً — لا جزر منعزلة&lt;/h2&gt;
-        &lt;p&gt;الموقع والبرنامج واللعبة والتسويق تُبنى بالتوازي وتنسجم من اليوم الأول، لأن الفريق واحد والهدف واحد: منتج متكامل يليق باسمك.&lt;/p&gt;
+        &lt;span class=&quot;step-no&quot; data-t=&quot;t_scr2&quot;&gt;الشاشة 2 من 3&lt;/span&gt;
+        &lt;h2 data-t=&quot;t_s2h&quot;&gt;كل التخصصات تعمل معاً — لا جزر منعزلة&lt;/h2&gt;
+        &lt;p data-t=&quot;t_s2p&quot;&gt;الموقع والبرنامج واللعبة والتسويق تُبنى بالتوازي وتنسجم من اليوم الأول، لأن الفريق واحد والهدف واحد: منتج متكامل يليق باسمك.&lt;/p&gt;
       &lt;/div&gt;
       &lt;div class=&quot;visual&quot;&gt;
         &lt;div class=&quot;langs&quot;&gt;
-          &lt;span&gt;🌐 تطوير ويب&lt;/span&gt;&lt;span&gt;💻 برمجيات&lt;/span&gt;&lt;span&gt;🎮 ألعاب&lt;/span&gt;
-          &lt;span&gt;📣 تسويق&lt;/span&gt;&lt;span&gt;🎨 تصميم&lt;/span&gt;&lt;span&gt;🧪 اختبار وجودة&lt;/span&gt;&lt;span&gt;🛡️ أمن سيبراني&lt;/span&gt;
+          &lt;span data-t=&quot;t_chip1&quot;&gt;🌐 تطوير ويب&lt;/span&gt;&lt;span data-t=&quot;t_chip2&quot;&gt;💻 برمجيات&lt;/span&gt;&lt;span data-t=&quot;t_chip3&quot;&gt;🎮 ألعاب&lt;/span&gt;
+          &lt;span data-t=&quot;t_chip4&quot;&gt;📣 تسويق&lt;/span&gt;&lt;span data-t=&quot;t_chip5&quot;&gt;🎨 تصميم&lt;/span&gt;&lt;span data-t=&quot;t_chip6&quot;&gt;🧪 اختبار وجودة&lt;/span&gt;&lt;span data-t=&quot;t_chip7&quot;&gt;🛡️ أمن سيبراني&lt;/span&gt;
         &lt;/div&gt;
       &lt;/div&gt;
     &lt;/div&gt;
@@ -1754,9 +1778,9 @@
   &lt;section class=&quot;screen reveal&quot;&gt;
     &lt;div class=&quot;grid&quot;&gt;
       &lt;div&gt;
-        &lt;span class=&quot;step-no&quot;&gt;الشاشة 3 من 3&lt;/span&gt;
-        &lt;h2&gt;دعم يتكلم لغتك… حرفياً&lt;/h2&gt;
-        &lt;p&gt;بعد الإطلاق لا تُترك وحدك: دعم متواصل 24/7 بخمس لغات، وبشخصية قريبة من ثقافتك في كل لغة — من أول سؤال حتى آخر تحديث.&lt;/p&gt;
+        &lt;span class=&quot;step-no&quot; data-t=&quot;t_scr3&quot;&gt;الشاشة 3 من 3&lt;/span&gt;
+        &lt;h2 data-t=&quot;t_s3h&quot;&gt;دعم يتكلم لغتك… حرفياً&lt;/h2&gt;
+        &lt;p data-t=&quot;t_s3p&quot;&gt;بعد الإطلاق لا تُترك وحدك: دعم متواصل 24/7 بخمس لغات، وبشخصية قريبة من ثقافتك في كل لغة — من أول سؤال حتى آخر تحديث.&lt;/p&gt;
       &lt;/div&gt;
       &lt;div class=&quot;visual&quot;&gt;
         &lt;div class=&quot;personas&quot;&gt;
@@ -1771,14 +1795,14 @@
   &lt;/section&gt;
 
   &lt;section class=&quot;finale reveal&quot;&gt;
-    &lt;h2&gt;جاهز نبدأ؟&lt;/h2&gt;
-    &lt;p&gt;باقات تبدأ من $15 شهرياً، ودفع آمن عبر Visa وPayPal وشام كاش.&lt;br&gt;أخبرنا بفكرتك اليوم، واترك الباقي علينا.&lt;/p&gt;
-    &lt;a class=&quot;cta&quot; href=&quot;https://3ntabi.github.io/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;ابدأ مشروعك الآن&lt;/a&gt;
+    &lt;h2 data-t=&quot;t_fin_h&quot;&gt;جاهز نبدأ؟&lt;/h2&gt;
+    &lt;p data-th=&quot;t_fin_p&quot;&gt;باقات تبدأ من $15 شهرياً، ودفع آمن عبر Visa وPayPal وشام كاش.&lt;br&gt;أخبرنا بفكرتك اليوم، واترك الباقي علينا.&lt;/p&gt;
+    &lt;a class=&quot;cta&quot; data-t=&quot;t_fin_cta&quot; href=&quot;https://3ntabi.github.io/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;ابدأ مشروعك الآن&lt;/a&gt;
   &lt;/section&gt;
 
 &lt;/main&gt;
 
-&lt;p class=&quot;foot&quot;&gt;© A.A — جميع الحقوق محفوظة&lt;/p&gt;
+&lt;p class=&quot;foot&quot; data-t=&quot;t_foot&quot;&gt;© A.A — جميع الحقوق محفوظة&lt;/p&gt;
 
 &lt;script&gt;
   /* عدّادات متحركة عند ظهور قسم الأرقام */
@@ -1814,31 +1838,61 @@
   }, { threshold: 0.22 });
   document.querySelectorAll(&quot;.reveal&quot;).forEach(function (el) { revealObs.observe(el); });
 
-  /* تفاعل المؤشر: إضاءة تتبع المؤشر + عمق للعناصر العائمة + إمالة بطاقات الأرقام */
+  /* تفاعل المؤشر: إضاءة تتبع المؤشر + عمق للعناصر العائمة + إمالة بطاقات الأرقام
+     الإصلاح: مستمع على مستوى المستند (لا على البطل فقط)، وإضاءة تُضبط مباشرة
+     بإحداثيات بكسل داخل البطل — بلا متغيرات CSS موروثة ولا انتقال على الخلفية
+     (الانتقال كان يعيد تشغيل نفسه مع كل حركة مؤشر فيبقى التوهج عالقاً). */
   var hero = document.getElementById(&quot;hero&quot;);
+  var spot = document.querySelector(&quot;.spotlight&quot;);
   var orbs = document.querySelectorAll(&quot;.orb&quot;);
   var tilts = document.querySelectorAll(&quot;.tilt&quot;);
-  hero.addEventListener(&quot;mousemove&quot;, function (ev) {
+  function spotDefault() {
+    spot.style.background = &quot;radial-gradient(480px circle at 50% 30%, rgba(124,58,237,.28), transparent 65%)&quot;;
+  }
+  document.addEventListener(&quot;mousemove&quot;, function (ev) {
     var r = hero.getBoundingClientRect();
     var x = ev.clientX - r.left, y = ev.clientY - r.top;
-    hero.style.setProperty(&quot;--mx&quot;, (x / r.width * 100) + &quot;%&quot;);
-    hero.style.setProperty(&quot;--my&quot;, (y / r.height * 100) + &quot;%&quot;);
-    var nx = (x / r.width - 0.5), ny = (y / r.height - 0.5);
+    if (x &lt; -40 || x &gt; r.width + 40 || y &lt; -40 || y &gt; r.height + 40) return;
+    var cx = Math.max(0, Math.min(x, r.width)), cy = Math.max(0, Math.min(y, r.height));
+    spot.style.background = &quot;radial-gradient(480px circle at &quot; + cx + &quot;px &quot; + cy + &quot;px, rgba(124,58,237,.28), transparent 65%)&quot;;
+    var nx = (cx / r.width - 0.5), ny = (cy / r.height - 0.5);
     orbs.forEach(function (o) {
       var d = parseFloat(o.getAttribute(&quot;data-depth&quot;)) || 0;
       o.style.transform = &quot;translate(&quot; + (nx * d) + &quot;px,&quot; + (ny * d) + &quot;px)&quot;;
     });
     tilts.forEach(function (card) {
       var cr = card.getBoundingClientRect();
-      var cx = (ev.clientX - cr.left) / cr.width - 0.5;
-      var cy = (ev.clientY - cr.top) / cr.height - 0.5;
-      card.style.transform = &quot;perspective(600px) rotateY(&quot; + (cx * 7) + &quot;deg) rotateX(&quot; + (-cy * 7) + &quot;deg) translateY(-3px)&quot;;
+      var tx = (ev.clientX - cr.left) / cr.width - 0.5;
+      var ty = (ev.clientY - cr.top) / cr.height - 0.5;
+      card.style.transform = &quot;perspective(600px) rotateY(&quot; + (tx * 7) + &quot;deg) rotateX(&quot; + (-ty * 7) + &quot;deg) translateY(-3px)&quot;;
     });
   });
   hero.addEventListener(&quot;mouseleave&quot;, function () {
     tilts.forEach(function (card) { card.style.transform = &quot;&quot;; });
     orbs.forEach(function (o) { o.style.transform = &quot;&quot;; });
+    spotDefault();
   });
+  /* --- تتبع لغة الصفحة الأم عبر postMessage (الحالة محفوظة: لا إعادة بناء) --- */
+  var AA_I18N = {&quot;ar&quot;: {&quot;t_chip1&quot;: &quot;🌐 تطوير ويب&quot;, &quot;t_chip2&quot;: &quot;💻 برمجيات&quot;, &quot;t_chip3&quot;: &quot;🎮 ألعاب&quot;, &quot;t_chip4&quot;: &quot;📣 تسويق&quot;, &quot;t_chip5&quot;: &quot;🎨 تصميم&quot;, &quot;t_chip6&quot;: &quot;🧪 اختبار وجودة&quot;, &quot;t_chip7&quot;: &quot;🛡️ أمن سيبراني&quot;, &quot;t_cta1&quot;: &quot;ابدأ مشروعك&quot;, &quot;t_cta2&quot;: &quot;اكتشف كيف نعمل ↓&quot;, &quot;t_done&quot;: &quot;تم ✓&quot;, &quot;t_fin_cta&quot;: &quot;ابدأ مشروعك الآن&quot;, &quot;t_fin_h&quot;: &quot;جاهز نبدأ؟&quot;, &quot;t_fin_p&quot;: &quot;باقات تبدأ من $15 شهرياً، ودفع آمن عبر Visa وPayPal وشام كاش.&lt;br&gt;أخبرنا بفكرتك اليوم، واترك الباقي علينا.&quot;, &quot;t_foot&quot;: &quot;© A.A — جميع الحقوق محفوظة&quot;, &quot;t_h1&quot;: &quot;شركتك التقنية كاملة…&lt;br&gt;&lt;span class=\&quot;grad\&quot;&gt;تحت سقف واحد، وعلى مدار الساعة&lt;/span&gt;&quot;, &quot;t_hint&quot;: &quot;مرّر للأسفل — القصة تبدأ ⌄&quot;, &quot;t_prog&quot;: &quot;جارٍ…&quot;, &quot;t_row1&quot;: &quot;وصلت الفكرة&quot;, &quot;t_row2&quot;: &quot;خطة وتصميم&quot;, &quot;t_row3&quot;: &quot;البناء والاختبار&quot;, &quot;t_row4&quot;: &quot;الإطلاق&quot;, &quot;t_s1h&quot;: &quot;من فكرة في رأسك… إلى مشروع يُبنى فعلاً&quot;, &quot;t_s1p&quot;: &quot;تصلنا فكرتك عبر نموذج واحد بسيط، فتتحول فوراً إلى خطة: دراسة، تصميم، وبناء — دون أن تتنقل بين جهات متفرقة أو تشرح نفسك عشر مرات.&quot;, &quot;t_s2h&quot;: &quot;كل التخصصات تعمل معاً — لا جزر منعزلة&quot;, &quot;t_s2p&quot;: &quot;الموقع والبرنامج واللعبة والتسويق تُبنى بالتوازي وتنسجم من اليوم الأول، لأن الفريق واحد والهدف واحد: منتج متكامل يليق باسمك.&quot;, &quot;t_s3h&quot;: &quot;دعم يتكلم لغتك… حرفياً&quot;, &quot;t_s3p&quot;: &quot;بعد الإطلاق لا تُترك وحدك: دعم متواصل 24/7 بخمس لغات، وبشخصية قريبة من ثقافتك في كل لغة — من أول سؤال حتى آخر تحديث.&quot;, &quot;t_scr1&quot;: &quot;الشاشة 1 من 3&quot;, &quot;t_scr2&quot;: &quot;الشاشة 2 من 3&quot;, &quot;t_scr3&quot;: &quot;الشاشة 3 من 3&quot;, &quot;t_soon&quot;: &quot;قريباً&quot;, &quot;t_stat1&quot;: &quot;وكيلاً متخصصاً&quot;, &quot;t_stat2&quot;: &quot;قسماً ووحدة عمل&quot;, &quot;t_stat3&quot;: &quot;لغات دعم كاملة&quot;, &quot;t_stat4&quot;: &quot;عمل ودعم متواصل&quot;, &quot;t_sub&quot;: &quot;موقعك، برمجياتك، ألعابك، وتسويقك — فريق متخصص يعمل على مشروعك من الفكرة حتى الإطلاق، ويدعمه بخمس لغات لا تنام.&quot;}, &quot;en&quot;: {&quot;t_chip1&quot;: &quot;🌐 Web development&quot;, &quot;t_chip2&quot;: &quot;💻 Software&quot;, &quot;t_chip3&quot;: &quot;🎮 Games&quot;, &quot;t_chip4&quot;: &quot;📣 Marketing&quot;, &quot;t_chip5&quot;: &quot;🎨 Design&quot;, &quot;t_chip6&quot;: &quot;🧪 Testing and quality&quot;, &quot;t_chip7&quot;: &quot;🛡️ Cyber security&quot;, &quot;t_cta1&quot;: &quot;Start your project&quot;, &quot;t_cta2&quot;: &quot;See how we work ↓&quot;, &quot;t_done&quot;: &quot;Done ✓&quot;, &quot;t_fin_cta&quot;: &quot;Start your project now&quot;, &quot;t_fin_h&quot;: &quot;Ready to start?&quot;, &quot;t_fin_p&quot;: &quot;Plans start at $15 a month, with secure payment via Visa, PayPal and Sham Cash.&lt;br&gt;Tell us your idea today, and leave the rest to us.&quot;, &quot;t_foot&quot;: &quot;© A.A — All rights reserved&quot;, &quot;t_h1&quot;: &quot;Your whole tech company…&lt;br&gt;&lt;span class=\&quot;grad\&quot;&gt;under one roof, around the clock&lt;/span&gt;&quot;, &quot;t_hint&quot;: &quot;Scroll down — the story begins ⌄&quot;, &quot;t_prog&quot;: &quot;In progress…&quot;, &quot;t_row1&quot;: &quot;Idea received&quot;, &quot;t_row2&quot;: &quot;Plan and design&quot;, &quot;t_row3&quot;: &quot;Build and test&quot;, &quot;t_row4&quot;: &quot;Launch&quot;, &quot;t_s1h&quot;: &quot;From an idea in your head… to a project actually being built&quot;, &quot;t_s1p&quot;: &quot;Your idea reaches us through one simple form, and immediately becomes a plan: study, design and build — without hopping between separate parties or explaining yourself ten times.&quot;, &quot;t_s2h&quot;: &quot;Every specialty works together — no isolated islands&quot;, &quot;t_s2p&quot;: &quot;The website, the software, the game and the marketing are built in parallel and fit together from day one, because the team is one and the goal is one: a complete product worthy of your name.&quot;, &quot;t_s3h&quot;: &quot;Support that speaks your language… literally&quot;, &quot;t_s3p&quot;: &quot;After launch you are not left alone: 24/7 support in five languages, with a persona close to your culture in each language — from the first question to the last update.&quot;, &quot;t_scr1&quot;: &quot;Screen 1 of 3&quot;, &quot;t_scr2&quot;: &quot;Screen 2 of 3&quot;, &quot;t_scr3&quot;: &quot;Screen 3 of 3&quot;, &quot;t_soon&quot;: &quot;Soon&quot;, &quot;t_stat1&quot;: &quot;specialist agents&quot;, &quot;t_stat2&quot;: &quot;departments and units&quot;, &quot;t_stat3&quot;: &quot;full support languages&quot;, &quot;t_stat4&quot;: &quot;non-stop work and support&quot;, &quot;t_sub&quot;: &quot;Your website, software, games and marketing — a specialist team works on your project from idea to launch, backed by five languages that never sleep.&quot;}, &quot;es&quot;: {&quot;t_chip1&quot;: &quot;🌐 Desarrollo web&quot;, &quot;t_chip2&quot;: &quot;💻 Software&quot;, &quot;t_chip3&quot;: &quot;🎮 Juegos&quot;, &quot;t_chip4&quot;: &quot;📣 Marketing&quot;, &quot;t_chip5&quot;: &quot;🎨 Diseño&quot;, &quot;t_chip6&quot;: &quot;🧪 Pruebas y calidad&quot;, &quot;t_chip7&quot;: &quot;🛡️ Ciberseguridad&quot;, &quot;t_cta1&quot;: &quot;Empieza tu proyecto&quot;, &quot;t_cta2&quot;: &quot;Descubre cómo trabajamos ↓&quot;, &quot;t_done&quot;: &quot;Hecho ✓&quot;, &quot;t_fin_cta&quot;: &quot;Empieza tu proyecto ahora&quot;, &quot;t_fin_h&quot;: &quot;¿Listo para empezar?&quot;, &quot;t_fin_p&quot;: &quot;Planes desde $15 al mes, con pago seguro por Visa, PayPal y Sham Cash.&lt;br&gt;Cuéntanos tu idea hoy y deja el resto en nuestras manos.&quot;, &quot;t_foot&quot;: &quot;© A.A — Todos los derechos reservados&quot;, &quot;t_h1&quot;: &quot;Toda tu empresa tecnológica…&lt;br&gt;&lt;span class=\&quot;grad\&quot;&gt;bajo un mismo techo, las 24 horas&lt;/span&gt;&quot;, &quot;t_hint&quot;: &quot;Desplázate hacia abajo: la historia comienza ⌄&quot;, &quot;t_prog&quot;: &quot;En curso…&quot;, &quot;t_row1&quot;: &quot;Idea recibida&quot;, &quot;t_row2&quot;: &quot;Plan y diseño&quot;, &quot;t_row3&quot;: &quot;Construcción y pruebas&quot;, &quot;t_row4&quot;: &quot;Lanzamiento&quot;, &quot;t_s1h&quot;: &quot;De una idea en tu cabeza… a un proyecto que se construye de verdad&quot;, &quot;t_s1p&quot;: &quot;Tu idea nos llega con un formulario sencillo y se convierte de inmediato en un plan: estudio, diseño y construcción, sin saltar entre proveedores ni explicarte diez veces.&quot;, &quot;t_s2h&quot;: &quot;Todas las especialidades trabajan juntas, sin islas aisladas&quot;, &quot;t_s2p&quot;: &quot;El sitio, el software, el juego y el marketing se construyen en paralelo y encajan desde el primer día, porque el equipo es uno y el objetivo es uno: un producto completo digno de tu nombre.&quot;, &quot;t_s3h&quot;: &quot;Soporte que habla tu idioma… literalmente&quot;, &quot;t_s3p&quot;: &quot;Después del lanzamiento no te quedas solo: soporte 24/7 en cinco idiomas, con una personalidad cercana a tu cultura en cada idioma, desde la primera pregunta hasta la última actualización.&quot;, &quot;t_scr1&quot;: &quot;Pantalla 1 de 3&quot;, &quot;t_scr2&quot;: &quot;Pantalla 2 de 3&quot;, &quot;t_scr3&quot;: &quot;Pantalla 3 de 3&quot;, &quot;t_soon&quot;: &quot;Pronto&quot;, &quot;t_stat1&quot;: &quot;agentes especializados&quot;, &quot;t_stat2&quot;: &quot;departamentos y unidades&quot;, &quot;t_stat3&quot;: &quot;idiomas de soporte completos&quot;, &quot;t_stat4&quot;: &quot;trabajo y soporte continuos&quot;, &quot;t_sub&quot;: &quot;Tu sitio web, tu software, tus juegos y tu marketing: un equipo especializado trabaja en tu proyecto desde la idea hasta el lanzamiento, respaldado por cinco idiomas que nunca duermen.&quot;}, &quot;fr&quot;: {&quot;t_chip1&quot;: &quot;🌐 Développement web&quot;, &quot;t_chip2&quot;: &quot;💻 Logiciels&quot;, &quot;t_chip3&quot;: &quot;🎮 Jeux&quot;, &quot;t_chip4&quot;: &quot;📣 Marketing&quot;, &quot;t_chip5&quot;: &quot;🎨 Design&quot;, &quot;t_chip6&quot;: &quot;🧪 Tests et qualité&quot;, &quot;t_chip7&quot;: &quot;🛡️ Cybersécurité&quot;, &quot;t_cta1&quot;: &quot;Démarrer votre projet&quot;, &quot;t_cta2&quot;: &quot;Découvrez comment nous travaillons ↓&quot;, &quot;t_done&quot;: &quot;Fait ✓&quot;, &quot;t_fin_cta&quot;: &quot;Démarrez votre projet maintenant&quot;, &quot;t_fin_h&quot;: &quot;Prêt à commencer ?&quot;, &quot;t_fin_p&quot;: &quot;Des formules dès 15 $ par mois, avec un paiement sécurisé par Visa, PayPal et Sham Cash.&lt;br&gt;Parlez-nous de votre idée aujourd’hui, et laissez-nous le reste.&quot;, &quot;t_foot&quot;: &quot;© A.A — Tous droits réservés&quot;, &quot;t_h1&quot;: &quot;Toute votre entreprise tech…&lt;br&gt;&lt;span class=\&quot;grad\&quot;&gt;sous un même toit, 24 h/24&lt;/span&gt;&quot;, &quot;t_hint&quot;: &quot;Faites défiler — l’histoire commence ⌄&quot;, &quot;t_prog&quot;: &quot;En cours…&quot;, &quot;t_row1&quot;: &quot;Idée reçue&quot;, &quot;t_row2&quot;: &quot;Plan et design&quot;, &quot;t_row3&quot;: &quot;Construction et tests&quot;, &quot;t_row4&quot;: &quot;Lancement&quot;, &quot;t_s1h&quot;: &quot;D’une idée dans votre tête… à un projet vraiment construit&quot;, &quot;t_s1p&quot;: &quot;Votre idée nous parvient via un formulaire simple, et devient aussitôt un plan : étude, design et construction — sans passer d’un interlocuteur à l’autre ni vous répéter dix fois.&quot;, &quot;t_s2h&quot;: &quot;Toutes les spécialités travaillent ensemble — pas d’îlots isolés&quot;, &quot;t_s2p&quot;: &quot;Le site, le logiciel, le jeu et le marketing sont construits en parallèle et s’accordent dès le premier jour, car l’équipe est une et l’objectif est un : un produit complet digne de votre nom.&quot;, &quot;t_s3h&quot;: &quot;Un support qui parle votre langue… littéralement&quot;, &quot;t_s3p&quot;: &quot;Après le lancement, vous n’êtes pas seul : un support 24/7 en cinq langues, avec une personnalité proche de votre culture dans chaque langue — de la première question à la dernière mise à jour.&quot;, &quot;t_scr1&quot;: &quot;Écran 1 sur 3&quot;, &quot;t_scr2&quot;: &quot;Écran 2 sur 3&quot;, &quot;t_scr3&quot;: &quot;Écran 3 sur 3&quot;, &quot;t_soon&quot;: &quot;Bientôt&quot;, &quot;t_stat1&quot;: &quot;agents spécialisés&quot;, &quot;t_stat2&quot;: &quot;départements et unités&quot;, &quot;t_stat3&quot;: &quot;langues de support complètes&quot;, &quot;t_stat4&quot;: &quot;travail et support continus&quot;, &quot;t_sub&quot;: &quot;Votre site, vos logiciels, vos jeux et votre marketing — une équipe spécialisée travaille sur votre projet, de l’idée au lancement, soutenue par cinq langues qui ne dorment jamais.&quot;}, &quot;zh&quot;: {&quot;t_chip1&quot;: &quot;🌐 网站开发&quot;, &quot;t_chip2&quot;: &quot;💻 软件&quot;, &quot;t_chip3&quot;: &quot;🎮 游戏&quot;, &quot;t_chip4&quot;: &quot;📣 营销&quot;, &quot;t_chip5&quot;: &quot;🎨 设计&quot;, &quot;t_chip6&quot;: &quot;🧪 测试与质量&quot;, &quot;t_chip7&quot;: &quot;🛡️ 网络安全&quot;, &quot;t_cta1&quot;: &quot;开始您的项目&quot;, &quot;t_cta2&quot;: &quot;了解我们的工作方式 ↓&quot;, &quot;t_done&quot;: &quot;已完成 ✓&quot;, &quot;t_fin_cta&quot;: &quot;立即开始您的项目&quot;, &quot;t_fin_h&quot;: &quot;准备好开始了吗？&quot;, &quot;t_fin_p&quot;: &quot;套餐每月 $15 起，通过 Visa、PayPal 与 Sham Cash 安全支付。&lt;br&gt;今天就告诉我们您的想法，剩下的交给我们。&quot;, &quot;t_foot&quot;: &quot;© A.A — 版权所有&quot;, &quot;t_h1&quot;: &quot;您的完整技术公司……&lt;br&gt;&lt;span class=\&quot;grad\&quot;&gt;集于一身，全天候在线&lt;/span&gt;&quot;, &quot;t_hint&quot;: &quot;向下滚动——故事开始了 ⌄&quot;, &quot;t_prog&quot;: &quot;进行中…&quot;, &quot;t_row1&quot;: &quot;想法已收到&quot;, &quot;t_row2&quot;: &quot;方案与设计&quot;, &quot;t_row3&quot;: &quot;开发与测试&quot;, &quot;t_row4&quot;: &quot;上线&quot;, &quot;t_s1h&quot;: &quot;从脑海中的一个想法……到真正落地的项目&quot;, &quot;t_s1p&quot;: &quot;您的想法通过一张简单的表单到达我们这里，立刻变成计划：调研、设计、开发——无需在多个机构之间奔波，也不用把自己重复介绍十遍。&quot;, &quot;t_s2h&quot;: &quot;所有专业协同工作——没有孤岛&quot;, &quot;t_s2p&quot;: &quot;网站、软件、游戏与营销并行建设，从第一天起就融为一体，因为团队是一个，目标也是一个：打造配得上您名字的完整产品。&quot;, &quot;t_s3h&quot;: &quot;会说您语言的客服……字面意义上的&quot;, &quot;t_s3p&quot;: &quot;上线之后您不会独自面对一切：五种语言 7×24 支持，每种语言都有贴近您文化的客服形象——从第一个问题到最后一次更新。&quot;, &quot;t_scr1&quot;: &quot;第 1 屏，共 3 屏&quot;, &quot;t_scr2&quot;: &quot;第 2 屏，共 3 屏&quot;, &quot;t_scr3&quot;: &quot;第 3 屏，共 3 屏&quot;, &quot;t_soon&quot;: &quot;即将开始&quot;, &quot;t_stat1&quot;: &quot;名专业成员&quot;, &quot;t_stat2&quot;: &quot;个部门与业务单元&quot;, &quot;t_stat3&quot;: &quot;种完整支持语言&quot;, &quot;t_stat4&quot;: &quot;全天候工作与支持&quot;, &quot;t_sub&quot;: &quot;您的网站、软件、游戏与营销——专业团队从创意到上线全程负责，并以五种语言全天候支持。&quot;}};
+  var aaLang = &quot;ar&quot;;
+  function aaT(k) { var d = AA_I18N[aaLang] || AA_I18N.ar; return d[k] != null ? d[k] : (AA_I18N.ar[k] || k); }
+  function aaApplyStatic() {
+    document.querySelectorAll(&quot;[data-t]&quot;).forEach(function (el) { var v = aaT(el.getAttribute(&quot;data-t&quot;)); if (v != null) el.textContent = v; });
+    document.querySelectorAll(&quot;[data-th]&quot;).forEach(function (el) { var v = aaT(el.getAttribute(&quot;data-th&quot;)); if (v != null) el.innerHTML = v; });
+  }
+  function aaSetLang(l) {
+    if (!AA_I18N[l]) l = &quot;ar&quot;;
+    aaLang = l;
+    document.documentElement.lang = l;
+    document.documentElement.dir = l === &quot;ar&quot; ? &quot;rtl&quot; : &quot;ltr&quot;;
+    aaApplyStatic();
+  }
+
+  window.addEventListener(&quot;message&quot;, function (ev) {
+    if (ev.data &amp;&amp; ev.data.type === &quot;aa-lang&quot;) aaSetLang(ev.data.lang);
+  });
+  try { parent.postMessage({ type: &quot;aa-lang-request&quot; }, &quot;*&quot;); } catch (e) {}
+
 &lt;/script&gt;
 &lt;/body&gt;
 &lt;/html&gt;
@@ -1862,6 +1916,9 @@
         }
         document.querySelectorAll(".aa-exp-frame").forEach(function (fr) {
           fr.addEventListener("load", aaExpFit);
+          fr.addEventListener("load", function () {
+            try { fr.contentWindow.postMessage({ type: "aa-lang", lang: (window.lang || "ar") }, "*"); } catch (e) {}
+          });
         });
         window.addEventListener("load", aaExpFit);
         window.addEventListener("resize", aaExpFit);
@@ -3296,11 +3353,21 @@ I18N.zh.exp4_d = "动态数字、跟随光标的光效，以及讲述我们工�
             if (v != null) el.setAttribute("data-plan", v);
           });
           applyBilling();
+          /* التجارب داخل iframes تتبع لغة الصفحة (postMessage — بلا إعادة بناء، الحالة محفوظة) */
+          document.querySelectorAll(".aa-exp-frame").forEach(function (fr) {
+            try { fr.contentWindow.postMessage({ type: "aa-lang", lang: lang }, "*"); } catch (e) {}
+          });
         }
         langSelect.addEventListener("change", function () {
           lang = langSelect.value;
           applyLang();
           refreshChat();
+        });
+        /* رد على طلب اللغة من تجربة تحمّلت للتو (iframe كسول) */
+        window.addEventListener("message", function (ev) {
+          if (ev.data && ev.data.type === "aa-lang-request" && ev.source) {
+            try { ev.source.postMessage({ type: "aa-lang", lang: lang }, "*"); } catch (e) {}
+          }
         });
 
         /* ---------- billing toggle ---------- */
