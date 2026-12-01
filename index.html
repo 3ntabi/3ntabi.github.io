@@ -1662,11 +1662,13 @@
 
   /* ===== البطل ===== */
   .hero { position: relative; padding: 64px 0 72px; text-align: center; overflow: hidden; }
-  .spotlight { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(480px circle at 50% 30%, rgba(124,58,237,.28), transparent 65%); }
-  .orb { position: absolute; border-radius: 50%; filter: blur(2px); pointer-events: none; opacity: .55; }
-  .orb.o1 { width: 300px; height: 300px; background: radial-gradient(circle, rgba(124,58,237,.5), transparent 70%); top: -90px; inset-inline-start: -70px; }
-  .orb.o2 { width: 220px; height: 220px; background: radial-gradient(circle, rgba(63,185,80,.35), transparent 70%); bottom: -60px; inset-inline-end: -40px; }
-  .orb.o3 { width: 130px; height: 130px; background: radial-gradient(circle, rgba(160,107,245,.55), transparent 70%); top: 38%; inset-inline-end: 16%; }
+  /* توهج واحد واضح يتبع المؤشر: عنصر دائري يتحرك فعلاً (left/top + translate -50%) — لا خلفية متدرجة خافتة */
+  .spotlight { position: absolute; left: 50%; top: 30%; width: 640px; height: 640px; transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none; z-index: 1; background: radial-gradient(circle, rgba(124,58,237,.55) 0%, rgba(124,58,237,.28) 38%, rgba(124,58,237,.10) 58%, transparent 70%); }
+  /* زخارف خلفية ثابتة تماماً — لا تتحرك مع المؤشر ولا علاقة لها بالإضاءة */
+  .deco { position: absolute; border-radius: 50%; filter: blur(2px); pointer-events: none; opacity: .30; z-index: 0; }
+  .deco.d1 { width: 300px; height: 300px; background: radial-gradient(circle, rgba(124,58,237,.5), transparent 70%); top: -90px; inset-inline-start: -70px; }
+  .deco.d2 { width: 220px; height: 220px; background: radial-gradient(circle, rgba(63,185,80,.35), transparent 70%); bottom: -60px; inset-inline-end: -40px; }
+  .deco.d3 { width: 130px; height: 130px; background: radial-gradient(circle, rgba(160,107,245,.55), transparent 70%); top: 38%; inset-inline-end: 16%; }
   .badge { display: inline-block; background: #7c3aed; color: #fff; font-size: 12px; padding: 4px 12px; border-radius: 999px; margin-bottom: 20px; position: relative; z-index: 2; }
   .hero h1 { font-size: clamp(34px, 6vw, 58px); font-weight: 800; line-height: 1.35; margin-bottom: 16px; position: relative; z-index: 2; }
   .hero h1 .grad { background: linear-gradient(90deg, #a06bf5, #7c3aed, #3fb950); -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -1719,9 +1721,9 @@
 &lt;!-- ===== البطل ===== --&gt;
 &lt;header class=&quot;hero&quot; id=&quot;hero&quot;&gt;
   &lt;div class=&quot;spotlight&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;orb o1&quot; data-depth=&quot;18&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;orb o2&quot; data-depth=&quot;-26&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;orb o3&quot; data-depth=&quot;34&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;deco d1&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;deco d2&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;deco d3&quot;&gt;&lt;/div&gt;
   &lt;div class=&quot;wrap&quot;&gt;
     
     &lt;h1 data-th=&quot;t_h1&quot;&gt;شركتك التقنية كاملة…&lt;br&gt;&lt;span class=&quot;grad&quot;&gt;تحت سقف واحد، وعلى مدار الساعة&lt;/span&gt;&lt;/h1&gt;
@@ -1838,28 +1840,28 @@
   }, { threshold: 0.22 });
   document.querySelectorAll(&quot;.reveal&quot;).forEach(function (el) { revealObs.observe(el); });
 
-  /* تفاعل المؤشر: إضاءة تتبع المؤشر + عمق للعناصر العائمة + إمالة بطاقات الأرقام
-     الإصلاح: مستمع على مستوى المستند (لا على البطل فقط)، وإضاءة تُضبط مباشرة
-     بإحداثيات بكسل داخل البطل — بلا متغيرات CSS موروثة ولا انتقال على الخلفية
-     (الانتقال كان يعيد تشغيل نفسه مع كل حركة مؤشر فيبقى التوهج عالقاً). */
+  /* تفاعل المؤشر (إصلاح جذري — الجولة الثانية): توهج واحد واضح هو عنصر دائري
+     يتحرك فعلاً مع المؤشر. مستمع mousemove على عنصر البطل مباشرة، وإحداثيات
+     من bounding rect للبطل نفسه، والعنصر يتمركز على المؤشر عبر left/top
+     + translate(-50%,-50%). الزخارف (.deco) ثابتة تماماً ولا تتحرك مع المؤشر.
+     ملاحظة تشخيصية: منطق الإصلاح الأول كان سليماً (محاكاة Node أثبتت أن
+     background يتحدث بإحداثيات المؤشر)، لكن التوهج كان غسلة خافتة بشفافية
+     28% فلا يُرى وهو يتحرك، والعين كانت تتبع الكرات الزخرفية الساطعة الثابتة
+     (الخضراء منها تنقلب يمين/يسار مع اتجاه الصفحة — وهو ما رصده الاختبار الحي
+     بعد تبديل اللغة). لذلك صار التوهج عنصراً متحركاً بشفافية قوية 55%. */
   var hero = document.getElementById(&quot;hero&quot;);
   var spot = document.querySelector(&quot;.spotlight&quot;);
-  var orbs = document.querySelectorAll(&quot;.orb&quot;);
   var tilts = document.querySelectorAll(&quot;.tilt&quot;);
   function spotDefault() {
-    spot.style.background = &quot;radial-gradient(480px circle at 50% 30%, rgba(124,58,237,.28), transparent 65%)&quot;;
+    spot.style.left = &quot;50%&quot;;
+    spot.style.top = &quot;30%&quot;;
   }
-  document.addEventListener(&quot;mousemove&quot;, function (ev) {
+  hero.addEventListener(&quot;mousemove&quot;, function (ev) {
     var r = hero.getBoundingClientRect();
     var x = ev.clientX - r.left, y = ev.clientY - r.top;
-    if (x &lt; -40 || x &gt; r.width + 40 || y &lt; -40 || y &gt; r.height + 40) return;
     var cx = Math.max(0, Math.min(x, r.width)), cy = Math.max(0, Math.min(y, r.height));
-    spot.style.background = &quot;radial-gradient(480px circle at &quot; + cx + &quot;px &quot; + cy + &quot;px, rgba(124,58,237,.28), transparent 65%)&quot;;
-    var nx = (cx / r.width - 0.5), ny = (cy / r.height - 0.5);
-    orbs.forEach(function (o) {
-      var d = parseFloat(o.getAttribute(&quot;data-depth&quot;)) || 0;
-      o.style.transform = &quot;translate(&quot; + (nx * d) + &quot;px,&quot; + (ny * d) + &quot;px)&quot;;
-    });
+    spot.style.left = cx + &quot;px&quot;;
+    spot.style.top = cy + &quot;px&quot;;
     tilts.forEach(function (card) {
       var cr = card.getBoundingClientRect();
       var tx = (ev.clientX - cr.left) / cr.width - 0.5;
@@ -1869,7 +1871,6 @@
   });
   hero.addEventListener(&quot;mouseleave&quot;, function () {
     tilts.forEach(function (card) { card.style.transform = &quot;&quot;; });
-    orbs.forEach(function (o) { o.style.transform = &quot;&quot;; });
     spotDefault();
   });
   /* --- تتبع لغة الصفحة الأم عبر postMessage (الحالة محفوظة: لا إعادة بناء) --- */
