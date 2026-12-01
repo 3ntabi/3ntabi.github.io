@@ -281,6 +281,11 @@
       .summary-box{display:none;background:var(--teal-soft);border:1px solid var(--teal);border-radius:12px;padding:16px 18px;margin-top:16px}
       .summary-box.show{display:block}
       .summary-box h3{font-size:1rem;margin-bottom:6px;color:var(--teal-deep)}
+      .summary-box.is-error{background:color-mix(in srgb, var(--danger) 7%, var(--surface));border-color:var(--danger)}
+      .summary-box.is-error h3{color:var(--danger)}
+      .summary-req{font-weight:800;font-size:1.08rem;color:var(--teal-deep);margin-bottom:2px;font-variant-numeric:tabular-nums}
+      .summary-status{color:var(--ink-2);font-size:.93rem;margin-bottom:10px}
+      .btn[disabled]{opacity:.6;cursor:wait}
       .summary-box pre{white-space:pre-wrap;font-family:inherit;margin:0 0 12px;font-size:.93rem;color:var(--ink)}
       .form-note{color:var(--muted);font-size:.85rem;margin-top:12px;text-align:center}
 
@@ -1316,10 +1321,12 @@
             <label for="inMsg" data-i18n="lbl_msg">حدثنا عن مشروعك</label>
             <textarea id="inMsg" name="msg" data-i18n-ph="ph_msg" placeholder="ما الذي تريد بناءه أو تطويره؟ أي تفاصيل تساعدنا على تجهيز عرض دقيق لك…"></textarea>
           </div>
-          <button class="btn btn-teal" type="submit" style="width:100%" data-i18n="submit_btn">أرسل الطلب واحصل على عرضك المجاني</button>
-          <p class="form-note" data-i18n="form_note">بالضغط على «أرسل الطلب» يُجهَّز ملخص طلبك هنا في الصفحة لنسخه وإرساله إلينا بأي وسيلة تناسبك — وسنتواصل معك بالطريقتين معاً: محادثة هنا مع سلمى، واتصال أو رسالة على رقم هاتفك وبريدك.</p>
+          <button class="btn btn-teal" type="submit" id="submitBtn" style="width:100%" data-i18n="submit_btn">أرسل الطلب واحصل على عرضك المجاني</button>
+          <p class="form-note" data-i18n="form_note">بالضغط على «أرسل الطلب» يُرسَل طلبك مباشرة إلى فريق A.A، ويصلك هنا تأكيد الاستلام برقم طلبك — وسنتواصل معك أيضاً على رقم هاتفك وبريدك. وإن تعذّر الإرسال لأي سبب، يبقى ملخص طلبك جاهزاً للنسخ والإرسال بأي وسيلة أخرى.</p>
           <div class="summary-box" id="summaryBox" role="status">
-            <h3 data-i18n="sum_h">تم تجهيز طلبك بنجاح</h3>
+            <h3 id="summaryTitle" data-i18n="sum_h">تم تجهيز طلبك بنجاح</h3>
+            <p class="summary-req" id="summaryReq" hidden></p>
+            <p class="summary-status" id="summaryStatus"></p>
             <pre id="summaryText"></pre>
             <button class="btn btn-gold" type="button" id="copyBtn" data-i18n="copy_btn">نسخ ملخص الطلب</button>
             <span id="copyDone" style="margin-inline-start:10px;font-weight:600;color:var(--teal-deep)"></span>
@@ -1473,11 +1480,16 @@
           lbl_pay: "طريقة الدفع المفضلة", opt_sham: "شام كاش", opt_undecided: "لم أقرر بعد",
           lbl_msg: "حدثنا عن مشروعك", ph_msg: "ما الذي تريد بناءه أو تطويره؟ أي تفاصيل تساعدنا على تجهيز عرض دقيق لك…",
           submit_btn: "أرسل الطلب واحصل على عرضك المجاني",
-          form_note: "بالضغط على «أرسل الطلب» يُجهَّز ملخص طلبك هنا في الصفحة لنسخه وإرساله إلينا بأي وسيلة تناسبك — وسنتواصل معك بالطريقتين معاً: محادثة هنا مع سلمى، واتصال أو رسالة على رقم هاتفك وبريدك.",
+          form_note: "بالضغط على «أرسل الطلب» يُرسَل طلبك مباشرة إلى فريق A.A، ويصلك هنا تأكيد الاستلام برقم طلبك — وسنتواصل معك أيضاً على رقم هاتفك وبريدك. وإن تعذّر الإرسال لأي سبب، يبقى ملخص طلبك جاهزاً للنسخ والإرسال بأي وسيلة أخرى.",
           sum_h: "تم تجهيز طلبك بنجاح", copy_btn: "نسخ ملخص الطلب",
           sum_title: "طلب جديد — موقع A.A", sum_name: "الاسم", sum_phone: "رقم الهاتف", sum_email: "البريد الإلكتروني", sum_plan: "الباقة / الخدمة", sum_cycle: "دورة الدفع", sum_pay: "طريقة الدفع المفضلة", sum_msg: "تفاصيل المشروع",
           cyc_m: "شهري", cyc_y: "سنوي (خصم ٢٠٪ إضافي)",
           copied: "تم النسخ ✓ أرسله إلينا وسنرد خلال ٢٤ ساعة", copy_manual: "انسخ النص أعلاه يدوياً من فضلك",
+          sending: "جارٍ إرسال طلبك…", sent_h: "تم استلام طلبك بنجاح ✓", req_label: "رقم الطلب",
+          sent_msg: "شكراً لك! وصل طلبك إلى فريق A.A الآن، وسنرد عليك خلال ٢٤ ساعة كحد أقصى بعرض واضح ومكتوب. احتفظ برقم طلبك للمتابعة.",
+          fail_h: "تعذّر إكمال إرسال طلبك",
+          fail_msg: "لم يصل طلبك إلى نظامنا هذه المرة، فالإرسال لم يكتمل — لكن لا تقلق: ملخص طلبك جاهز بالأسفل، انسخه وأرسله إلينا بأي وسيلة تناسبك (مثل محادثة خدمة العملاء هنا في الموقع)، وسنتابع معك فوراً.",
+          copied_ok: "تم النسخ ✓",
           foot_p: "شركة تقنية متكاملة: مواقع وبرمجيات وألعاب وتسويق رقمي — بباقات واضحة وأسعار معلنة، لعملاء في سوريا وحول العالم.",
           foot_compare: "مقارنة الباقات", foot_order: "اطلب الآن",
           rights: "© A.A — جميع الحقوق محفوظة", foot_pay: "الدفع: Visa · PayPal · شام كاش",
@@ -1572,11 +1584,16 @@
           lbl_pay: "Preferred payment method", opt_sham: "Sham Cash", opt_undecided: "Not decided yet",
           lbl_msg: "Tell us about your project", ph_msg: "What do you want to build or develop? Any details that help us prepare an accurate quote…",
           submit_btn: "Send the request and get your free quote",
-          form_note: "When you press “Send the request”, a summary of your request is prepared here on the page for you to copy and send to us by any means you like — and we will reach out both ways: a chat here with Kate, and a call or message to your phone number and email.",
+          form_note: "When you press “Send the request”, your request is sent directly to the A.A team and you will see a receipt confirmation here with your request number — we will also reach out to your phone number and email. If the submission fails for any reason, your request summary stays ready below to copy and send another way.",
           sum_h: "Your request is ready", copy_btn: "Copy request summary",
           sum_title: "New request — A.A website", sum_name: "Name", sum_phone: "Phone", sum_email: "Email", sum_plan: "Plan / service", sum_cycle: "Billing cycle", sum_pay: "Preferred payment method", sum_msg: "Project details",
           cyc_m: "Monthly", cyc_y: "Yearly (extra 20% off)",
           copied: "Copied ✓ Send it to us and we will reply within 24 hours", copy_manual: "Please copy the text above manually",
+          sending: "Sending your request…", sent_h: "Your request has been received ✓", req_label: "Request number",
+          sent_msg: "Thank you! Your request has just reached the A.A team, and we will reply within 24 hours at most with a clear written quote. Keep your request number for follow-up.",
+          fail_h: "Your request couldn't be sent",
+          fail_msg: "Your request didn't reach our system this time — the submission didn't complete. Don't worry: your request summary is ready below; copy it and send it to us by any means you like (such as the customer-service chat right here on the site) and we will follow up right away.",
+          copied_ok: "Copied ✓",
           foot_p: "A full-service tech company: websites, software, games, and digital marketing — with clear plans and published prices, for clients in Syria and around the world.",
           foot_compare: "Compare plans", foot_order: "Order now",
           rights: "© A.A — All rights reserved", foot_pay: "Payment: Visa · PayPal · Sham Cash",
@@ -1671,11 +1688,16 @@
           lbl_pay: "Moyen de paiement préféré", opt_sham: "Sham Cash", opt_undecided: "Pas encore décidé",
           lbl_msg: "Parlez-nous de votre projet", ph_msg: "Que voulez-vous créer ou développer ? Tous les détails qui nous aideront à préparer un devis précis…",
           submit_btn: "Envoyer la demande et recevoir mon devis gratuit",
-          form_note: "En appuyant sur « Envoyer la demande », un résumé de votre demande est préparé ici même, sur la page, pour que vous le copiiez et nous l'envoyiez par le moyen de votre choix — et nous vous contacterons des deux façons : dans la conversation ici avec Andela, et par appel ou message sur votre numéro de téléphone et votre e-mail.",
+          form_note: "En appuyant sur « Envoyer la demande », votre demande est envoyée directement à l'équipe A.A et vous recevrez ici même une confirmation de réception avec votre numéro de demande — nous vous contacterons aussi sur votre numéro de téléphone et votre e-mail. Si l'envoi échoue pour une raison quelconque, le résumé de votre demande reste prêt ci-dessous, à copier et à envoyer autrement.",
           sum_h: "Votre demande est prête", copy_btn: "Copier le résumé de la demande",
           sum_title: "Nouvelle demande — site A.A", sum_name: "Nom", sum_phone: "Téléphone", sum_email: "E-mail", sum_plan: "Formule / service", sum_cycle: "Cycle de facturation", sum_pay: "Moyen de paiement préféré", sum_msg: "Détails du projet",
           cyc_m: "Mensuel", cyc_y: "Annuel (20 % de remise supplémentaire)",
           copied: "Copié ✓ Envoyez-le-nous et nous répondrons sous 24 heures", copy_manual: "Veuillez copier le texte ci-dessus manuellement",
+          sending: "Envoi de votre demande…", sent_h: "Votre demande a bien été reçue ✓", req_label: "Numéro de demande",
+          sent_msg: "Merci ! Votre demande vient d'arriver à l'équipe A.A, et nous vous répondrons sous 24 heures au maximum avec un devis écrit et clair. Conservez votre numéro de demande pour le suivi.",
+          fail_h: "L'envoi de votre demande n'a pas abouti",
+          fail_msg: "Votre demande n'est pas parvenue à notre système cette fois — l'envoi n'a pas été terminé. Ne vous inquiétez pas : le résumé de votre demande est prêt ci-dessous ; copiez-le et envoyez-le-nous par le moyen de votre choix (par exemple la conversation du service client, ici même sur le site) et nous assurerons le suivi immédiatement.",
+          copied_ok: "Copié ✓",
           foot_p: "Une entreprise technologique complète : sites web, logiciels, jeux et marketing digital — avec des formules claires et des prix affichés, pour des clients en Syrie et dans le monde entier.",
           foot_compare: "Comparer les formules", foot_order: "Commander",
           rights: "© A.A — Tous droits réservés", foot_pay: "Paiement : Visa · PayPal · Sham Cash",
@@ -1770,11 +1792,16 @@
           lbl_pay: "Método de pago preferido", opt_sham: "Sham Cash", opt_undecided: "Aún no lo he decidido",
           lbl_msg: "Cuéntanos tu proyecto", ph_msg: "¿Qué quieres crear o desarrollar? Cualquier detalle que nos ayude a preparar un presupuesto preciso…",
           submit_btn: "Enviar la solicitud y recibir mi presupuesto gratuito",
-          form_note: "Al pulsar «Enviar la solicitud», se prepara aquí en la página un resumen de tu solicitud para que lo copies y nos lo envíes por el medio que prefieras — y te contactaremos de las dos formas: en el chat aquí con Lucía, y con una llamada o mensaje a tu número de teléfono y tu correo.",
+          form_note: "Al pulsar «Enviar la solicitud», tu solicitud se envía directamente al equipo de A.A y verás aquí la confirmación de recepción con tu número de solicitud; también te contactaremos en tu número de teléfono y tu correo. Si el envío falla por cualquier motivo, el resumen de tu solicitud queda listo abajo para copiarlo y enviarlo por otro medio.",
           sum_h: "Tu solicitud está lista", copy_btn: "Copiar el resumen de la solicitud",
           sum_title: "Nueva solicitud — sitio web de A.A", sum_name: "Nombre", sum_phone: "Teléfono", sum_email: "Correo", sum_plan: "Plan / servicio", sum_cycle: "Ciclo de facturación", sum_pay: "Método de pago preferido", sum_msg: "Detalles del proyecto",
           cyc_m: "Mensual", cyc_y: "Anual (20 % de descuento extra)",
           copied: "Copiado ✓ Envíalo y te responderemos en 24 horas", copy_manual: "Por favor, copia el texto de arriba manualmente",
+          sending: "Enviando tu solicitud…", sent_h: "Tu solicitud ha sido recibida ✓", req_label: "Número de solicitud",
+          sent_msg: "¡Gracias! Tu solicitud acaba de llegar al equipo de A.A y te responderemos en un máximo de 24 horas con un presupuesto claro y por escrito. Guarda tu número de solicitud para el seguimiento.",
+          fail_h: "No se pudo completar el envío de tu solicitud",
+          fail_msg: "Tu solicitud no llegó a nuestro sistema esta vez: el envío no se completó. No te preocupes: el resumen de tu solicitud está listo abajo; cópialo y envíanoslo por el medio que prefieras (por ejemplo, el chat de atención al cliente aquí mismo en el sitio) y haremos el seguimiento de inmediato.",
+          copied_ok: "Copiado ✓",
           foot_p: "Una empresa tecnológica integral: sitios web, software, videojuegos y marketing digital, con planes claros y precios publicados, para clientes en Siria y en todo el mundo.",
           foot_compare: "Comparar planes", foot_order: "Pedir ahora",
           rights: "© A.A — Todos los derechos reservados", foot_pay: "Pago: Visa · PayPal · Sham Cash",
@@ -1869,11 +1896,16 @@
           lbl_pay: "首选付款方式", opt_sham: "Sham Cash", opt_undecided: "尚未决定",
           lbl_msg: "向我们介绍您的项目", ph_msg: "您想构建或开发什么？任何有助于我们准备准确报价的细节…",
           submit_btn: "提交申请并获取免费报价",
-          form_note: "点击“提交申请”后，您的申请摘要将在此页面上准备好，供您复制并通过任何方便的方式发送给我们——我们将通过两种方式与您联系：在这里与小梅聊天，以及拨打或发送消息到您留下的电话号码和电子邮件。",
+          form_note: "点击“提交申请”后，您的申请将直接发送给 A.A 团队，您将在此处看到带有申请编号的接收确认——我们也会通过您留下的电话号码和电子邮件与您联系。如果因任何原因提交失败，您的申请摘要仍会保留在下方，可复制后通过其他方式发送。",
           sum_h: "您的申请已准备好", copy_btn: "复制申请摘要",
           sum_title: "新申请 — A.A 网站", sum_name: "姓名", sum_phone: "电话", sum_email: "电子邮件", sum_plan: "套餐 / 服务", sum_cycle: "计费周期", sum_pay: "首选付款方式", sum_msg: "项目详情",
           cyc_m: "按月", cyc_y: "按年（额外 20% 折扣）",
           copied: "已复制 ✓ 请发送给我们，我们将在 24 小时内回复", copy_manual: "请手动复制上方文本",
+          sending: "正在提交您的申请…", sent_h: "您的申请已成功接收 ✓", req_label: "申请编号",
+          sent_msg: "谢谢您！您的申请刚刚已送达 A.A 团队，我们将在最迟 24 小时内以清晰的书面报价回复您。请保留您的申请编号以便跟进。",
+          fail_h: "您的申请未能提交成功",
+          fail_msg: "您的申请这次未能送达我们的系统——提交未完成。不用担心：您的申请摘要已在下方准备好，请复制后通过任何方便的方式发送给我们（例如本网站的在线客服聊天），我们会立即跟进。",
+          copied_ok: "已复制 ✓",
           foot_p: "一家综合性技术公司：网站、软件、游戏和数字营销——套餐清晰、价格公开，服务叙利亚及世界各地的客户。",
           foot_compare: "比较套餐", foot_order: "立即订购",
           rights: "© A.A — 版权所有", foot_pay: "付款方式：Visa · PayPal · Sham Cash",
@@ -2427,12 +2459,44 @@
           });
         });
 
-        /* ---------- order form ---------- */
+        /* ---------- order form: live submission to the leads endpoint ---------- */
+        var LEADS_ENDPOINT = "https://aa-leads-api.aa-3ntabi.workers.dev";
         var form = document.getElementById("orderForm");
         var summaryBox = document.getElementById("summaryBox");
         var summaryText = document.getElementById("summaryText");
+        var summaryTitle = document.getElementById("summaryTitle");
+        var summaryReq = document.getElementById("summaryReq");
+        var summaryStatus = document.getElementById("summaryStatus");
+        var submitBtn = document.getElementById("submitBtn");
         var copyDone = document.getElementById("copyDone");
         var lastSummary = "";
+        var submitState = ""; /* "", "sent" or "failed" */
+        var lastLeadId = null;
+        var sending = false;
+
+        function renderSummaryState() {
+          if (submitState === "sent") {
+            summaryTitle.setAttribute("data-i18n", "sent_h");
+            summaryTitle.textContent = t("sent_h");
+            summaryBox.classList.add("is-success");
+            summaryBox.classList.remove("is-error");
+            summaryReq.hidden = lastLeadId == null;
+            summaryReq.textContent = lastLeadId == null ? "" : t("req_label") + ": #" + lastLeadId;
+            summaryStatus.textContent = t("sent_msg");
+          } else if (submitState === "failed") {
+            summaryTitle.setAttribute("data-i18n", "fail_h");
+            summaryTitle.textContent = t("fail_h");
+            summaryBox.classList.add("is-error");
+            summaryBox.classList.remove("is-success");
+            summaryReq.hidden = true;
+            summaryReq.textContent = "";
+            summaryStatus.textContent = t("fail_msg");
+          }
+        }
+        langSelect.addEventListener("change", function () {
+          if (summaryBox.classList.contains("show")) renderSummaryState();
+          submitBtn.textContent = t(sending ? "sending" : "submit_btn");
+        });
 
         function setInvalid(id, bad) {
           document.getElementById(id).classList.toggle("invalid", bad);
@@ -2469,6 +2533,7 @@
 
         form.addEventListener("submit", function (e) {
           e.preventDefault();
+          if (sending) return;
           var name = document.getElementById("inName").value.trim();
           var email = document.getElementById("inEmail").value.trim();
           var phoneRaw = phoneInput.value.trim();
@@ -2477,12 +2542,16 @@
           var okPhone = paintPhone(true);
           if (!okName || !okEmail || !okPhone) {
             summaryBox.classList.remove("show");
+            submitState = "";
             return;
           }
+          var planValue = planSelect.value;
           var planText = planSelect.options[planSelect.selectedIndex].textContent;
           var paySelect = document.getElementById("inPay");
+          var payValue = paySelect.value;
           var payText = paySelect.options[paySelect.selectedIndex].textContent;
           var msg = document.getElementById("inMsg").value.trim();
+          var cycleText = yearly ? t("cyc_y") : t("cyc_m");
           var lines = [
             t("sum_title"),
             t("sum_name") + ": " + name,
@@ -2491,19 +2560,84 @@
           if (email) lines.push(t("sum_email") + ": " + email);
           lines.push(
             t("sum_plan") + ": " + planText,
-            t("sum_cycle") + ": " + (yearly ? t("cyc_y") : t("cyc_m")),
+            t("sum_cycle") + ": " + cycleText,
             t("sum_pay") + ": " + payText
           );
           if (msg) lines.push(t("sum_msg") + ": " + msg);
-          lastSummary = lines.join("\n");
-          summaryText.textContent = lastSummary;
-          copyDone.textContent = "";
-          summaryBox.classList.add("show");
-          summaryBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          var baseSummary = lines.join("\n");
+
+          /* payload for the live endpoint: name, phone, email, service, plan, payment, message.
+             The plan dropdown mixes subscription plans and one-off services, so the
+             selection is split into the endpoint's service and plan fields. */
+          var cleanPhone = phoneRaw.replace(/[\s\-()]/g, "");
+          if (cleanPhone.indexOf("00") === 0) cleanPhone = "+" + cleanPhone.slice(2);
+          var isPlan = planValue === "plan1" || planValue === "plan2" || planValue === "plan3";
+          var isService = !isPlan && planValue !== "general";
+          var payload = {
+            name: name,
+            phone: cleanPhone,
+            email: email,
+            service: isService ? planText : "",
+            plan: isService ? t("opt_general") : planText,
+            payment: payValue,
+            message: (msg ? msg + "\n" : "") + t("sum_cycle") + ": " + cycleText
+          };
+
+          sending = true;
+          submitState = "";
+          lastLeadId = null;
+          summaryBox.classList.remove("show", "is-success", "is-error");
+          submitBtn.disabled = true;
+          submitBtn.setAttribute("aria-busy", "true");
+          submitBtn.textContent = t("sending");
+
+          function finish(sentOk, leadId) {
+            sending = false;
+            submitBtn.disabled = false;
+            submitBtn.removeAttribute("aria-busy");
+            submitBtn.textContent = t("submit_btn");
+            submitState = sentOk ? "sent" : "failed";
+            lastLeadId = sentOk ? leadId : null;
+            if (sentOk && leadId != null) {
+              var withId = lines.slice();
+              withId.splice(1, 0, t("req_label") + ": #" + leadId);
+              lastSummary = withId.join("\n");
+            } else {
+              lastSummary = baseSummary;
+            }
+            summaryText.textContent = lastSummary;
+            copyDone.textContent = "";
+            renderSummaryState();
+            summaryBox.classList.add("show");
+            summaryBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }
+
+          var controller = null;
+          var timer = null;
+          if (window.AbortController) {
+            controller = new AbortController();
+            timer = setTimeout(function () { controller.abort(); }, 15000);
+          }
+          fetch(LEADS_ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+            signal: controller ? controller.signal : undefined
+          }).then(function (res) {
+            if (timer) clearTimeout(timer);
+            if (!res.ok) throw new Error("http " + res.status);
+            return res.json();
+          }).then(function (data) {
+            if (!data || data.id == null) throw new Error("no id in response");
+            finish(true, data.id);
+          }).catch(function () {
+            if (timer) clearTimeout(timer);
+            finish(false, null);
+          });
         });
 
         document.getElementById("copyBtn").addEventListener("click", function () {
-          function done() { copyDone.textContent = t("copied"); }
+          function done() { copyDone.textContent = submitState === "sent" ? t("copied_ok") : t("copied"); }
           function fallback() {
             var ta = document.createElement("textarea");
             ta.value = lastSummary;
