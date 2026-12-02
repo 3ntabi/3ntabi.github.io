@@ -1049,6 +1049,13 @@
       .aa-exp-item h3 { font-size: 24px; margin-bottom: 8px; }
       .aa-exp-item p { color: #5b6470; margin-bottom: 14px; line-height: 1.8; }
       .aa-exp-frame { display: block; width: 100%; height: 900px; border: 1px solid #e3e6ea; border-radius: 18px; background: #0d1117; }
+      /* ارتفاع محجوز مسبقاً لكل تجربة (إصلاح 2026-12-02): يطابق محتواها التقريبي
+         حتى لا يزيح التحميل الكسول موضع نموذج الطلب #order؛ وmin-height أرضية
+         تسمح للإطار أن ينكمش على الشاشات الضيقة حيث المحتوى أقصر */
+      .aa-exp-frame[title="حاسبة الباقات الحية"] { height: 720px; min-height: 560px; }
+      .aa-exp-frame[title="اختبار ترشيح الباقة"] { height: 760px; min-height: 560px; }
+      .aa-exp-frame[title="لعبة ذاكرة الخدمات"] { height: 960px; min-height: 560px; }
+      .aa-exp-frame[title="واجهة رئيسية متحركة"] { height: 1400px; min-height: 1400px; }
     </style>
     <!-- ======================= experiments ======================= -->
     <section class="aa-exp" id="experiments">
@@ -1068,7 +1075,7 @@
 &lt;title&gt;تجربة A.A. — حاسبة الباقات الحية&lt;/title&gt;
 &lt;style&gt;
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: &quot;Segoe UI&quot;, Tahoma, Arial, sans-serif; background: #0d1117; color: #e6edf3; min-height: 100vh; padding: 24px 16px 48px; }
+  body { font-family: &quot;Segoe UI&quot;, Tahoma, Arial, sans-serif; background: #0d1117; color: #e6edf3; padding: 24px 16px 48px; }
   .wrap { max-width: 1020px; margin: 0 auto; }
   .badge { display: inline-block; background: #7c3aed; color: #fff; font-size: 12px; padding: 4px 12px; border-radius: 999px; margin-bottom: 12px; }
   h1 { font-size: 30px; margin-bottom: 6px; }
@@ -1146,7 +1153,8 @@
   function render() {
     var cur = document.getElementById(&quot;currency&quot;).value;
     var html = &quot;&quot;;
-    plans().forEach(function (pl) {
+    plans().forEach(function (pl, i) {
+      var pkey = [&quot;plan1&quot;, &quot;plan2&quot;, &quot;plan3&quot;][i];
       var price = period === &quot;monthly&quot; ? pl.monthly : pl.annual;
       var saving = &quot;&quot;;
       if (period === &quot;annual&quot;) {
@@ -1161,12 +1169,23 @@
         + &#x27;&lt;div class=&quot;per&quot;&gt;&#x27; + aaT(period === &quot;annual&quot; ? &quot;t_per_y&quot; : &quot;t_per_m&quot;) + &#x27;&lt;/div&gt;&#x27;
         + &#x27;&lt;div class=&quot;saving&quot;&gt;&#x27; + saving + &#x27;&lt;/div&gt;&#x27;
         + &#x27;&lt;ul&gt;&#x27; + pl.features.map(function (f) { return &quot;&lt;li&gt;&quot; + f + &quot;&lt;/li&gt;&quot;; }).join(&quot;&quot;) + &#x27;&lt;/ul&gt;&#x27;
-        + &#x27;&lt;a class=&quot;cta&quot; href=&quot;https://3ntabi.github.io/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;&#x27; + aaT(&quot;t_cta&quot;) + &#x27;&lt;/a&gt;&#x27;
+        + &#x27;&lt;a class=&quot;cta&quot; data-aa-order=&quot;&#x27; + pkey + &#x27;&quot; href=&quot;https://3ntabi.github.io/#order&quot; target=&quot;_top&quot; rel=&quot;noopener&quot;&gt;&#x27; + aaT(&quot;t_cta&quot;) + &#x27;&lt;/a&gt;&#x27;
         + &#x27;&lt;/div&gt;&#x27;;
     });
     document.getElementById(&quot;cards&quot;).innerHTML = html;
     document.getElementById(&quot;saveNote&quot;).textContent = period === &quot;annual&quot; ? aaT(&quot;t_save20&quot;) : &quot;&quot;;
+    aaNotifyResize();
   }
+  /* --- إبلاغ الصفحة الأم بتغيّر الارتفاع، وطلب الانتقال للنموذج (إصلاح 2026-12-02) ---
+     القياس عند التحميل + رسالة صريحة عند كل إعادة رسم؛ بلا فاصل زمني في الأم. */
+  function aaNotifyResize() { try { parent.postMessage({ type: &quot;aa-resize&quot; }, &quot;*&quot;); } catch (e) {} }
+  function aaOrder(plan) { try { parent.postMessage({ type: &quot;aa-order&quot;, plan: plan || &quot;&quot; }, &quot;*&quot;); } catch (e) {} }
+  document.addEventListener(&quot;click&quot;, function (ev) {
+    var a = ev.target &amp;&amp; ev.target.closest ? ev.target.closest(&quot;a[data-aa-order]&quot;) : null;
+    if (!a) return;
+    ev.preventDefault();
+    aaOrder(a.getAttribute(&quot;data-aa-order&quot;) || &quot;&quot;);
+  });
   /* --- تتبع لغة الصفحة الأم عبر postMessage (الحالة محفوظة: لا إعادة بناء) --- */
   var AA_I18N = {&quot;ar&quot;: {&quot;cur_aed&quot;: &quot;درهم إماراتي (AED)&quot;, &quot;cur_egp&quot;: &quot;جنيه مصري (EGP)&quot;, &quot;cur_eur&quot;: &quot;يورو (EUR)&quot;, &quot;cur_kwd&quot;: &quot;دينار كويتي (KWD)&quot;, &quot;cur_sar&quot;: &quot;ريال سعودي (SAR)&quot;, &quot;cur_usd&quot;: &quot;دولار أمريكي (USD)&quot;, &quot;t_annual&quot;: &quot;سنوي&quot;, &quot;t_cta&quot;: &quot;ابدأ مشروعك&quot;, &quot;t_foot1&quot;: &quot;الدفع عند الاشتراك: Visa • PayPal • شام كاش — الأسعار بالعملات الأخرى تقريبية بسعر صرف إرشادي.&quot;, &quot;t_foot2&quot;: &quot;© A.A — جميع الحقوق محفوظة&quot;, &quot;t_monthly&quot;: &quot;شهري&quot;, &quot;t_per_m&quot;: &quot;شهرياً — بالدفع الشهري&quot;, &quot;t_per_y&quot;: &quot;شهرياً — بالدفع السنوي&quot;, &quot;t_popular&quot;: &quot;الأكثر طلباً&quot;, &quot;t_save20&quot;: &quot;الدفع السنوي يوفّر 20% على كل الباقات&quot;, &quot;t_saved&quot;: &quot;وفّرت {amt} سنوياً مقارنة بالشهري&quot;, &quot;t_sub&quot;: &quot;بدّل بين الشهري والسنوي وغيّر العملة — الأسعار تتحرك لحظياً، والزائر يرى توفيره بنفسه قبل أن يطلب.&quot;, &quot;t_title&quot;: &quot;حاسبة الباقات الحية&quot;}, &quot;en&quot;: {&quot;cur_aed&quot;: &quot;UAE dirham (AED)&quot;, &quot;cur_egp&quot;: &quot;Egyptian pound (EGP)&quot;, &quot;cur_eur&quot;: &quot;Euro (EUR)&quot;, &quot;cur_kwd&quot;: &quot;Kuwaiti dinar (KWD)&quot;, &quot;cur_sar&quot;: &quot;Saudi riyal (SAR)&quot;, &quot;cur_usd&quot;: &quot;US dollar (USD)&quot;, &quot;t_annual&quot;: &quot;Annual&quot;, &quot;t_cta&quot;: &quot;Start your project&quot;, &quot;t_foot1&quot;: &quot;Pay on signup: Visa • PayPal • Sham Cash — prices in other currencies are approximate, at an indicative exchange rate.&quot;, &quot;t_foot2&quot;: &quot;© A.A — All rights reserved&quot;, &quot;t_monthly&quot;: &quot;Monthly&quot;, &quot;t_per_m&quot;: &quot;monthly — billed monthly&quot;, &quot;t_per_y&quot;: &quot;monthly — billed annually&quot;, &quot;t_popular&quot;: &quot;Most popular&quot;, &quot;t_save20&quot;: &quot;Annual billing saves 20% on every plan&quot;, &quot;t_saved&quot;: &quot;You save {amt} a year vs monthly&quot;, &quot;t_sub&quot;: &quot;Switch between monthly and annual, change the currency — prices move instantly, and you see your savings before you order.&quot;, &quot;t_title&quot;: &quot;Live Plan Calculator&quot;}, &quot;es&quot;: {&quot;cur_aed&quot;: &quot;Dírham de EAU (AED)&quot;, &quot;cur_egp&quot;: &quot;Libra egipcia (EGP)&quot;, &quot;cur_eur&quot;: &quot;Euro (EUR)&quot;, &quot;cur_kwd&quot;: &quot;Dinar kuwaití (KWD)&quot;, &quot;cur_sar&quot;: &quot;Riyal saudí (SAR)&quot;, &quot;cur_usd&quot;: &quot;Dólar estadounidense (USD)&quot;, &quot;t_annual&quot;: &quot;Anual&quot;, &quot;t_cta&quot;: &quot;Empieza tu proyecto&quot;, &quot;t_foot1&quot;: &quot;Paga al suscribirte: Visa • PayPal • Sham Cash — los precios en otras monedas son aproximados, con un tipo de cambio orientativo.&quot;, &quot;t_foot2&quot;: &quot;© A.A — Todos los derechos reservados&quot;, &quot;t_monthly&quot;: &quot;Mensual&quot;, &quot;t_per_m&quot;: &quot;al mes — facturación mensual&quot;, &quot;t_per_y&quot;: &quot;al mes — facturación anual&quot;, &quot;t_popular&quot;: &quot;El más solicitado&quot;, &quot;t_save20&quot;: &quot;La facturación anual ahorra un 20 % en todos los planes&quot;, &quot;t_saved&quot;: &quot;Ahorras {amt} al año frente al mensual&quot;, &quot;t_sub&quot;: &quot;Cambia entre mensual y anual y cambia la moneda: los precios se mueven al instante y ves tu ahorro antes de pedir.&quot;, &quot;t_title&quot;: &quot;Calculadora de planes en vivo&quot;}, &quot;fr&quot;: {&quot;cur_aed&quot;: &quot;Dirham des Émirats (AED)&quot;, &quot;cur_egp&quot;: &quot;Livre égyptienne (EGP)&quot;, &quot;cur_eur&quot;: &quot;Euro (EUR)&quot;, &quot;cur_kwd&quot;: &quot;Dinar koweïtien (KWD)&quot;, &quot;cur_sar&quot;: &quot;Riyal saoudien (SAR)&quot;, &quot;cur_usd&quot;: &quot;Dollar américain (USD)&quot;, &quot;t_annual&quot;: &quot;Annuel&quot;, &quot;t_cta&quot;: &quot;Démarrer votre projet&quot;, &quot;t_foot1&quot;: &quot;Paiement à l’inscription : Visa • PayPal • Sham Cash — les prix dans les autres devises sont approximatifs, au taux indicatif.&quot;, &quot;t_foot2&quot;: &quot;© A.A — Tous droits réservés&quot;, &quot;t_monthly&quot;: &quot;Mensuel&quot;, &quot;t_per_m&quot;: &quot;par mois — facturation mensuelle&quot;, &quot;t_per_y&quot;: &quot;par mois — facturation annuelle&quot;, &quot;t_popular&quot;: &quot;Le plus demandé&quot;, &quot;t_save20&quot;: &quot;La facturation annuelle fait économiser 20 % sur chaque formule&quot;, &quot;t_saved&quot;: &quot;Vous économisez {amt} par an par rapport au mensuel&quot;, &quot;t_sub&quot;: &quot;Basculez entre mensuel et annuel et changez de devise : les prix s’ajustent instantanément, et vous voyez vos économies avant de commander.&quot;, &quot;t_title&quot;: &quot;Calculateur de formules en direct&quot;}, &quot;zh&quot;: {&quot;cur_aed&quot;: &quot;阿联酋迪拉姆 (AED)&quot;, &quot;cur_egp&quot;: &quot;埃及镑 (EGP)&quot;, &quot;cur_eur&quot;: &quot;欧元 (EUR)&quot;, &quot;cur_kwd&quot;: &quot;科威特第纳尔 (KWD)&quot;, &quot;cur_sar&quot;: &quot;沙特里亚尔 (SAR)&quot;, &quot;cur_usd&quot;: &quot;美元 (USD)&quot;, &quot;t_annual&quot;: &quot;按年&quot;, &quot;t_cta&quot;: &quot;开始您的项目&quot;, &quot;t_foot1&quot;: &quot;订阅时付款：Visa • PayPal • Sham Cash——其他货币的价格为按参考汇率折算的约价。&quot;, &quot;t_foot2&quot;: &quot;© A.A — 版权所有&quot;, &quot;t_monthly&quot;: &quot;按月&quot;, &quot;t_per_m&quot;: &quot;每月——按月付费&quot;, &quot;t_per_y&quot;: &quot;每月——按年付费&quot;, &quot;t_popular&quot;: &quot;最受欢迎&quot;, &quot;t_save20&quot;: &quot;按年付费所有套餐立省 20%&quot;, &quot;t_saved&quot;: &quot;比按月付费每年省 {amt}&quot;, &quot;t_sub&quot;: &quot;在按月和按年之间切换、更换货币——价格实时变动，下单前就能看到自己省了多少。&quot;, &quot;t_title&quot;: &quot;套餐实时计算器&quot;}};
   var aaLang = &quot;ar&quot;;
@@ -1206,7 +1225,7 @@
 &lt;title&gt;تجربة A.A. — اختبار ترشيح الباقة&lt;/title&gt;
 &lt;style&gt;
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: &quot;Segoe UI&quot;, Tahoma, Arial, sans-serif; background: #0d1117; color: #e6edf3; min-height: 100vh; padding: 24px 16px 48px; }
+  body { font-family: &quot;Segoe UI&quot;, Tahoma, Arial, sans-serif; background: #0d1117; color: #e6edf3; padding: 24px 16px 48px; }
   .wrap { max-width: 720px; margin: 0 auto; }
   .badge { display: inline-block; background: #7c3aed; color: #fff; font-size: 12px; padding: 4px 12px; border-radius: 999px; margin-bottom: 12px; }
   h1 { font-size: 30px; margin-bottom: 6px; }
@@ -1292,7 +1311,7 @@
       &lt;/div&gt;
     &lt;/div&gt;
     &lt;ul class=&quot;feats&quot; id=&quot;rFeats&quot;&gt;&lt;/ul&gt;
-    &lt;a class=&quot;cta&quot; data-t=&quot;t_cta&quot; href=&quot;https://3ntabi.github.io/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;ابدأ مشروعك&lt;/a&gt;
+    &lt;a class=&quot;cta&quot; id=&quot;quizOrderCta&quot; data-t=&quot;t_cta&quot; data-aa-order=&quot;&quot; href=&quot;https://3ntabi.github.io/#order&quot; target=&quot;_top&quot; rel=&quot;noopener&quot;&gt;ابدأ مشروعك&lt;/a&gt;
     &lt;button class=&quot;restart&quot; data-t=&quot;t_restart&quot; onclick=&quot;restart()&quot;&gt;إعادة الاختبار&lt;/button&gt;
   &lt;/div&gt;
 
@@ -1309,6 +1328,7 @@
 
   var current = 0;
   var answers = [null, null, null, null, null];
+  var quizPlan = &quot;&quot;; /* الباقة المرشحة بصيغة النموذج plan1/plan2/plan3 — تُضبط في showResult */
 
   function renderQuestion() {
     var q = qs()[current];
@@ -1331,6 +1351,7 @@
     var next = document.getElementById(&quot;nextBtn&quot;);
     next.disabled = answers[current] === null;
     next.textContent = current === qs().length - 1 ? aaT(&quot;t_show&quot;) : aaT(&quot;t_next&quot;);
+    aaNotifyResize();
   }
 
   function pick(i) {
@@ -1362,6 +1383,8 @@
     var budgetCap = [&quot;basic&quot;, &quot;growth&quot;, &quot;enterprise&quot;, &quot;enterprise&quot;][answers[4]];
     var tier = { basic: 0, growth: 1, enterprise: 2 };
     if (tier[best] &gt; tier[budgetCap]) best = budgetCap;
+    quizPlan = { basic: &quot;plan1&quot;, growth: &quot;plan2&quot;, enterprise: &quot;plan3&quot; }[best] || &quot;&quot;;
+    document.getElementById(&quot;quizOrderCta&quot;).setAttribute(&quot;data-aa-order&quot;, quizPlan);
     var plan = pls()[best];
 
     var sizeTxt = qs()[0].options[answers[0]].t;
@@ -1379,6 +1402,7 @@
     var rp = document.getElementById(&quot;resultPanel&quot;);
     rp.classList.remove(&quot;hidden&quot;);
     rp.classList.add(&quot;fade&quot;);
+    aaNotifyResize();
     if (!noScroll) window.scrollTo({ top: 0, behavior: &quot;smooth&quot; });
   }
 
@@ -1388,9 +1412,20 @@
     document.getElementById(&quot;resultPanel&quot;).classList.add(&quot;hidden&quot;);
     document.getElementById(&quot;quizPanel&quot;).classList.remove(&quot;hidden&quot;);
     renderQuestion();
+    aaNotifyResize();
     window.scrollTo({ top: 0, behavior: &quot;smooth&quot; });
   }
 
+  /* --- إبلاغ الصفحة الأم بتغيّر الارتفاع، وطلب الانتقال للنموذج (إصلاح 2026-12-02) ---
+     القياس عند التحميل + رسالة صريحة عند كل إعادة رسم؛ بلا فاصل زمني في الأم. */
+  function aaNotifyResize() { try { parent.postMessage({ type: &quot;aa-resize&quot; }, &quot;*&quot;); } catch (e) {} }
+  function aaOrder(plan) { try { parent.postMessage({ type: &quot;aa-order&quot;, plan: plan || &quot;&quot; }, &quot;*&quot;); } catch (e) {} }
+  document.addEventListener(&quot;click&quot;, function (ev) {
+    var a = ev.target &amp;&amp; ev.target.closest ? ev.target.closest(&quot;a[data-aa-order]&quot;) : null;
+    if (!a) return;
+    ev.preventDefault();
+    aaOrder(a.getAttribute(&quot;data-aa-order&quot;) || &quot;&quot;);
+  });
   /* --- تتبع لغة الصفحة الأم عبر postMessage (الحالة محفوظة: لا إعادة بناء) --- */
   var AA_I18N = {&quot;ar&quot;: {&quot;t_back&quot;: &quot;السابق&quot;, &quot;t_bill_m&quot;: &quot;بالدفع الشهري&quot;, &quot;t_bill_y&quot;: &quot;بالدفع السنوي&quot;, &quot;t_cta&quot;: &quot;ابدأ مشروعك&quot;, &quot;t_foot1&quot;: &quot;الدفع عند الاشتراك: Visa • PayPal • شام كاش — ودعم 24/7 بخمس لغات يرافقك في كل باقة.&quot;, &quot;t_foot2&quot;: &quot;© A.A — جميع الحقوق محفوظة&quot;, &quot;t_next&quot;: &quot;التالي&quot;, &quot;t_per_month&quot;: &quot;/ شهرياً&quot;, &quot;t_restart&quot;: &quot;إعادة الاختبار&quot;, &quot;t_result_tag&quot;: &quot;الباقة المرشّحة لك&quot;, &quot;t_save_y&quot;: &quot;وفّر {amt} سنوياً&quot;, &quot;t_show&quot;: &quot;اعرض نتيجتي&quot;, &quot;t_step&quot;: &quot;السؤال {n} من {total}&quot;, &quot;t_sub&quot;: &quot;خمسة أسئلة قصيرة، وبعدها نرشّح لك الباقة الأنسب لاحتياجك فعلاً — لا الأغلى، ولا الأرخص، بل الصحيحة.&quot;, &quot;t_title&quot;: &quot;اختبار ترشيح الباقة&quot;}, &quot;en&quot;: {&quot;t_back&quot;: &quot;Back&quot;, &quot;t_bill_m&quot;: &quot;Billed monthly&quot;, &quot;t_bill_y&quot;: &quot;Billed annually&quot;, &quot;t_cta&quot;: &quot;Start your project&quot;, &quot;t_foot1&quot;: &quot;Pay on signup: Visa • PayPal • Sham Cash — with 24/7 support in five languages on every plan.&quot;, &quot;t_foot2&quot;: &quot;© A.A — All rights reserved&quot;, &quot;t_next&quot;: &quot;Next&quot;, &quot;t_per_month&quot;: &quot;/ month&quot;, &quot;t_restart&quot;: &quot;Retake the quiz&quot;, &quot;t_result_tag&quot;: &quot;Your recommended plan&quot;, &quot;t_save_y&quot;: &quot;Save {amt} a year&quot;, &quot;t_show&quot;: &quot;Show my result&quot;, &quot;t_step&quot;: &quot;Question {n} of {total}&quot;, &quot;t_sub&quot;: &quot;Five short questions, then we recommend the plan that truly fits your needs — not the most expensive, not the cheapest, the right one.&quot;, &quot;t_title&quot;: &quot;Find Your Plan Quiz&quot;}, &quot;es&quot;: {&quot;t_back&quot;: &quot;Anterior&quot;, &quot;t_bill_m&quot;: &quot;Facturación mensual&quot;, &quot;t_bill_y&quot;: &quot;Facturación anual&quot;, &quot;t_cta&quot;: &quot;Empieza tu proyecto&quot;, &quot;t_foot1&quot;: &quot;Paga al suscribirte: Visa • PayPal • Sham Cash — con soporte 24/7 en cinco idiomas en todos los planes.&quot;, &quot;t_foot2&quot;: &quot;© A.A — Todos los derechos reservados&quot;, &quot;t_next&quot;: &quot;Siguiente&quot;, &quot;t_per_month&quot;: &quot;/ mes&quot;, &quot;t_restart&quot;: &quot;Repetir el cuestionario&quot;, &quot;t_result_tag&quot;: &quot;Tu plan recomendado&quot;, &quot;t_save_y&quot;: &quot;Ahorra {amt} al año&quot;, &quot;t_show&quot;: &quot;Ver mi resultado&quot;, &quot;t_step&quot;: &quot;Pregunta {n} de {total}&quot;, &quot;t_sub&quot;: &quot;Cinco preguntas cortas y te recomendamos el plan que realmente se ajusta a lo que necesitas: ni el más caro ni el más barato, el correcto.&quot;, &quot;t_title&quot;: &quot;Cuestionario para encontrar tu plan&quot;}, &quot;fr&quot;: {&quot;t_back&quot;: &quot;Précédent&quot;, &quot;t_bill_m&quot;: &quot;Facturation mensuelle&quot;, &quot;t_bill_y&quot;: &quot;Facturation annuelle&quot;, &quot;t_cta&quot;: &quot;Démarrer votre projet&quot;, &quot;t_foot1&quot;: &quot;Paiement à l’inscription : Visa • PayPal • Sham Cash — et un support 24/7 en cinq langues sur chaque formule.&quot;, &quot;t_foot2&quot;: &quot;© A.A — Tous droits réservés&quot;, &quot;t_next&quot;: &quot;Suivant&quot;, &quot;t_per_month&quot;: &quot;/ mois&quot;, &quot;t_restart&quot;: &quot;Refaire le test&quot;, &quot;t_result_tag&quot;: &quot;La formule recommandée pour vous&quot;, &quot;t_save_y&quot;: &quot;Économisez {amt} par an&quot;, &quot;t_show&quot;: &quot;Voir mon résultat&quot;, &quot;t_step&quot;: &quot;Question {n} sur {total}&quot;, &quot;t_sub&quot;: &quot;Cinq courtes questions, puis nous vous recommandons la formule qui correspond vraiment à vos besoins — ni la plus chère, ni la moins chère, la bonne.&quot;, &quot;t_title&quot;: &quot;Test : trouvez votre formule&quot;}, &quot;zh&quot;: {&quot;t_back&quot;: &quot;上一题&quot;, &quot;t_bill_m&quot;: &quot;按月付费&quot;, &quot;t_bill_y&quot;: &quot;按年付费&quot;, &quot;t_cta&quot;: &quot;开始您的项目&quot;, &quot;t_foot1&quot;: &quot;订阅时付款：Visa • PayPal • Sham Cash——每个套餐均享五种语言 7×24 支持。&quot;, &quot;t_foot2&quot;: &quot;© A.A — 版权所有&quot;, &quot;t_next&quot;: &quot;下一题&quot;, &quot;t_per_month&quot;: &quot;/ 月&quot;, &quot;t_restart&quot;: &quot;重新测试&quot;, &quot;t_result_tag&quot;: &quot;为您推荐的套餐&quot;, &quot;t_save_y&quot;: &quot;每年省 {amt}&quot;, &quot;t_show&quot;: &quot;查看我的结果&quot;, &quot;t_step&quot;: &quot;第 {n} 题，共 {total} 题&quot;, &quot;t_sub&quot;: &quot;五个简短问题，之后我们会为您推荐真正适合您需求的套餐——不是最贵的，也不是最便宜的，而是最合适的。&quot;, &quot;t_title&quot;: &quot;套餐推荐测试&quot;}};
   var aaLang = &quot;ar&quot;;
@@ -1431,7 +1466,7 @@
 &lt;title&gt;تجربة A.A. — لعبة ذاكرة الخدمات&lt;/title&gt;
 &lt;style&gt;
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: &quot;Segoe UI&quot;, Tahoma, Arial, sans-serif; background: #0d1117; color: #e6edf3; min-height: 100vh; padding: 24px 16px 48px; }
+  body { font-family: &quot;Segoe UI&quot;, Tahoma, Arial, sans-serif; background: #0d1117; color: #e6edf3; padding: 24px 16px 48px; }
   .wrap { max-width: 620px; margin: 0 auto; }
   .badge { display: inline-block; background: #7c3aed; color: #fff; font-size: 12px; padding: 4px 12px; border-radius: 999px; margin-bottom: 12px; }
   h1 { font-size: 30px; margin-bottom: 6px; }
@@ -1489,7 +1524,7 @@
     &lt;p id=&quot;winText&quot;&gt;&lt;/p&gt;
     &lt;div class=&quot;actions&quot; style=&quot;margin-top:0&quot;&gt;
       &lt;button class=&quot;btn&quot; data-t=&quot;t_play_again&quot; onclick=&quot;newGame()&quot;&gt;العب مجدداً&lt;/button&gt;
-      &lt;a class=&quot;btn btn-ghost&quot; data-t=&quot;t_cta&quot; href=&quot;https://3ntabi.github.io/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;ابدأ مشروعك مع A.A.&lt;/a&gt;
+      &lt;a class=&quot;btn btn-ghost&quot; data-t=&quot;t_cta&quot; data-aa-order=&quot;&quot; href=&quot;https://3ntabi.github.io/#order&quot; target=&quot;_top&quot; rel=&quot;noopener&quot;&gt;ابدأ مشروعك مع A.A.&lt;/a&gt;
     &lt;/div&gt;
   &lt;/div&gt;
 
@@ -1593,6 +1628,7 @@
     document.getElementById(&quot;winText&quot;).innerHTML = winTextHtml();
     var w = document.getElementById(&quot;winBox&quot;);
     w.classList.add(&quot;show&quot;);
+    aaNotifyResize();
     w.scrollIntoView({ behavior: &quot;smooth&quot;, block: &quot;nearest&quot; });
   }
 
@@ -1609,8 +1645,19 @@
     document.getElementById(&quot;time&quot;).textContent = &quot;0:00&quot;;
     document.getElementById(&quot;winBox&quot;).classList.remove(&quot;show&quot;);
     buildBoard();
+    aaNotifyResize();
   }
 
+  /* --- إبلاغ الصفحة الأم بتغيّر الارتفاع، وطلب الانتقال للنموذج (إصلاح 2026-12-02) ---
+     القياس عند التحميل + رسالة صريحة عند كل إعادة رسم؛ بلا فاصل زمني في الأم. */
+  function aaNotifyResize() { try { parent.postMessage({ type: &quot;aa-resize&quot; }, &quot;*&quot;); } catch (e) {} }
+  function aaOrder(plan) { try { parent.postMessage({ type: &quot;aa-order&quot;, plan: plan || &quot;&quot; }, &quot;*&quot;); } catch (e) {} }
+  document.addEventListener(&quot;click&quot;, function (ev) {
+    var a = ev.target &amp;&amp; ev.target.closest ? ev.target.closest(&quot;a[data-aa-order]&quot;) : null;
+    if (!a) return;
+    ev.preventDefault();
+    aaOrder(a.getAttribute(&quot;data-aa-order&quot;) || &quot;&quot;);
+  });
   /* --- تتبع لغة الصفحة الأم عبر postMessage (الحالة محفوظة: لا إعادة بناء) --- */
   var AA_I18N = {&quot;ar&quot;: {&quot;t_cta&quot;: &quot;ابدأ مشروعك مع A.A.&quot;, &quot;t_foot1&quot;: &quot;خدمات A.A. كلها تحت سقف واحد: موقع، برنامج، لعبة، تسويق، دعم، ودفع آمن.&quot;, &quot;t_foot2&quot;: &quot;© A.A — جميع الحقوق محفوظة&quot;, &quot;t_moves&quot;: &quot;حركة&quot;, &quot;t_new&quot;: &quot;لعبة جديدة&quot;, &quot;t_pairs&quot;: &quot;أزواج مطابقة&quot;, &quot;t_play_again&quot;: &quot;العب مجدداً&quot;, &quot;t_sub&quot;: &quot;اقلب البطاقات وطابِق كل خدمة بزوجها. ستة أزواج فقط — لكن ذاكرتك هي التي تقرر كم حركة تحتاج.&quot;, &quot;t_time&quot;: &quot;الوقت&quot;, &quot;t_title&quot;: &quot;لعبة ذاكرة الخدمات&quot;, &quot;t_verdict1&quot;: &quot;ذاكرة حديدية! 🏆&quot;, &quot;t_verdict2&quot;: &quot;أداء ممتاز 👏&quot;, &quot;t_verdict3&quot;: &quot;أكملتها — والمحاولة القادمة أسرع 😉&quot;, &quot;t_win&quot;: &quot;🎉 أكملت اللعبة!&quot;, &quot;t_win_text&quot;: &quot;طابَقت الأزواج الستة في &lt;b&gt;{moves} حركة&lt;/b&gt; وخلال &lt;b&gt;{time}&lt;/b&gt;.&lt;br&gt;{verdict}&quot;}, &quot;en&quot;: {&quot;t_cta&quot;: &quot;Start your project with A.A.&quot;, &quot;t_foot1&quot;: &quot;All A.A. services under one roof: website, software, game, marketing, support and secure payment.&quot;, &quot;t_foot2&quot;: &quot;© A.A — All rights reserved&quot;, &quot;t_moves&quot;: &quot;Moves&quot;, &quot;t_new&quot;: &quot;New game&quot;, &quot;t_pairs&quot;: &quot;Matched pairs&quot;, &quot;t_play_again&quot;: &quot;Play again&quot;, &quot;t_sub&quot;: &quot;Flip the cards and match each service with its pair. Only six pairs — but your memory decides how many moves you need.&quot;, &quot;t_time&quot;: &quot;Time&quot;, &quot;t_title&quot;: &quot;Services Memory Game&quot;, &quot;t_verdict1&quot;: &quot;Iron memory! 🏆&quot;, &quot;t_verdict2&quot;: &quot;Excellent work 👏&quot;, &quot;t_verdict3&quot;: &quot;You did it — and the next try will be faster 😉&quot;, &quot;t_win&quot;: &quot;🎉 You finished the game!&quot;, &quot;t_win_text&quot;: &quot;You matched all six pairs in &lt;b&gt;{moves} moves&lt;/b&gt; and &lt;b&gt;{time}&lt;/b&gt;.&lt;br&gt;{verdict}&quot;}, &quot;es&quot;: {&quot;t_cta&quot;: &quot;Empieza tu proyecto con A.A.&quot;, &quot;t_foot1&quot;: &quot;Todos los servicios de A.A. bajo un mismo techo: sitio, software, juego, marketing, soporte y pago seguro.&quot;, &quot;t_foot2&quot;: &quot;© A.A — Todos los derechos reservados&quot;, &quot;t_moves&quot;: &quot;Movimientos&quot;, &quot;t_new&quot;: &quot;Juego nuevo&quot;, &quot;t_pairs&quot;: &quot;Parejas acertadas&quot;, &quot;t_play_again&quot;: &quot;Jugar de nuevo&quot;, &quot;t_sub&quot;: &quot;Voltea las tarjetas y empareja cada servicio con su par. Solo seis parejas, pero tu memoria decide cuántos movimientos necesitas.&quot;, &quot;t_time&quot;: &quot;Tiempo&quot;, &quot;t_title&quot;: &quot;Juego de memoria de servicios&quot;, &quot;t_verdict1&quot;: &quot;¡Memoria de acero! 🏆&quot;, &quot;t_verdict2&quot;: &quot;¡Excelente trabajo! 👏&quot;, &quot;t_verdict3&quot;: &quot;Lo lograste, y el próximo intento será más rápido 😉&quot;, &quot;t_win&quot;: &quot;🎉 ¡Completaste el juego!&quot;, &quot;t_win_text&quot;: &quot;Emparejaste las seis parejas en &lt;b&gt;{moves} movimientos&lt;/b&gt; y en &lt;b&gt;{time}&lt;/b&gt;.&lt;br&gt;{verdict}&quot;}, &quot;fr&quot;: {&quot;t_cta&quot;: &quot;Démarrez votre projet avec A.A.&quot;, &quot;t_foot1&quot;: &quot;Tous les services A.A. sous un même toit : site, logiciel, jeu, marketing, support et paiement sécurisé.&quot;, &quot;t_foot2&quot;: &quot;© A.A — Tous droits réservés&quot;, &quot;t_moves&quot;: &quot;Coups&quot;, &quot;t_new&quot;: &quot;Nouvelle partie&quot;, &quot;t_pairs&quot;: &quot;Paires trouvées&quot;, &quot;t_play_again&quot;: &quot;Rejouer&quot;, &quot;t_sub&quot;: &quot;Retournez les cartes et associez chaque service à son double. Six paires seulement — mais c’est votre mémoire qui décide du nombre de coups.&quot;, &quot;t_time&quot;: &quot;Temps&quot;, &quot;t_title&quot;: &quot;Jeu de mémoire des services&quot;, &quot;t_verdict1&quot;: &quot;Une mémoire d’acier ! 🏆&quot;, &quot;t_verdict2&quot;: &quot;Excellent travail 👏&quot;, &quot;t_verdict3&quot;: &quot;Bravo — et la prochaine partie sera plus rapide 😉&quot;, &quot;t_win&quot;: &quot;🎉 Partie terminée !&quot;, &quot;t_win_text&quot;: &quot;Vous avez associé les six paires en &lt;b&gt;{moves} coups&lt;/b&gt; et en &lt;b&gt;{time}&lt;/b&gt;.&lt;br&gt;{verdict}&quot;}, &quot;zh&quot;: {&quot;t_cta&quot;: &quot;与 A.A. 一起开始您的项目&quot;, &quot;t_foot1&quot;: &quot;A.A. 的全部服务集于一身：网站、软件、游戏、营销、客服与安全支付。&quot;, &quot;t_foot2&quot;: &quot;© A.A — 版权所有&quot;, &quot;t_moves&quot;: &quot;步数&quot;, &quot;t_new&quot;: &quot;新游戏&quot;, &quot;t_pairs&quot;: &quot;已配对&quot;, &quot;t_play_again&quot;: &quot;再玩一次&quot;, &quot;t_sub&quot;: &quot;翻开卡片，把每项服务与它的另一半配对。只有六对——但需要多少步，全看你的记忆。&quot;, &quot;t_time&quot;: &quot;用时&quot;, &quot;t_title&quot;: &quot;服务记忆游戏&quot;, &quot;t_verdict1&quot;: &quot;钢铁般的记忆！🏆&quot;, &quot;t_verdict2&quot;: &quot;表现优秀 👏&quot;, &quot;t_verdict3&quot;: &quot;完成了——下一次会更快 😉&quot;, &quot;t_win&quot;: &quot;🎉 你完成游戏了！&quot;, &quot;t_win_text&quot;: &quot;你用 &lt;b&gt;{moves} 步&lt;/b&gt;、&lt;b&gt;{time}&lt;/b&gt; 配对了全部六对。&lt;br&gt;{verdict}&quot;}};
   var aaLang = &quot;ar&quot;;
@@ -1632,6 +1679,7 @@
     if (document.getElementById(&quot;winBox&quot;).classList.contains(&quot;show&quot;)) {
       document.getElementById(&quot;winText&quot;).innerHTML = winTextHtml();
     }
+    aaNotifyResize();
   }
 
   window.addEventListener(&quot;message&quot;, function (ev) {
@@ -1689,7 +1737,7 @@
 
   /* ===== قصة التمرير ===== */
   .story { padding: 30px 0 10px; }
-  .screen { min-height: 62vh; display: flex; align-items: center; padding: 48px 0; opacity: 0; transform: translateY(42px); transition: opacity .7s ease, transform .7s ease; }
+  .screen { min-height: 460px; display: flex; align-items: center; padding: 48px 0; opacity: 0; transform: translateY(42px); transition: opacity .7s ease, transform .7s ease; }
   .screen.visible { opacity: 1; transform: none; }
   .screen .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; align-items: center; width: 100%; }
   @media (max-width: 720px) { .screen .grid { grid-template-columns: 1fr; } }
@@ -1729,7 +1777,7 @@
     &lt;h1 data-th=&quot;t_h1&quot;&gt;شركتك التقنية كاملة…&lt;br&gt;&lt;span class=&quot;grad&quot;&gt;تحت سقف واحد، وعلى مدار الساعة&lt;/span&gt;&lt;/h1&gt;
     &lt;p class=&quot;sub&quot; data-t=&quot;t_sub&quot;&gt;موقعك، برمجياتك، ألعابك، وتسويقك — فريق متخصص يعمل على مشروعك من الفكرة حتى الإطلاق، ويدعمه بخمس لغات لا تنام.&lt;/p&gt;
     &lt;div class=&quot;hero-ctas&quot;&gt;
-      &lt;a class=&quot;cta&quot; data-t=&quot;t_cta1&quot; href=&quot;https://3ntabi.github.io/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;ابدأ مشروعك&lt;/a&gt;
+      &lt;a class=&quot;cta&quot; data-t=&quot;t_cta1&quot; data-aa-order=&quot;&quot; href=&quot;https://3ntabi.github.io/#order&quot; target=&quot;_top&quot; rel=&quot;noopener&quot;&gt;ابدأ مشروعك&lt;/a&gt;
       &lt;a class=&quot;cta ghost&quot; data-t=&quot;t_cta2&quot; href=&quot;#story&quot;&gt;اكتشف كيف نعمل ↓&lt;/a&gt;
     &lt;/div&gt;
     &lt;div class=&quot;stats&quot; id=&quot;stats&quot;&gt;
@@ -1799,7 +1847,7 @@
   &lt;section class=&quot;finale reveal&quot;&gt;
     &lt;h2 data-t=&quot;t_fin_h&quot;&gt;جاهز نبدأ؟&lt;/h2&gt;
     &lt;p data-th=&quot;t_fin_p&quot;&gt;باقات تبدأ من $15 شهرياً، ودفع آمن عبر Visa وPayPal وشام كاش.&lt;br&gt;أخبرنا بفكرتك اليوم، واترك الباقي علينا.&lt;/p&gt;
-    &lt;a class=&quot;cta&quot; data-t=&quot;t_fin_cta&quot; href=&quot;https://3ntabi.github.io/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;ابدأ مشروعك الآن&lt;/a&gt;
+    &lt;a class=&quot;cta&quot; data-t=&quot;t_fin_cta&quot; data-aa-order=&quot;&quot; href=&quot;https://3ntabi.github.io/#order&quot; target=&quot;_top&quot; rel=&quot;noopener&quot;&gt;ابدأ مشروعك الآن&lt;/a&gt;
   &lt;/section&gt;
 
 &lt;/main&gt;
@@ -1887,7 +1935,19 @@
     document.documentElement.lang = l;
     document.documentElement.dir = l === &quot;ar&quot; ? &quot;rtl&quot; : &quot;ltr&quot;;
     aaApplyStatic();
+    aaNotifyResize();
   }
+
+  /* --- إبلاغ الصفحة الأم بتغيّر الارتفاع، وطلب الانتقال للنموذج (إصلاح 2026-12-02) ---
+     القياس عند التحميل + رسالة صريحة عند كل إعادة رسم؛ بلا فاصل زمني في الأم. */
+  function aaNotifyResize() { try { parent.postMessage({ type: &quot;aa-resize&quot; }, &quot;*&quot;); } catch (e) {} }
+  function aaOrder(plan) { try { parent.postMessage({ type: &quot;aa-order&quot;, plan: plan || &quot;&quot; }, &quot;*&quot;); } catch (e) {} }
+  document.addEventListener(&quot;click&quot;, function (ev) {
+    var a = ev.target &amp;&amp; ev.target.closest ? ev.target.closest(&quot;a[data-aa-order]&quot;) : null;
+    if (!a) return;
+    ev.preventDefault();
+    aaOrder(a.getAttribute(&quot;data-aa-order&quot;) || &quot;&quot;);
+  });
 
   window.addEventListener(&quot;message&quot;, function (ev) {
     if (ev.data &amp;&amp; ev.data.type === &quot;aa-lang&quot;) aaSetLang(ev.data.lang);
@@ -1902,28 +1962,42 @@
       </div>
     </section>
     <script>
-      /* auto-resize experiment iframes to their content (same-origin srcdoc) */
+      /* auto-resize experiment iframes to their content (same-origin srcdoc)
+         — إصلاح جذري 2026-12-02: القياس عند التحميل وعند رسالة aa-resize صريحة
+         من الإطار فقط، بحد أقصى 1400px، وبلا فاصل زمني نهائياً.
+         السبب الجذري للانفجار: أجسام التجارب كانت min-height:100vh وشاشات
+         الواجهة min-height:62vh، أي أن ارتفاع المحتوى المقاس كان يكبر مع
+         ارتفاع الإطار نفسه؛ فكان كل قياس (كل ثانية) يرفع الإطار أكثر،
+         وشاشات الواجهة تنمو أسيّاً حتى عشرات ملايين البكسلات، فيُدفع نموذج
+         #order بعيداً وتصبح كل نقرة «ابدأ مشروعك» قفزة إلى فراغ أسود.
+         أُزيلت min-height المعتمدة على vh من داخل التجارب، وصارت الشاشات
+         460px ثابتة، فصار الارتفاع المقاس مستقراً لا يتغذى على نفسه. */
+      var AA_EXP_MAX_H = 1400;
+      var AA_EXP_MIN_H = 320;
+      function aaExpFitOne(fr) {
+        try {
+          var d = fr.contentDocument;
+          if (!d) return;
+          var h = Math.max(d.documentElement.scrollHeight, d.body ? d.body.scrollHeight : 0);
+          if (!isFinite(h) || h <= 0) return;
+          h = Math.min(h, AA_EXP_MAX_H);
+          if (h > AA_EXP_MIN_H) fr.style.height = h + "px";
+        } catch (e) {}
+      }
+      function aaExpFit(fr) {
+        if (fr && fr.nodeType === 1) { aaExpFitOne(fr); return; }
+        document.querySelectorAll(".aa-exp-frame").forEach(aaExpFitOne);
+      }
+      window.aaExpFit = aaExpFit;
       (function () {
-        function aaExpFit() {
-          var frames = document.querySelectorAll(".aa-exp-frame");
-          frames.forEach(function (fr) {
-            try {
-              var d = fr.contentDocument;
-              if (!d) return;
-              var h = Math.max(d.documentElement.scrollHeight, d.body ? d.body.scrollHeight : 0);
-              if (h > 320) fr.style.height = (h + 4) + "px";
-            } catch (e) {}
-          });
-        }
         document.querySelectorAll(".aa-exp-frame").forEach(function (fr) {
-          fr.addEventListener("load", aaExpFit);
+          fr.addEventListener("load", function () { aaExpFit(fr); });
           fr.addEventListener("load", function () {
             try { fr.contentWindow.postMessage({ type: "aa-lang", lang: (window.lang || "ar") }, "*"); } catch (e) {}
           });
         });
-        window.addEventListener("load", aaExpFit);
-        window.addEventListener("resize", aaExpFit);
-        setInterval(aaExpFit, 1000);
+        window.addEventListener("load", function () { aaExpFit(); });
+        window.addEventListener("resize", function () { aaExpFit(); });
       })();
     </script>
 
@@ -3364,10 +3438,21 @@ I18N.zh.exp4_d = "动态数字、跟随光标的光效，以及讲述我们工�
           applyLang();
           refreshChat();
         });
-        /* رد على طلب اللغة من تجربة تحمّلت للتو (iframe كسول) */
+        /* رد على طلب اللغة من تجربة تحمّلت للتو (iframe كسول)،
+           وإعادة قياس إطار أبلغ عن تغيّر محتواه، والانتقال للنموذج عند
+           نقرة «ابدأ مشروعك» داخل تجربة (إصلاح 2026-12-02) */
         window.addEventListener("message", function (ev) {
-          if (ev.data && ev.data.type === "aa-lang-request" && ev.source) {
+          if (!ev.data || !ev.source) return;
+          if (ev.data.type === "aa-lang-request") {
             try { ev.source.postMessage({ type: "aa-lang", lang: lang }, "*"); } catch (e) {}
+          } else if (ev.data.type === "aa-resize") {
+            if (typeof window.aaExpFit === "function") {
+              document.querySelectorAll(".aa-exp-frame").forEach(function (fr) {
+                try { if (fr.contentWindow === ev.source) window.aaExpFit(fr); } catch (e) {}
+              });
+            }
+          } else if (ev.data.type === "aa-order") {
+            aaGoOrder(ev.data.plan || "");
           }
         });
 
@@ -3410,14 +3495,35 @@ I18N.zh.exp4_d = "动态数字、跟随光标的光效，以及讲述我们工�
         document.getElementById("lblMonthly").addEventListener("click", function () { yearly = false; applyBilling(); });
         document.getElementById("lblYearly").addEventListener("click", function () { yearly = true; applyBilling(); });
 
+        /* ---------- الذهاب إلى نموذج الطلب: معالج موحّد (إصلاح 2026-12-02) ----------
+           كل روابط #order وأزرار الباقات ونقرات «ابدأ مشروعك» داخل التجارب تمر
+           من هنا: منع القفزة الافتراضية، ثم تمرير سلس يُحسب موضعه لحظة النقر
+           (بعد أن صارت ارتفاعات الإطارات مستقرة)، مع اختيار الباقة وتركيز
+           حقل الاسم دون تمرير إضافي. */
+        var AA_PLAN_MAP = { basic: "plan1", growth: "plan2", enterprise: "plan3", plan1: "plan1", plan2: "plan2", plan3: "plan3" };
+        function aaGoOrder(plan) {
+          var order = document.getElementById("order");
+          if (plan) {
+            var key = AA_PLAN_MAP[plan] || plan;
+            if (planSelect && planSelect.querySelector('option[value="' + key + '"]')) planSelect.value = key;
+          }
+          if (order) order.scrollIntoView({ behavior: "smooth", block: "start" });
+          var name = document.getElementById("inName");
+          if (name) name.focus({ preventScroll: true });
+        }
         /* ---------- plan buttons -> preselect in form ---------- */
         var planSelect = document.getElementById("inPlan");
         document.querySelectorAll("[data-plan]").forEach(function (btn) {
           if (btn.tagName !== "BUTTON") return;
           btn.addEventListener("click", function () {
-            planSelect.value = btn.getAttribute("data-plan");
-            document.getElementById("order").scrollIntoView({ behavior: "smooth" });
-            document.getElementById("inName").focus({ preventScroll: true });
+            aaGoOrder(btn.getAttribute("data-plan"));
+          });
+        });
+        /* كل روابط #order (الأعلى، البطل، الباقات، اللعبة، التذييل) عبر المعالج الموحّد */
+        document.querySelectorAll('a[href="#order"]').forEach(function (a) {
+          a.addEventListener("click", function (ev) {
+            ev.preventDefault();
+            aaGoOrder("");
           });
         });
 
