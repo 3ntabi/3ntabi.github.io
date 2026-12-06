@@ -144,11 +144,9 @@
       @media (prefers-color-scheme: dark){ .btn-teal{color:#06231f} }
       .btn-teal:hover{background:var(--teal-deep)}
       .hero-note{color:var(--on-navy-2);font-size:.88rem;margin-bottom:36px}
-      .hero-img{position:relative;max-width:1020px;margin:0 auto;border-radius:18px 18px 0 0;overflow:hidden;box-shadow:0 -10px 60px -20px rgba(45,212,191,.35);aspect-ratio:16/9}
-      .hero-img picture{display:block;width:100%;height:100%}
-      .hero-img img{width:100%;height:100%;object-fit:cover;display:block}
+      .hero-img{position:relative;max-width:1020px;margin:0 auto;border-radius:18px 18px 0 0;overflow:hidden;box-shadow:0 -10px 60px -20px rgba(45,212,191,.35)}
+      .hero-img img{width:100%;height:auto;display:block}
       .hero-img::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,17,34,.30) 0%,rgba(10,17,34,0) 26%,rgba(10,17,34,0) 72%,color-mix(in srgb, var(--bg) 62%, transparent) 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
-      @media (max-width:640px){.hero-img{aspect-ratio:4/5}}
       .trust{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:26px 0 6px}
       .trust span{display:inline-flex;align-items:center;gap:7px;color:var(--ink-2);font-size:.92rem;font-weight:500}
       .trust svg{flex:none}
@@ -598,10 +596,7 @@
           <p class="hero-note" data-i18n="hero_note">استشارة أولى مجانية · يرد عليك فريقنا البشري خلال نفس اليوم · إلغاء الاشتراك في أي وقت</p>
         </div>
         <div class="hero-img">
-          <picture>
-            <source media="(max-width: 640px)" srcset="https://aa-leads-api.aa-3ntabi.workers.dev/img/hero2026m" width="900" height="1125" />
-            <img src="https://aa-leads-api.aa-3ntabi.workers.dev/img/hero2026d" srcset="https://aa-leads-api.aa-3ntabi.workers.dev/img/hero2026d 1920w" sizes="(max-width:1020px) 100vw, 1020px" data-i18n-alt="hero_img_alt" alt="وجه مختصّة تنعكس عليه شيفرات رقمية خضراء متوهجة — رمز لعمق التخصص التقني في A.A" width="1920" height="1080" fetchpriority="high" />
-          </picture>
+          <img src="https://aa-leads-api.aa-3ntabi.workers.dev/img/e6745a9202" data-i18n-alt="hero_img_alt" alt="حاسوب على مكتب عمل — الصورة الرئيسية لموقع A.A" width="1600" height="533" fetchpriority="high" />
         </div>
         <div class="trust">
           <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d7d74" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> <span data-i18n="trust1">أسعار معلنة بدون تكاليف خفية</span></span>
@@ -1460,7 +1455,7 @@
           hero_sub: "في A.A نصمّم ونطوّر المواقع والبرمجيات والألعاب، وندير تسويقك الرقمي من الألف إلى الياء — بباقات واضحة وأسعار معلنة، وبدون أي مفاجآت.",
           hero_cta1: "شاهد الباقات والأسعار", hero_cta2: "اطلب استشارة مجانية",
           hero_note: "استشارة أولى مجانية · يرد عليك فريقنا البشري خلال نفس اليوم · إلغاء الاشتراك في أي وقت",
-          hero_img_alt: "وجه مختصّة تنعكس عليه شيفرات رقمية خضراء متوهجة — رمز لعمق التخصص التقني في A.A",
+          hero_img_alt: "حاسوب على مكتب عمل — الصورة الرئيسية لموقع A.A",
           trust1: "أسعار معلنة بدون تكاليف خفية", trust2: "دفع آمن بـ Visa وPayPal أو شام كاش", trust3: "مساعد افتراضي بخمس لغات — يردّ فوراً بلغتك", trust4: "تقارير أداء دورية واضحة",
           svc_h: "خدماتنا",
           svc_sub: "ست ركائز رقمية متكاملة تحت سقف واحد — اختر ما تحتاجه منفرداً، أو دعنا ندير حضورك الرقمي بالكامل عبر إحدى الباقات.",
@@ -1564,7 +1559,7 @@
           hero_sub: "At A.A we design and build websites, software, and games, and run your digital marketing end to end — with clear plans, published prices, and no surprises.",
           hero_cta1: "See plans & prices", hero_cta2: "Get a free consultation",
           hero_note: "Free first consultation · Our human team replies to you within the same day · Cancel anytime",
-          hero_img_alt: "A specialist's profile lit by glowing green digital code — a symbol of A.A's deep technical expertise",
+          hero_img_alt: "A computer on a work desk — A.A's main hero image",
           trust1: "Published prices, no hidden costs", trust2: "Secure payment via Visa, PayPal, or Sham Cash", trust3: "A virtual assistant in five languages — replies instantly in yours", trust4: "Clear, regular performance reports",
           svc_h: "Our services",
           svc_sub: "Six integrated digital pillars under one roof — pick what you need on its own, or let us run your entire digital presence through one of the plans.",
@@ -1668,7 +1663,7 @@
           hero_sub: "Chez A.A, nous concevons et développons sites web, logiciels et jeux, et gérons votre marketing digital de A à Z — avec des formules claires, des prix affichés et sans surprises.",
           hero_cta1: "Voir les formules et les prix", hero_cta2: "Consultation gratuite",
           hero_note: "Première consultation gratuite · Notre équipe humaine vous répond le jour même · Annulation à tout moment",
-          hero_img_alt: "Le profil d'une spécialiste éclairé par un code numérique vert lumineux — symbole de l'expertise technique profonde d'A.A",
+          hero_img_alt: "Un ordinateur sur un bureau de travail — image principale du site A.A",
           trust1: "Prix affichés, sans frais cachés", trust2: "Paiement sécurisé par Visa, PayPal ou Sham Cash", trust3: "Un assistant virtuel en cinq langues — répond instantanément dans la vôtre", trust4: "Rapports de performance réguliers et clairs",
           svc_h: "Nos services",
           svc_sub: "Six piliers numériques intégrés sous un même toit — choisissez ce qu'il vous faut séparément, ou confiez-nous toute votre présence numérique via l'une de nos formules.",
@@ -1772,7 +1767,7 @@
           hero_sub: "En A.A diseñamos y desarrollamos sitios web, software y juegos, y gestionamos tu marketing digital de principio a fin, con planes claros, precios publicados y sin sorpresas.",
           hero_cta1: "Ver planes y precios", hero_cta2: "Consulta gratuita",
           hero_note: "Primera consulta gratuita · Nuestro equipo humano te responde el mismo día · Cancela cuando quieras",
-          hero_img_alt: "El perfil de una especialista iluminado por código digital verde brillante: símbolo de la profunda especialización técnica de A.A",
+          hero_img_alt: "Un ordenador sobre un escritorio de trabajo: imagen principal del sitio de A.A",
           trust1: "Precios publicados, sin costos ocultos", trust2: "Pago seguro con Visa, PayPal o Sham Cash", trust3: "Un asistente virtual en cinco idiomas: responde al instante en el tuyo", trust4: "Informes de rendimiento claros y periódicos",
           svc_h: "Nuestros servicios",
           svc_sub: "Seis pilares digitales integrados bajo un mismo techo: elige lo que necesitas por separado o déjanos gestionar toda tu presencia digital con uno de los planes.",
@@ -1883,7 +1878,7 @@
           hero_cta1: "Paketleri ve fiyatları gör",
           hero_cta2: "Ücretsiz danışmanlık al",
           hero_note: "İlk danışmanlık ücretsiz · Ekibimiz aynı gün içinde size geri döner · İstediğiniz zaman iptal edin",
-          hero_img_alt: "Yüzüne yeşil ikili kod yansıtılmış bir uzmanın profili — A.A'nın teknolojisini ve derin uzmanlığını simgeliyor",
+          hero_img_alt: "Çalışma masasında bir bilgisayar — A.A sitesinin ana görseli",
           trust1: "İlan edilmiş fiyatlar, gizli maliyet yok",
           trust2: "Visa, PayPal veya Sham Cash ile güvenli ödeme",
           trust3: "Beş dilde sanal asistan — kendi dilinizde anında yanıt verir",
