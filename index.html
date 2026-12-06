@@ -23,7 +23,6 @@
     <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"Organization","name":"A.A","url":"https://3ntabi.github.io/","description":"شركة تقنية متكاملة: تطوير مواقع وبرمجيات، تسويق رقمي، وتطوير ألعاب، مع دعم عملاء على مدار الساعة بخمس لغات.","knowsLanguage":["ar","en","fr","es","zh"],"makesOffer":[{"@type":"Offer","name":"الباقة الأساسية","price":"15","priceCurrency":"USD"},{"@type":"Offer","name":"باقة النمو","price":"45","priceCurrency":"USD"},{"@type":"Offer","name":"باقة المؤسسات","price":"120","priceCurrency":"USD"}]}
     </script>
-    <link rel="icon" href="data:," />
     <title>A.A — الموقع الموحد | شركة تقنية متكاملة: خدمات وباقات ودعم ٢٤/٧</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -459,6 +458,17 @@
       .cadence{margin-top:18px}
       .proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
       @media (max-width:760px){.proj-grid{grid-template-columns:1fr}}
+      .wkl-head{margin-top:42px}
+      .wkl-head h3{font-size:1.35rem;margin:0 0 6px}
+      .wkl-head p{color:var(--muted);margin:0}
+      .wkl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+      @media (max-width:760px){.wkl-grid{grid-template-columns:repeat(2,1fr)}}
+      @media (max-width:480px){.wkl-grid{grid-template-columns:1fr}}
+      .wkl-card{display:flex;flex-direction:column;gap:2px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-decoration:none;color:var(--ink);transition:transform .18s ease,border-color .18s ease}
+      .wkl-card:hover{transform:translateY(-3px);border-color:color-mix(in srgb, var(--teal) 45%, var(--line))}
+      .wkl-card b{font-size:1.02rem}
+      .wkl-card span{color:var(--muted);font-size:.88rem}
+      .wkl-card .wkl-go{color:var(--teal-deep);font-weight:700;font-size:.85rem;margin-top:6px}
       .proj{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 2px 10px -6px rgba(16,24,40,.10);transition:transform .18s ease,border-color .18s ease}
       .proj:hover{transform:translateY(-3px);border-color:color-mix(in srgb, var(--teal) 45%, var(--line))}
       .proj img{width:100%;height:230px;object-fit:cover;display:block}
@@ -870,6 +880,24 @@
               <p class="proj-meta"><b data-i18n="wk_lead">القسم القائد:</b> <span data-i18n="wk4_m">التسويق · الاستراتيجية والتنفيذ اليومي للمحتوى</span></p>
             </div>
           </article>
+        </div>
+        <div class="wkl-head">
+          <h3 data-i18n="wk_live_h">أعمال منفّذة — مواقع كاملة جاهزة للزيارة</h3>
+          <p data-i18n="wk_live_sub">كل عملٍ من هذه الأعمال موقعٌ كامل قائم بذاته — اضغط لزيارته حياً كما يراه عملاؤه.</p>
+        </div>
+        <div class="wkl-grid">
+          <a class="wkl-card" href="https://3ntabi.github.io/works/dental-clinic/" target="_blank" rel="noopener"><b>عيادة الابتسامة للأسنان</b><span>عيادة طب أسنان</span><span class="wkl-go" data-i18n="wk_visit">زيارة الموقع</span></a>
+          <a class="wkl-card" href="https://3ntabi.github.io/works/potato-chips/" target="_blank" rel="noopener"><b>معمل الوفرة</b><span>إنتاج رقائق البطاطا</span><span class="wkl-go" data-i18n="wk_visit">زيارة الموقع</span></a>
+          <a class="wkl-card" href="https://3ntabi.github.io/works/charity/" target="_blank" rel="noopener"><b>جمعية بسمة الإنسانية</b><span>جمعية خيرية</span><span class="wkl-go" data-i18n="wk_visit">زيارة الموقع</span></a>
+          <a class="wkl-card" href="https://3ntabi.github.io/works/auto-parts/" target="_blank" rel="noopener"><b>متجر النخبة</b><span>متجر قطع سيارات</span><span class="wkl-go" data-i18n="wk_visit">زيارة الموقع</span></a>
+          <a class="wkl-card" href="https://3ntabi.github.io/works/inventory-system/" target="_blank" rel="noopener"><b>مخزون برو</b><span>نظام مخزون وفوترة</span><span class="wkl-go" data-i18n="wk_visit">زيارة الموقع</span></a>
+          <a class="wkl-card" href="https://3ntabi.github.io/works/resource-oasis/" target="_blank" rel="noopener"><b>واحة الموارد</b><span>لعبة استراتيجية</span><span class="wkl-go" data-i18n="wk_visit">زيارة الموقع</span></a>
+          <a class="wkl-card" href="https://3ntabi.github.io/works/kids-garden/" target="_blank" rel="noopener"><b>حديقة الحروف والأرقام</b><span>تعليم الأطفال</span><span class="wkl-go" data-i18n="wk_visit">زيارة الموقع</span></a>
+          <a class="wkl-card" href="https://3ntabi.github.io/works/delivery-app/" target="_blank" rel="noopener"><b>وصّلني</b><span>تطبيق توصيل</span><span class="wkl-go" data-i18n="wk_visit">زيارة الموقع</span></a>
+          <a class="wkl-card" href="https://3ntabi.github.io/works/education-platform/" target="_blank" rel="noopener"><b>منصة أفق</b><span>منصة تعليمية</span><span class="wkl-go" data-i18n="wk_visit">زيارة الموقع</span></a>
+          <a class="wkl-card" href="https://3ntabi.github.io/works/banking-app/" target="_blank" rel="noopener"><b>بنك الأمان الرقمي</b><span>تطبيق مصرفي</span><span class="wkl-go" data-i18n="wk_visit">زيارة الموقع</span></a>
+          <a class="wkl-card" href="https://3ntabi.github.io/works/nabta/" target="_blank" rel="noopener"><b>نبتة</b><span>عصائر طبيعية</span><span class="wkl-go" data-i18n="wk_visit">زيارة الموقع</span></a>
+          <a class="wkl-card" href="https://3ntabi.github.io/works/techno-store/" target="_blank" rel="noopener"><b>تكنو ستور</b><span>متجر إلكترونيات</span><span class="wkl-go" data-i18n="wk_visit">زيارة الموقع</span></a>
         </div>
       </div>
     </section>
@@ -2481,6 +2509,21 @@ I18N.zh.exp4_d = "动态数字、跟随光标的光效，以及讲述我们工�
         I18N.fr.wk_badge = "Modèle de démonstration";
         I18N.es.wk_badge = "Modelo de demostración";
         I18N.zh.wk_badge = "演示模型";
+        I18N.ar.wk_live_h = "أعمال منفّذة — مواقع كاملة جاهزة للزيارة";
+        I18N.en.wk_live_h = "Delivered work — complete websites ready to visit";
+        I18N.fr.wk_live_h = "Réalisations — des sites complets à visiter";
+        I18N.es.wk_live_h = "Trabajos entregados — sitios completos para visitar";
+        I18N.zh.wk_live_h = "已交付作品 — 可直接访问的完整网站";
+        I18N.ar.wk_live_sub = "كل عملٍ من هذه الأعمال موقعٌ كامل قائم بذاته — اضغط لزيارته حياً كما يراه عملاؤه.";
+        I18N.en.wk_live_sub = "Each of these works is a complete, standalone website — click to visit it live, exactly as its customers see it.";
+        I18N.fr.wk_live_sub = "Chacun de ces projets est un site complet et autonome — cliquez pour le visiter en direct, tel que ses clients le voient.";
+        I18N.es.wk_live_sub = "Cada uno de estos trabajos es un sitio web completo e independiente — haz clic para visitarlo en vivo, tal como lo ven sus clientes.";
+        I18N.zh.wk_live_sub = "以下每个作品都是一个完整独立的网站 — 点击即可在线访问，与其客户看到的完全一致。";
+        I18N.ar.wk_visit = "زيارة الموقع";
+        I18N.en.wk_visit = "Visit site";
+        I18N.fr.wk_visit = "Visiter le site";
+        I18N.es.wk_visit = "Visitar el sitio";
+        I18N.zh.wk_visit = "访问网站";
         I18N.ar.wk1_psr = "المشكلة: بيعٌ إلكتروني يحتاج متجراً سريعاً وإدارة واضحة للمنتجات والطلبات والمخزون. الحل: واجهة متجر متجاوبة مع سلة شراء ودفع إلكتروني ولوحة إدارة كاملة. ما يقدّمه النموذج: رحلة شراء كاملة من التصفح حتى الدفع، ترافقها خطة محتوى وحملة إطلاق.";
         I18N.en.wk1_psr = "Problem: online selling needs a fast store and clear management of products, orders, and stock. Solution: a responsive storefront with cart, online payment, and a full admin panel. What the model shows: a complete buying journey from browsing to payment, with a content plan and launch campaign.";
         I18N.fr.wk1_psr = "Problème : vendre en ligne exige une boutique rapide et une gestion claire des produits, des commandes et des stocks. Solution : une vitrine responsive avec panier, paiement en ligne et panneau d'administration complet. Ce que montre le modèle : un parcours d'achat complet, de la navigation au paiement, avec un plan de contenu et une campagne de lancement.";
